@@ -33,6 +33,7 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
+import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
 import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
 import bodegaHumbertoCanalePhoto from "./assets/bodega-fotos/bodega-humberto-canale.png";
@@ -431,6 +432,8 @@ type EventItem = {
   organizer?: string;
   // Chip de Agenda fijo; solo se usa si el evento no tiene fecha real.
   timeframe: EventTimeframe;
+  // Solo en Agenda, no en "Eventos destacados" de Inicio.
+  onlyAgenda?: boolean;
   // Fechas reales "AAAA-MM-DD" (solo las confirmadas). Sin endDate el evento
   // no vence; sin startDate se toma endDate como único día.
   startDate?: string;
@@ -4498,11 +4501,78 @@ const EVENTS: EventItem[] = [
     benefit: "1 copa de regalo",
     timeframe: "hoy",
   },
+  // EJEMPLOS para mostrar la app: reemplazar por eventos confirmados antes de
+  // publicar. Tienen fecha real, así que desaparecen solos cuando pasan.
+  {
+    id: "e4",
+    title: "Sauvignon Blanc frente al río",
+    place: "Vinoteca Piquillín",
+    when: "Viernes 8 de enero · 20:00",
+    city: "Viedma",
+    benefit: "1 copa de regalo",
+    timeframe: "finde",
+    startDate: "2027-01-08",
+    endDate: "2027-01-08",
+  },
+  {
+    id: "e5",
+    title: "Atardecer de rosados",
+    place: "Rústica Vinoteca",
+    when: "Sábado 16 de enero · 19:30",
+    city: "Las Grutas",
+    benefit: "2x1 en la primera copa",
+    timeframe: "finde",
+    startDate: "2027-01-16",
+    endDate: "2027-01-16",
+  },
+  {
+    id: "e6",
+    title: "Noche de Cabernet Franc",
+    place: "Tinto Vinería",
+    when: "Viernes 22 de enero · 20:30",
+    city: "San Carlos de Bariloche",
+    benefit: "10% OFF socios",
+    timeframe: "finde",
+    startDate: "2027-01-22",
+    endDate: "2027-01-22",
+  },
+  {
+    id: "e7",
+    title: "Merlot y picada",
+    place: "Vinoteca Río Tinto",
+    when: "Sábado 26 de diciembre · 20:00",
+    city: "Viedma",
+    benefit: "Picada incluida",
+    timeframe: "finde",
+    startDate: "2026-12-26",
+    endDate: "2026-12-26",
+    onlyAgenda: true,
+  },
+  {
+    id: "e8",
+    title: "Chardonnay, quesos y olivas",
+    place: "Vinoteca Olivas y Sabores",
+    when: "Jueves 14 de enero · 19:30",
+    city: "Viedma",
+    benefit: "10% OFF socios",
+    timeframe: "finde",
+    startDate: "2027-01-14",
+    endDate: "2027-01-14",
+    onlyAgenda: true,
+  },
+  {
+    id: "e9",
+    title: "Trousseau, la uva rara",
+    place: "Vinoteca Vinopolitan",
+    when: "Sábado 30 de enero · 20:30",
+    city: "Viedma",
+    benefit: "1 copa de regalo",
+    timeframe: "finde",
+    startDate: "2027-01-30",
+    endDate: "2027-01-30",
+    onlyAgenda: true,
+  },
 ];
-
-// Eventos que viven de forma permanente en "Todos los eventos" (Agenda) en
-// vez de en el carrusel filtrado por chip de fecha.
-const AGENDA_ALL_EVENTS_IDS = ["e1"];
 
 // ---- Fechas de eventos: vencidos y chip de Agenda ----
 
@@ -4580,6 +4650,11 @@ type FeaturedEventConfig = {
   onButtonClick: (event: EventItem) => void;
 };
 
+function goToEventPlace(event: EventItem) {
+  const address = addressForPlace(event.place);
+  if (address) openInMaps(address);
+}
+
 const FEATURED_EVENTS: Record<string, FeaturedEventConfig> = {
   e1: {
     tagline: "Gastronomía, vinos y experiencias en la Patagonia",
@@ -4626,6 +4701,60 @@ const FEATURED_EVENTS: Record<string, FeaturedEventConfig> = {
         "_blank",
         "noopener"
       ),
+  },
+  e4: {
+    tagline: "Cinco blancos frescos para arrancar el verano",
+    place: "Piquillín, Viedma",
+    type: "Cata, público general",
+    about: ["Una cata para conocer el Sauvignon Blanc rionegrino: cítrico, fresco y distinto según nazca en el valle o cerca del mar.", "Probamos cinco etiquetas, de la brisa atlántica de San Javier al Alto Valle, con algo rico para acompañar."],
+    wines: ["v54", "v8", "v83", "v103", "v188"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
+  },
+  e5: {
+    tagline: "Rosados bien fríos, cerca del mar",
+    place: "Rústica Vinoteca, Las Grutas",
+    type: "Cata, público general",
+    about: ["Cinco rosados de Río Negro para tomar bien fríos mientras cae el sol en Las Grutas.", "De Malbec, de Merlot y de Pinot Noir: el mismo color, historias distintas."],
+    wines: ["v43", "v10", "v71", "v48", "v202"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
+  },
+  e6: {
+    tagline: "La otra gran tinta de la Patagonia",
+    place: "Tinto Vinería, Bariloche",
+    type: "Cata, público general",
+    about: ["El Cabernet Franc encontró en Río Negro un lugar ideal. En esta noche recorremos cinco versiones, del Valle Medio al Alto Valle.", "Una cata guiada, para quienes ya aman el Malbec y quieren dar un paso más."],
+    wines: ["v33", "v78", "v138", "v164", "v182"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
+  },
+  e7: {
+    tagline: "Cinco Merlot del Alto Valle y una picada para compartir",
+    place: "Río Tinto, Viedma",
+    type: "Cata, público general",
+    about: ["El Merlot es uno de los clásicos de la provincia: suave, frutado y fácil de querer.", "Cinco etiquetas del Alto Valle y una picada en el medio de la mesa. Ideal para venir en grupo."],
+    wines: ["v2", "v64", "v15", "v81", "v181"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
+  },
+  e8: {
+    tagline: "Un blanco, muchas maneras de acompañarlo",
+    place: "Olivas y Sabores, Viedma",
+    type: "Cata, público general",
+    about: ["Cinco Chardonnay rionegrinos con quesos, olivas y productos de la región.", "Para descubrir qué cambia en la copa cuando cambia lo que hay en el plato."],
+    wines: ["v9", "v28", "v56", "v67", "v187"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
+  },
+  e9: {
+    tagline: "Cuatro botellas de una uva que casi nadie probó",
+    place: "Vinopolitan, Viedma",
+    type: "Cata, público general",
+    about: ["El Trousseau es una uva poco común en el mundo, y en Río Negro hay bodegas que la cuidan hace décadas.", "Probamos cuatro, todos del Alto Valle: livianos, perfumados y muy distintos a un tinto clásico."],
+    wines: ["v62", "v73", "v121", "v173"],
+    buttonLabel: "Cómo llegar",
+    onButtonClick: goToEventPlace,
   },
 };
 
@@ -6093,12 +6222,14 @@ export default function App() {
      <div style={{ display: detail ? "none" : "contents" }}>
      {tab === "agenda" ? (
        <AgendaScreen
-         onMenuClick={toggleMenu}
-         onProfile={() => goToTab("profile")}
          showBackToHome={cameFromHomeShortcut}
          onBackToHome={backToHome}
+         favorites={favorites}
          toggleFavorite={toggleFavorite}
-         isFavorite={isFavorite}
+         userCoords={userCoords}
+         onOpenWinery={openWinery}
+         onOpenShop={openShop}
+         onSetTab={goToTab}
        />
      ) : tab === "shop" ? (
        <ShopScreen
@@ -7734,8 +7865,13 @@ function HomeHero({
   return (
     <div style={{ ...styles.hero, background: color.bg, color: color.ink }}>
       <div style={styles.heroTop}>
+        {/* Cada renglón a todo el ancho: el tamaño sale del ancho de pantalla. */}
         <h1 style={styles.heroTitle}>
-          Todo el vino rionegrino en un solo lugar
+          <span style={{ display: "block", fontSize: "19.1cqw" }}>Todo el vino</span>{" "}
+          <span style={{ display: "block", fontSize: "17.6cqw" }}>de Río Negro</span>{" "}
+          <span style={{ display: "block", fontSize: "14.2cqw", marginTop: "0.08em", color: color.word }}>
+            en un solo lugar
+          </span>
         </h1>
         <div style={{ ...styles.searchBar, marginTop: 16, padding: "13px 16px", border: 0, boxShadow: "none" }}>
           <button
@@ -7990,7 +8126,7 @@ function HomeScreen({
   setSearch: (value: string) => void;
   userCoords: Coords | null;
 }) {
-  const homeEvents = upcomingEvents(new Date());
+  const homeEvents = upcomingEvents(new Date()).filter((e) => !e.onlyAgenda);
 
   return (
     <div style={styles.homeBleed}>
@@ -8076,32 +8212,13 @@ function HomeScreen({
           action="Ver todas"
           onAction={() => onSetTabFromHome("bodegas")}
         />
-        <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
-          {sortWineriesByDistance(HOME_RECOMMENDED_WINERIES, userCoords).map((w) => {
-            const open = wineryOpenNow(w, new Date());
-            return (
-              <ImageCard
-                key={w.id}
-                color={REGION_COLOR[w.region]}
-                title={w.name}
-                subtitle={[
-                  `${w.city}, ${REGION_META[w.region].title}`,
-                  distanceLabelFromCoords(w.addressCoordinates, userCoords, ""),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-                description={w.shortDescription}
-                status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
-                image={w.image}
-                onFavorite={() =>
-                  toggleFavorite({ id: w.id, name: w.name, city: w.city, kind: "winery" })
-                }
-                favoriteActive={favorites.some((f) => f.id === w.id)}
-                onClick={() => onOpenWinery(w.id)}
-              />
-            );
-          })}
-        </div>
+        <WineryCarousel
+          wineries={sortWineriesByDistance(HOME_RECOMMENDED_WINERIES, userCoords)}
+          userCoords={userCoords}
+          onOpenWinery={onOpenWinery}
+          favorites={favorites}
+          toggleFavorite={toggleFavorite}
+        />
       </Band>
 
       <Band color={GRAPE_COLORS["Cabernet Sauvignon"]} flip>
@@ -8110,29 +8227,13 @@ function HomeScreen({
           action="Ver todas"
           onAction={() => onSetTabFromHome("vinotecas")}
         />
-        <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
-          {homeRecommendedShops(userCoords).map((s) => {
-            const open = shopOpenNow(s, new Date());
-            return (
-              <ImageCard
-                key={s.id}
-                color={shopColor(s)}
-                title={s.name}
-                subtitle={shopCitySubtitle(s, userCoords)}
-                description={SHOP_CARD_DESCRIPTIONS[s.name] ?? ""}
-                status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
-                image={shopHeaderImage(s.name)}
-                logo
-                imageMark={<ShopNameMark name={s.name} fontSize={30} />}
-                onFavorite={() =>
-                  toggleFavorite({ id: s.id, name: s.name, city: s.city, kind: "shop" })
-                }
-                favoriteActive={favorites.some((f) => f.id === s.id)}
-                onClick={() => onOpenShop(s.id)}
-              />
-            );
-          })}
-        </div>
+        <ShopCarousel
+          shops={homeRecommendedShops(userCoords)}
+          userCoords={userCoords}
+          onOpenShop={onOpenShop}
+          favorites={favorites}
+          toggleFavorite={toggleFavorite}
+        />
       </Band>
     </div>
   );
@@ -8983,41 +9084,153 @@ function ShopListScreen({
   );
 }
 
-const AGENDA_FILTERS: Array<{ key: EventTimeframe; label: string }> = [
-  { key: "ahora", label: "Ahora" },
+
+// Tarjetas de bodegas y de vinotecas en fila (Inicio y Agenda).
+function WineryCarousel({
+  wineries,
+  userCoords,
+  onOpenWinery,
+  favorites,
+  toggleFavorite,
+}: {
+  wineries: Winery[];
+  userCoords: Coords | null;
+  onOpenWinery: (id: string) => void;
+  favorites: FavoriteItem[];
+  toggleFavorite: (item: FavoriteItem) => void;
+}) {
+  return (
+    <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
+      {wineries.map((w) => {
+        const open = wineryOpenNow(w, new Date());
+        return (
+          <ImageCard
+            key={w.id}
+            color={REGION_COLOR[w.region]}
+            title={w.name}
+            subtitle={[
+              `${w.city}, ${REGION_META[w.region].title}`,
+              distanceLabelFromCoords(w.addressCoordinates, userCoords, ""),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            description={w.shortDescription}
+            status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
+            image={w.image}
+            onFavorite={() =>
+              toggleFavorite({ id: w.id, name: w.name, city: w.city, kind: "winery" })
+            }
+            favoriteActive={favorites.some((f) => f.id === w.id)}
+            onClick={() => onOpenWinery(w.id)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function ShopCarousel({
+  shops,
+  userCoords,
+  onOpenShop,
+  favorites,
+  toggleFavorite,
+}: {
+  shops: Shop[];
+  userCoords: Coords | null;
+  onOpenShop: (id: string) => void;
+  favorites: FavoriteItem[];
+  toggleFavorite: (item: FavoriteItem) => void;
+}) {
+  return (
+    <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
+      {shops.map((s) => {
+        const open = shopOpenNow(s, new Date());
+        return (
+          <ImageCard
+            key={s.id}
+            color={shopColor(s)}
+            title={s.name}
+            subtitle={shopCitySubtitle(s, userCoords)}
+            description={SHOP_CARD_DESCRIPTIONS[s.name] ?? ""}
+            status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
+            image={shopHeaderImage(s.name)}
+            logo
+            imageMark={<ShopNameMark name={s.name} fontSize={30} />}
+            onFavorite={() =>
+              toggleFavorite({ id: s.id, name: s.name, city: s.city, kind: "shop" })
+            }
+            favoriteActive={favorites.some((f) => f.id === s.id)}
+            onClick={() => onOpenShop(s.id)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+const NEARBY_COUNT = 6;
+
+// Las bodegas más cercanas de verdad (sin la regla de "Antigua primera", que
+// acá daría una distancia falsa).
+function nearestWineries(origin: Coords): Winery[] {
+  return WINERIES.map((w) => {
+    const c = parseCoords(w.addressCoordinates);
+    return { w, dist: c ? haversineDistanceKm(origin, c) : Infinity };
+  })
+    .sort((a, b) => a.dist - b.dist)
+    .slice(0, NEARBY_COUNT)
+    .map((x) => x.w);
+}
+
+// A cuántos km queda un evento: por la vinoteca, o si no por su ciudad.
+function eventDistanceKm(event: EventItem, origin: Coords): number {
+  const at =
+    parseCoords(SHOPS.find((s) => s.name === event.place)?.coordinates) ??
+    KNOWN_CITIES.find((c) => c.name === event.city)?.coords;
+  return at ? haversineDistanceKm(origin, at) : Infinity;
+}
+
+type AgendaFilter = "todos" | "hoy" | "finde";
+const AGENDA_FILTERS: Array<{ key: AgendaFilter; label: string }> = [
+  { key: "todos", label: "Todos" },
   { key: "hoy", label: "Hoy" },
   { key: "finde", label: "Este finde" },
 ];
 
 function AgendaScreen({
-  onMenuClick,
-  onProfile,
   showBackToHome,
   onBackToHome,
+  favorites,
   toggleFavorite,
-  isFavorite,
+  userCoords,
+  onOpenWinery,
+  onOpenShop,
+  onSetTab,
 }: {
-  onMenuClick: () => void;
-  onProfile?: () => void;
   showBackToHome?: boolean;
   onBackToHome?: () => void;
+  favorites: FavoriteItem[];
   toggleFavorite: (item: FavoriteItem) => void;
-  isFavorite: (id: string) => boolean;
+  userCoords: Coords | null;
+  onOpenWinery: (id: string) => void;
+  onOpenShop: (id: string) => void;
+  onSetTab: (tab: TabKey) => void;
 }) {
-  const [filter, setFilter] = useState<EventTimeframe>("hoy");
+  const [filter, setFilter] = useState<AgendaFilter>("todos");
   const [openEvent, setOpenEvent] = useState<EventItem | null>(null);
-  // Solo eventos vigentes. Los de fecha real más adelante (sin chip) van a
-  // "Todos los eventos", junto a los fijos de AGENDA_ALL_EVENTS_IDS.
+  const isFavorite = (id: string) => favorites.some((f) => f.id === id);
+
   const now = new Date();
-  const upcoming = upcomingEvents(now);
-  const shownEvents = upcoming.filter(
-    (e) =>
-      eventTimeframe(e, now) === filter && !AGENDA_ALL_EVENTS_IDS.includes(e.id)
+  const origin = userCoords ?? VINOTECAS_DEFAULT_COORDS;
+  const day = (e: EventItem) => e.startDate ?? e.endDate ?? "";
+  const events = upcomingEvents(now)
+    .filter((e) => filter === "todos" || eventTimeframe(e, now) === filter)
+    .sort((a, b) => day(a).localeCompare(day(b)));
+  const near = events.filter(
+    (e) => eventDistanceKm(e, origin) <= MAX_GREETING_CITY_DISTANCE_KM
   );
-  const allEventsSection = upcoming.filter(
-    (e) =>
-      AGENDA_ALL_EVENTS_IDS.includes(e.id) || eventTimeframe(e, now) === null
-  );
+  const far = events.filter((e) => !near.includes(e));
 
   const agendaScrollRef = useRef<HTMLDivElement>(null);
   const listScrollPos = useRef(0);
@@ -9033,93 +9246,133 @@ function AgendaScreen({
     el.scrollTop = openEvent ? 0 : listScrollPos.current;
   }, [openEvent]);
 
+  // Al abrir una bodega o vinoteca la Agenda se oculta y el navegador olvida
+  // por dónde iba: se guarda al salir y se repone cuando vuelve a verse.
+  const leaveScrollPos = useRef<number | null>(null);
+  const leave = (open: () => void) => {
+    leaveScrollPos.current = agendaScrollRef.current?.scrollTop ?? 0;
+    open();
+  };
+  useLayoutEffect(() => {
+    const el = agendaScrollRef.current;
+    if (el && el.clientHeight > 0 && leaveScrollPos.current !== null) {
+      el.scrollTop = leaveScrollPos.current;
+      leaveScrollPos.current = null;
+    }
+  });
+
   if (openEvent) {
     return (
       <Screen ref={agendaScrollRef}>
-          <EventDetailScreen
-            event={openEvent}
-            onBack={() => setOpenEvent(null)}
-            toggleFavorite={toggleFavorite}
-            isFavorite={isFavorite}
-          />
+        <EventDetailScreen
+          event={openEvent}
+          onBack={() => setOpenEvent(null)}
+          toggleFavorite={toggleFavorite}
+          isFavorite={isFavorite}
+        />
       </Screen>
     );
   }
+
+  const row = (list: EventItem[]) => (
+    <div className="no-scrollbar" style={styles.horizontalScroller}>
+      {list.map((e) => (
+        <EventCarouselCard
+          key={e.id}
+          event={e}
+          onOpen={() => openThisEvent(e)}
+          isFavorite={isFavorite}
+          toggleFavorite={toggleFavorite}
+          variant={list.length === 1 ? "full" : "compact"}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <Screen
       ref={agendaScrollRef}
       header={
-      <PhotoHeader
-        color={VIOLET}
-        wines={["v18", "v5"]}
-        title="Agenda"
-        subtitle="Eventos y degustaciones para vivir el vino en tu ciudad."
-      />
+        <div style={{ ...styles.agendaHeader, backgroundImage: `url('${agendaPhoto}')` }}>
+          <div style={styles.agendaShade} />
+          <h1 style={styles.agendaTitle}>Agenda</h1>
+          <p style={styles.agendaSubtitle}>Catas y encuentros para brindar cerca tuyo.</p>
+        </div>
       }
     >
-        <div style={styles.stack22}>
-          {showBackToHome && (
-            <button style={styles.backButton} onClick={onBackToHome}>
-              <ArrowLeftIcon /> Volver
+      <div style={{ ...styles.stack22, paddingBottom: 44 }}>
+        {showBackToHome && (
+          <button style={styles.backButton} onClick={onBackToHome}>
+            <ArrowLeftIcon /> Volver
+          </button>
+        )}
+
+        <SectionTitle title="Eventos cerca tuyo" />
+
+        <div style={styles.rowGap10Wrap}>
+          {AGENDA_FILTERS.map((f) => (
+            <button
+              key={f.key}
+              style={filter === f.key ? styles.chipActive : styles.chip}
+              aria-pressed={filter === f.key}
+              onClick={() => setFilter(f.key)}
+            >
+              {f.label}
             </button>
-          )}
-
-          <SectionTitle title="Eventos cerca tuyo" />
-
-          <div style={styles.rowGap10Wrap}>
-            {AGENDA_FILTERS.map((f) => (
-              <button
-                key={f.key}
-                style={filter === f.key ? styles.chipActive : styles.chip}
-                onClick={() => setFilter(f.key)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          {shownEvents.length === 0 ? (
-            <div style={styles.card}>
-              <div style={styles.itemTitle}>Sin eventos</div>
-              <div style={styles.placeText}>
-                No hay eventos para este momento. Probá con otro filtro.
-              </div>
-            </div>
-          ) : (
-            <div className="no-scrollbar" style={styles.eventCardFullScroller}>
-              {shownEvents.map((e) => (
-                <EventCarouselCard
-                  key={e.id}
-                  event={e}
-                  onOpen={() => openThisEvent(e)}
-                  isFavorite={isFavorite}
-                  toggleFavorite={toggleFavorite}
-                  variant="full"
-                />
-              ))}
-            </div>
-          )}
-
-          {allEventsSection.length > 0 && (
-            <>
-              <SectionTitle title="Todos los eventos" />
-
-              <div className="no-scrollbar" style={styles.eventCardFullScroller}>
-                {allEventsSection.map((e) => (
-                  <EventCarouselCard
-                    key={e.id}
-                    event={e}
-                    onOpen={() => openThisEvent(e)}
-                    isFavorite={isFavorite}
-                    toggleFavorite={toggleFavorite}
-                    variant="full"
-                  />
-                ))}
-              </div>
-            </>
-          )}
+          ))}
         </div>
+
+        {near.length > 0 ? (
+          row(near)
+        ) : (
+          <div style={styles.card}>
+            <div style={styles.itemTitle}>No hay eventos cerca tuyo</div>
+            <div style={styles.placeText}>
+              {filter === "todos"
+                ? "Mirá los del resto de la provincia."
+                : "Probá con Todos para ver los próximos."}
+            </div>
+          </div>
+        )}
+
+        {far.length > 0 && (
+          <>
+            <SectionTitle title="En otras localidades" />
+            {row(far)}
+          </>
+        )}
+      </div>
+
+      <div style={{ margin: "0 -16px -24px" }}>
+        <Band color={PEACH}>
+          <SectionTitle
+            title="Bodegas cerca tuyo"
+            action="Ver todas"
+            onAction={() => onSetTab("bodegas")}
+          />
+          <WineryCarousel
+            wineries={nearestWineries(origin)}
+            userCoords={userCoords}
+            onOpenWinery={(id) => leave(() => onOpenWinery(id))}
+            favorites={favorites}
+            toggleFavorite={toggleFavorite}
+          />
+        </Band>
+        <Band color={GRAPE_COLORS["Cabernet Sauvignon"]} flip>
+          <SectionTitle
+            title="Vinotecas cerca tuyo"
+            action="Ver todas"
+            onAction={() => onSetTab("vinotecas")}
+          />
+          <ShopCarousel
+            shops={shopsByDistance(origin).slice(0, NEARBY_COUNT)}
+            userCoords={userCoords}
+            onOpenShop={(id) => leave(() => onOpenShop(id))}
+            favorites={favorites}
+            toggleFavorite={toggleFavorite}
+          />
+        </Band>
+      </div>
     </Screen>
   );
 }
@@ -9155,7 +9408,7 @@ function EventDetailScreen({
         }}
       >
         {wines.length > 0 && (
-          <div aria-hidden="true" style={{ ...styles.posterBottles, height: 210 }}>
+          <div aria-hidden="true" style={{ ...styles.posterBottles, height: 230 }}>
             {wines.map((w) => (
               <img key={w.id} src={w.image} alt="" style={styles.posterBottle} />
             ))}
@@ -10135,6 +10388,10 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
 
 
 const styles: Record<string, React.CSSProperties> = {
+  agendaHeader: { position: "relative", flexShrink: 0, height: 360, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 44px" },
+  agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
+  agendaTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 72, lineHeight: 0.9, letterSpacing: "-0.05em", margin: 0 },
+  agendaSubtitle: { position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
   heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
   band: { position: "relative", zIndex: 6, padding: "24px 16px 68px" },
   bandHill: { position: "absolute", left: 0, bottom: "100%", marginBottom: -1, width: "100%", height: 44, display: "block" },
@@ -10144,7 +10401,7 @@ const styles: Record<string, React.CSSProperties> = {
   posterTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 32, lineHeight: 1, letterSpacing: "-0.035em", marginTop: 8, paddingRight: 32 },
   posterText: { marginTop: 10, fontSize: 15, lineHeight: 1.45, maxWidth: 300 },
   posterPill: { marginTop: 14, borderRadius: 999, padding: "8px 14px", fontSize: 14, fontWeight: 700 },
-  posterBottles: { alignSelf: "stretch", display: "flex", justifyContent: "center", gap: 6, height: 176, marginTop: 20, overflow: "hidden" },
+  posterBottles: { alignSelf: "stretch", display: "flex", justifyContent: "center", gap: 6, height: 196, marginTop: "auto", paddingTop: 20, overflow: "hidden" },
   posterBottle: { height: 250, flex: "0 1 auto", minWidth: 0, objectFit: "contain", objectPosition: "top", filter: "drop-shadow(0 10px 8px rgba(0,0,0,0.25))" },
   eventCardCompact: { flex: "0 0 300px", scrollSnapAlign: "start", display: "grid" },
   colorRow: { borderRadius: 22, padding: 12, display: "flex", alignItems: "center", gap: 14, cursor: "pointer" },
@@ -11237,7 +11494,7 @@ const styles: Record<string, React.CSSProperties> = {
   homeBleed: { margin: "-18px -16px -16px" },
   hero: { overflow: "hidden", transition: "background-color 320ms ease, color 320ms ease" },
   heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
-  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1, letterSpacing: "-0.04em", margin: 0, maxWidth: 340, textWrap: "balance" },
+  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, lineHeight: 0.92, letterSpacing: "-0.045em", margin: "0 0 20px", whiteSpace: "nowrap", containerType: "inline-size" },
   heroTrack: {
     display: "flex",
     overflowX: "auto",
