@@ -929,7 +929,7 @@ const WINERIES_DATA: Winery[] = [
   id: "w13",
   name: "Ribera del Cuarzo",
   city: "Valle Azul",
-  region: "linea-sur",
+  region: "alto-valle",
   description:
     "Viñedo único en Valle Azul, con suelos de ceniza y cuarzo de origen volcánico. Marca Araucana, boutique orientada a exportación, liderada por Felipe Menéndez desde 2018.",
   shortDescription:
@@ -5310,8 +5310,8 @@ const HOME_NEARBY_WINES: Wine[] = (() => {
 })();
 
 // ---- Recorrido de Ruta del Vino ----
-// Vinos elegidos a mano, en orden: salen en Inicio (HOME_HERO_WINES) y encabezan el recorrido de su región; el resto
-// se completa con un vino por bodega (ver JOURNEY).
+// Vinos elegidos a mano, en orden: salen en Inicio (HOME_HERO_WINES) y encabezan el recorrido de su región; después
+// va un vino por bodega y al final todos los demás (ver JOURNEY).
 const HOME_PICKS = [
   "v16", "v9", "v2", "v1", "v39", "v28", "v6", "v44",
   "v11", "v10", "v75", "v3", "v7", "v5", "v19", "v43",
@@ -5326,8 +5326,6 @@ type JourneyStop = {
   wineCount: number;
   wineryCount: number;
 };
-
-const JOURNEY_WINES_PER_STOP = 8;
 
 const JOURNEY: JourneyStop[] = (
   [
@@ -5351,7 +5349,7 @@ const JOURNEY: JourneyStop[] = (
   const chosen: Wine[] = [];
   const add = (list: Wine[], onePerWinery: boolean) =>
     list.forEach((w) => {
-      if (chosen.length >= JOURNEY_WINES_PER_STOP || chosen.includes(w)) return;
+      if (chosen.includes(w)) return;
       if (onePerWinery && chosen.some((c) => c.winery === w.winery)) return;
       chosen.push(w);
     });
@@ -5455,35 +5453,10 @@ function winesById(ids: string[]): Wine[] {
     .filter((w): w is Wine => Boolean(w));
 }
 
-// Franja de color de lado a lado, con la misma loma que Ruta del Vino.
-function Band({
-  color,
-  flip = false,
-  children,
-}: {
-  color: WineColor;
-  flip?: boolean;
-  children: React.ReactNode;
-}) {
+// Lámina de color de una sección, con blanco alrededor.
+function Band({ color, children }: { color: WineColor; children: React.ReactNode }) {
   return (
-    <section style={{ ...styles.band, background: color.bg, color: color.ink }}>
-      <svg
-        viewBox="0 0 390 60"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        style={styles.bandHill}
-      >
-        <path
-          fill={color.bg}
-          d={
-            flip
-              ? "M0 18C80 -6 150 40 230 42S340 6 390 24V60H0z"
-              : "M0 40C70 2 140 6 210 28S330 48 390 14V60H0z"
-          }
-        />
-      </svg>
-      {children}
-    </section>
+    <section style={{ ...styles.band, background: color.bg, color: color.ink }}>{children}</section>
   );
 }
 
@@ -7845,8 +7818,8 @@ const HOME_HERO_WINES: Wine[] = ["v11", ...HOME_PICKS].reduce<Wine[]>((acc, id) 
   return acc;
 }, []);
 
-// Portada de Inicio: un vino por pantalla, a todo color. Al deslizar, el fondo
-// de toda la portada pasa al color del vino siguiente.
+// Portada de Inicio sobre blanco: título, buscador y una lámina de color por
+// vino, que se deslizan de costado.
 function HomeHero({
   search,
   setSearch,
@@ -7858,22 +7831,37 @@ function HomeHero({
   onSearch: () => void;
   onOpenWine: (id: string) => void;
 }) {
-  const [index, setIndex] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const color = wineColor(HOME_HERO_WINES[index]);
-
+  // PROVISORIO: tres títulos para elegir (?t=1, 2 o 3). Dejar solo el elegido.
+  const variant = new URLSearchParams(window.location.search).get("t") ?? "1";
   return (
-    <div style={{ ...styles.hero, background: color.bg, color: color.ink }}>
+    <div>
       <div style={styles.heroTop}>
-        {/* Cada renglón a todo el ancho: el tamaño sale del ancho de pantalla. */}
-        <h1 style={styles.heroTitle}>
-          <span style={{ display: "block", fontSize: "19.1cqw" }}>Todo el vino</span>{" "}
-          <span style={{ display: "block", fontSize: "17.6cqw" }}>de Río Negro</span>{" "}
-          <span style={{ display: "block", fontSize: "14.2cqw", marginTop: "0.08em", color: color.word }}>
-            en un solo lugar
-          </span>
-        </h1>
-        <div style={{ ...styles.searchBar, marginTop: 16, padding: "13px 16px", border: 0, boxShadow: "none" }}>
+        {variant === "1" && (
+          <h1 style={styles.heroTitle}>Todo el vino de Río Negro en un solo lugar</h1>
+        )}
+        {variant === "2" && (
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <img src="/icon-192.png" alt="" style={{ width: 56, height: 56, borderRadius: 16 }} />
+            <h1 style={{ ...styles.heroTitle, fontSize: 21, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+              Todo el vino de Río Negro
+              <br />
+              en un solo lugar
+            </h1>
+          </div>
+        )}
+        {variant === "3" && (
+          <>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", height: 160, margin: "0 -16px 16px", overflow: "hidden" }}>
+              {winesById(["v28", "v18", "v9", "v2", "v43", "v16", "v8", "v11", "v54", "v75", "v10", "v5", "v83"]).map((w) => (
+                <img key={w.id} src={w.image} alt="" style={{ height: 156, flexShrink: 0 }} />
+              ))}
+            </div>
+            <h1 style={{ ...styles.heroTitle, fontSize: 27, textAlign: "center", maxWidth: "none" }}>
+              Todo el vino de Río Negro en un solo lugar
+            </h1>
+          </>
+        )}
+        <div style={{ ...styles.searchBar, marginTop: 18, padding: "13px 16px", border: 0, boxShadow: "none", background: theme.card }}>
           <button
             type="button"
             style={{ ...styles.searchBarIconButton, color: theme.text }}
@@ -7896,32 +7884,23 @@ function HomeHero({
         <h2 style={styles.heroQuestion}>¿Qué abrimos hoy?</h2>
       </div>
 
-      <div
-        ref={trackRef}
-        className="no-scrollbar"
-        style={styles.heroTrack}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          const next = Math.round(el.scrollLeft / el.clientWidth);
-          if (next !== index && HOME_HERO_WINES[next]) setIndex(next);
-        }}
-      >
+      <div className="no-scrollbar" style={styles.heroTrack}>
         {HOME_HERO_WINES.map((wine, i) => {
           const word = grapeWord(wine);
           const winery = WINERIES.find((w) => w.name === wine.winery);
           return (
             <button
               key={wine.id}
-              style={styles.heroSlide}
+              style={{ ...styles.heroSlide, background: wineColor(wine).bg, color: wineColor(wine).ink }}
               onClick={() => onOpenWine(wine.id)}
             >
               <span
                 aria-hidden="true"
                 style={{
                   ...styles.fichaWord,
-                  top: 6,
-                  color: wineColor(wine).word,
-                  fontSize: word.fontSize,
+                  top: 20,
+                                color: wineColor(wine).word,
+                  fontSize: Math.round(word.fontSize * 0.86),
                 }}
               >
                 {word.lines.map((line) => (
@@ -7951,29 +7930,6 @@ function HomeHero({
             </button>
           );
         })}
-      </div>
-
-      <div style={styles.heroDots}>
-        {HOME_HERO_WINES.map((wine, i) => (
-          <button
-            key={wine.id}
-            style={styles.heroDot}
-            aria-label={`Ver ${wine.name}`}
-            aria-current={i === index ? "true" : undefined}
-            onClick={() => {
-              const el = trackRef.current;
-              el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
-            }}
-          >
-            <span
-              style={{
-                ...styles.heroDotMark,
-                transform: i === index ? "scale(1)" : "scale(0.6)",
-                opacity: i === index ? 1 : 0.5,
-              }}
-            />
-          </button>
-        ))}
       </div>
     </div>
   );
@@ -8137,7 +8093,7 @@ function HomeScreen({
         onOpenWine={onOpenWine}
       />
 
-      <div style={{ ...styles.sheetSurface, ...styles.stack22, marginTop: -28, paddingBottom: 60 }}>
+      <div style={{ ...styles.sheetSurface, ...styles.stack22 }}>
       <SectionTitle
         title="Elegí por uva"
         action={`Ver los ${WINES.length} vinos`}
@@ -8185,7 +8141,7 @@ function HomeScreen({
 
       {/* Solo eventos vigentes; sin ninguno, la franja no se muestra. */}
       {homeEvents.length > 0 && (
-        <Band color={VIOLET} flip>
+        <Band color={VIOLET}>
           <SectionTitle
             title="Eventos destacados"
             action="Ver todos"
@@ -8221,7 +8177,7 @@ function HomeScreen({
         />
       </Band>
 
-      <Band color={GRAPE_COLORS["Cabernet Sauvignon"]} flip>
+      <Band color={GRAPE_COLORS["Cabernet Sauvignon"]}>
         <SectionTitle
           title="Vinotecas recomendadas"
           action="Ver todas"
@@ -8562,7 +8518,6 @@ function RegionsScreen({
         style={{
           ...styles.sheetSurface,
           ...styles.stack22,
-          marginTop: -28,
           alignContent: "start",
           minHeight: "calc(100dvh - 66px)",
         }}
@@ -9230,7 +9185,6 @@ function AgendaScreen({
   const near = events.filter(
     (e) => eventDistanceKm(e, origin) <= MAX_GREETING_CITY_DISTANCE_KM
   );
-  const far = events.filter((e) => !near.includes(e));
 
   const agendaScrollRef = useRef<HTMLDivElement>(null);
   const listScrollPos = useRef(0);
@@ -9300,7 +9254,7 @@ function AgendaScreen({
         </div>
       }
     >
-      <div style={{ ...styles.stack22, paddingBottom: 44 }}>
+      <div style={{ ...styles.stack22, paddingBottom: 24 }}>
         {showBackToHome && (
           <button style={styles.backButton} onClick={onBackToHome}>
             <ArrowLeftIcon /> Volver
@@ -9329,21 +9283,14 @@ function AgendaScreen({
             <div style={styles.itemTitle}>No hay eventos cerca tuyo</div>
             <div style={styles.placeText}>
               {filter === "todos"
-                ? "Mirá los del resto de la provincia."
+                ? "Cuando haya uno en tu zona, va a aparecer acá."
                 : "Probá con Todos para ver los próximos."}
             </div>
           </div>
         )}
-
-        {far.length > 0 && (
-          <>
-            <SectionTitle title="En otras localidades" />
-            {row(far)}
-          </>
-        )}
       </div>
 
-      <div style={{ margin: "0 -16px -24px" }}>
+      <div style={{ margin: "0 -16px -14px" }}>
         <Band color={PEACH}>
           <SectionTitle
             title="Bodegas cerca tuyo"
@@ -9358,7 +9305,7 @@ function AgendaScreen({
             toggleFavorite={toggleFavorite}
           />
         </Band>
-        <Band color={GRAPE_COLORS["Cabernet Sauvignon"]} flip>
+        <Band color={GRAPE_COLORS["Cabernet Sauvignon"]}>
           <SectionTitle
             title="Vinotecas cerca tuyo"
             action="Ver todas"
@@ -10388,13 +10335,12 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
 
 
 const styles: Record<string, React.CSSProperties> = {
-  agendaHeader: { position: "relative", flexShrink: 0, height: 360, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 44px" },
+  agendaHeader: { position: "relative", flexShrink: 0, margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", height: 330, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 22px" },
   agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
   agendaTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 72, lineHeight: 0.9, letterSpacing: "-0.05em", margin: 0 },
-  agendaSubtitle: { position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
+  agendaSubtitle: { textWrap: "balance", position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
   heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
-  band: { position: "relative", zIndex: 6, padding: "24px 16px 68px" },
-  bandHill: { position: "absolute", left: 0, bottom: "100%", marginBottom: -1, width: "100%", height: 44, display: "block" },
+  band: { margin: "10px 10px 0", borderRadius: 28, overflow: "hidden", position: "relative", padding: "24px 16px 24px" },
   bandText: { textWrap: "balance", margin: "8px 0 18px", fontSize: 16, lineHeight: 1.4 },
   poster: { position: "relative", overflow: "hidden", borderRadius: 24, padding: "20px 20px 0", minHeight: 170, display: "flex", flexDirection: "column", alignItems: "flex-start" },
   posterEyebrow: { fontSize: 15, fontWeight: 600, paddingRight: 44 },
@@ -10408,11 +10354,11 @@ const styles: Record<string, React.CSSProperties> = {
   colorRowImage: { width: 104, height: 96, borderRadius: 14, flexShrink: 0, backgroundPosition: "center", backgroundRepeat: "no-repeat", display: "grid", placeItems: "center" },
   colorRowTitle: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 20, lineHeight: 1.08, letterSpacing: "-0.02em" },
   rowBottle: { width: 60, height: 104, objectFit: "contain", flexShrink: 0 },
-  placeHero: { position: "relative", overflow: "hidden", padding: "calc(8px + env(safe-area-inset-top)) 16px 52px" },
+  placeHero: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", position: "relative", padding: "4px 16px 24px" },
   placeTitle: { fontFamily: BRAND_FONT, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 0.98, margin: "10px 0 0", overflowWrap: "break-word", textWrap: "balance" },
   placePhoto: { marginTop: 22, aspectRatio: "2 / 1", borderRadius: 20, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#fff" },
   placeLogo: { backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundOrigin: "content-box", padding: 20 },
-  colorHeader: { position: "relative", flexShrink: 0, overflow: "hidden", minHeight: 210, padding: "calc(26px + env(safe-area-inset-top)) 16px 52px" },
+  colorHeader: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", position: "relative", flexShrink: 0, minHeight: 190, padding: "22px 16px 28px" },
   colorHeaderTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 42, lineHeight: 0.98, letterSpacing: "-0.04em", margin: 0, maxWidth: "62%" },
   colorHeaderSubtitle: { position: "relative", margin: "12px 0 0", fontSize: 16, lineHeight: 1.4, maxWidth: "56%" },
   colorHeaderBottles: { position: "absolute", inset: 0 },
@@ -10881,8 +10827,7 @@ const styles: Record<string, React.CSSProperties> = {
     flex: "1 0 auto",
     minWidth: 0,
     background: theme.cream,
-    borderRadius: "24px 24px 0 0",
-    marginTop: -20,
+    
     padding: "22px 16px 24px 16px",
     position: "relative",
     zIndex: 5,
@@ -11102,7 +11047,6 @@ const styles: Record<string, React.CSSProperties> = {
   },
   regionArtImage: {
     position: "absolute",
-    top: 6,
     right: -6,
     width: 150,
     opacity: 0.16,
@@ -11391,7 +11335,6 @@ const styles: Record<string, React.CSSProperties> = {
     display: "none",
     position: "absolute",
     right: -6,
-    top: 6,
     width: 170,
     opacity: 0.12,
     pointerEvents: "none",
@@ -11491,26 +11434,17 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: -0.2,
     whiteSpace: "nowrap",
   },
-  homeBleed: { margin: "-18px -16px -16px" },
-  hero: { overflow: "hidden", transition: "background-color 320ms ease, color 320ms ease" },
+  homeBleed: { margin: "-18px -16px -6px" },
   heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
-  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, lineHeight: 0.92, letterSpacing: "-0.045em", margin: "0 0 20px", whiteSpace: "nowrap", containerType: "inline-size" },
-  heroTrack: {
-    display: "flex",
-    overflowX: "auto",
-    overflowY: "hidden",
-    scrollSnapType: "x mandatory",
-    marginTop: 18,
-  },
+  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1.02, letterSpacing: "-0.035em", margin: 0, maxWidth: 330, textWrap: "balance" },
+  heroTrack: { display: "flex", gap: 10, overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", padding: "0 16px", scrollPadding: "0 16px", marginTop: 14 },
   heroSlide: {
     position: "relative",
-    flex: "0 0 100%",
-    height: 440,
+    flex: "0 0 calc(100% - 28px)",
+    height: 420, borderRadius: 28,
     overflow: "hidden",
     border: 0,
     padding: 0,
-    background: "transparent",
-    color: "inherit",
     textAlign: "left",
     cursor: "pointer",
     scrollSnapAlign: "start",
@@ -11518,13 +11452,13 @@ const styles: Record<string, React.CSSProperties> = {
   },
   heroBottle: {
     position: "absolute",
-    left: "max(52%, 184px)",
+    left: "max(50%, 166px)",
     top: 8,
     height: 540,
     transform: "rotate(9deg)",
     filter: "drop-shadow(0 18px 16px rgba(0,0,0,0.28))",
   },
-  heroCaption: { position: "absolute", left: 16, bottom: 64, width: "44%" },
+  heroCaption: { position: "absolute", left: 16, bottom: 22, width: "44%" },
   heroWineName: {
     display: "block",
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
@@ -11533,39 +11467,8 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.05,
     letterSpacing: "-0.025em",
   },
-  heroDots: {
-    position: "relative",
-    display: "flex",
-    width: "fit-content",
-    marginTop: -50,
-    marginBottom: 30,
-    paddingLeft: 8,
-  },
-  heroDot: {
-    width: 20,
-    height: 32,
-    border: 0,
-    padding: 0,
-    background: "transparent",
-    color: "inherit",
-    display: "grid",
-    placeItems: "center",
-    cursor: "pointer",
-  },
-  heroDotMark: {
-    width: 9,
-    height: 9,
-    borderRadius: "50%",
-    background: "currentColor",
-    transition: "transform 200ms ease, opacity 200ms ease",
-  },
-  journey: { overflow: "hidden" },
-  journeySky: {
-    position: "relative",
-    padding: "calc(20px + env(safe-area-inset-top)) 16px 150px",
-    background: "linear-gradient(#f9d9c0, #f3b9a8)",
-    color: "#241b35",
-  },
+  journey: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden",},
+  journeySky: { position: "relative", padding: "20px 16px 150px", background: "linear-gradient(#f9d9c0, #f3b9a8)", color: "#241b35" },
   journeyTitle: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 800,
@@ -11682,11 +11585,7 @@ const styles: Record<string, React.CSSProperties> = {
     transform: "rotate(9deg)",
   },
   ficha: { margin: "-18px -16px 0" },
-  fichaHero: {
-    position: "relative",
-    height: 580,
-    overflow: "hidden",
-  },
+  fichaHero: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", position: "relative", height: 540 },
   fichaWord: {
     position: "absolute",
     left: 14,
@@ -11723,7 +11622,7 @@ const styles: Record<string, React.CSSProperties> = {
     placeItems: "center",
     cursor: "pointer",
   },
-  fichaHeadline: { position: "absolute", left: 16, bottom: 52, width: "46%" },
+  fichaHeadline: { position: "absolute", left: 16, bottom: 22, width: "46%" },
   fichaName: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 800,
@@ -11735,8 +11634,8 @@ const styles: Record<string, React.CSSProperties> = {
   fichaWinery: { marginTop: 10, fontSize: 15, lineHeight: 1.35 },
   fichaSheet: {
     position: "relative",
-    marginTop: -28,
-    borderRadius: "28px 28px 0 0",
+    marginTop: 0,
+    borderRadius: 0,
     background: theme.paper,
     padding: "26px 16px 0",
     display: "grid",
