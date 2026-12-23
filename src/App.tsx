@@ -26,7 +26,6 @@ import bodegaHumbertoCanalePhoto from "./assets/bodega-fotos/bodega-humberto-can
 import bodegaVideladDornaPhoto from "./assets/bodega-fotos/bodega-videla-dorna.png";
 import bodegaWapisaPhoto from "./assets/bodega-fotos/bodega-wapisa.png";
 import fincaFraschettiPhoto from "./assets/bodega-fotos/finca-fraschetti.png";
-import marEspiPhoto from "./assets/otros/mar-espi.png";
 import experienciaPinotPhoto from "./assets/experiencias/experiencia-pinot.png";
 import tarjetaExperienciaRvPinotPhoto from "./assets/experiencias/tarjeta-experiencia-ruta-del-vino-pinot-noir.png";
 import headExperienciaRvPinotPhoto from "./assets/experiencias/head-experiencia-ruta-del-vino-pinot-noir.png";
@@ -75,33 +74,12 @@ import fichaClasicoMerlotRoseCe from "./assets/fichas-vinos/experiencia-region-c
 // ("Vinos Cerca Tuyo" y "Vinos recomendados"). Ver HOME_NEARBY_CARDS /
 // HOME_RECOMMENDED_CARDS más abajo.
 import botonBellacoMalcriadoPn from "./assets/botones-vinos/boton-bellaco-malcriado-pinot-noir.png";
-import botonUnChardonnay from "./assets/botones-vinos/boton-un-chardonnay.png";
-import botonAniello006Merlot from "./assets/botones-vinos/boton-aniello-006-merlot.png";
-import botonMirasSalvajeCurioso from "./assets/botones-vinos/boton-miras-pinot-noir-salvaje-curioso.png";
 import botonDeBernardiPn from "./assets/botones-vinos/boton-de-bernardi-pinot-noir.png";
-import botonEnclaveSurChardonnay from "./assets/botones-vinos/boton-enclave-sur-chardonnay.png";
 import botonWapisaPn from "./assets/botones-vinos/boton-wapisa-pinot-noir.png";
 import botonAraucanaPn from "./assets/botones-vinos/boton-araucana-rio-de-los-ciervos-pinot-noir.png";
-import botonUnMalbecReserva from "./assets/botones-vinos/boton-un-malbec-reserva.png";
-import botonUnRose from "./assets/botones-vinos/boton-un-rose.png";
-import botonBarziCanaleBlend from "./assets/botones-vinos/boton-barzi-canale-blend-de-familia.png";
-import botonOldVineyardPn from "./assets/botones-vinos/boton-bodega-humberto-canale-old-vineyard-pinot-noir.png";
-import botonFincaFraschettiPn from "./assets/botones-vinos/boton-finca-fraschetti-pinot-noir.png";
 import botonCalfulenPnReserva from "./assets/botones-vinos/boton-calfulen-pinot-noir-reserva.png";
-import botonSavuMalbec from "./assets/botones-vinos/boton-savu-malbec.png";
-import botonAraucanaMalbecRose from "./assets/botones-vinos/boton-araucana-rio-de-los-ciervos-malbec-rose.png";
-import fichaUnChardonnay from "./assets/fichas-vinos/ficha-antigua-bodega-patagonica-un-chardonnay.png";
-import fichaAniello006Merlot from "./assets/fichas-vinos/ficha-bodega-finca-anielo-006-merlot.png";
-import fichaMirasSalvajeCurioso from "./assets/fichas-vinos/ficha-bodega-miras-pinot-salvaje-curiosos.png";
 import fichaDeBernardiPn from "./assets/fichas-vinos/ficha-de-bernardi-pinot-noir.png";
-import fichaEnclaveSurChardonnay from "./assets/fichas-vinos/ficha-enclave-sur-chardonnay.png";
 import fichaWapisaPn from "./assets/fichas-vinos/ficha-wapisa-pinot-noir.png";
-import fichaUnMalbecReserva from "./assets/fichas-vinos/ficha-antigua-bodega-patagonica-un-malbec-reserva.png";
-import fichaUnRose from "./assets/fichas-vinos/ficha-antigua-bodega-patagonica-un-rose.png";
-import fichaBarziCanaleBlend from "./assets/fichas-vinos/ficha-bodega-humberto-canale-barzi-canale-blend-de-familia.png";
-import fichaOldVineyardPn from "./assets/fichas-vinos/ficha-bodega-humberto-canale-old-vineyard-pinot-noir.png";
-import fichaSavuMalbec from "./assets/fichas-vinos/ficha-savu-malbec.png";
-import fichaAraucanaMalbecRose from "./assets/fichas-vinos/ficha-ribera-del-cuarzo-araucana-rio-de-los-ciervos-malbec-rose.png";
 
 import cursosPhoto from "./assets/otros/cursos.png";
 import oliviasYSaboresPhoto from "./assets/fichas-eventos/olivas-y-sabores.png";
@@ -183,89 +161,66 @@ import bodegaRivusPhoto from "./assets/bodega-fotos/bodega-rivus.png";
 import bodegaUnRefugioPhoto from "./assets/bodega-fotos/bodega-un-refugio.png";
 import fichaBodegaRivusPhoto from "./assets/fichas-bodegas/ficha-bodega-rivus.png";
 import fichaBodegaUnRefugioPhoto from "./assets/fichas-bodegas/ficha-bodega-un-refugio.png";
-import fichaRivusMalbecReserva from "./assets/fichas-vinos/ficha-rivus-malbec-reserva.png";
-import fichaRivusCabernetSauvignonReserva from "./assets/fichas-vinos/ficha-rivus-cabernet-sauvignon-reserva.png";
-import fichaRivusPinotNoir from "./assets/fichas-vinos/ficha-rivus-pinot-noir.png";
-import fichaWapisaMalbec from "./assets/fichas-vinos/ficha-wapisa-malbec.png";
-import fichaWapisaCabernetSauvignon from "./assets/fichas-vinos/ficha-wapisa-cabernet-sauvignon.png";
-import fichaWapisaSauvignonBlanc from "./assets/fichas-vinos/ficha-wapisa-sauvignon-blanc.png";
-import fichaSavuMalbecRosado from "./assets/fichas-vinos/ficha-savu-malbec-rosado.png";
-import fichaSavuCabernetSauvignon from "./assets/fichas-vinos/ficha-savu-cabernet-sauvignon.png";
-import fichaSavuSyrah from "./assets/fichas-vinos/ficha-savu-syrah.png";
-import fichaFamiliaHerreroTinto from "./assets/fichas-vinos/ficha-familia-herrero-tinto-malbec-y-cabernet-sauvignon.png";
-import fichaFamiliaHerreroBlanco from "./assets/fichas-vinos/ficha-familia-herrero-blanco-chenin.png";
-import fichaClasicoPatinasBlancas from "./assets/fichas-vinos/ficha-ribera-del-cuarzo-araucana-rio-de-los-ciervos-clasico-patinas-blancas.png";
-import fichaClasicoMerlot from "./assets/fichas-vinos/ficha-ribera-del-cuarzo-araucana-rio-de-los-ciervos-merlot.png";
-import fichaParcelaUnicaBlend from "./assets/fichas-vinos/ficha-ribera-del-cuarzo-araucana-rio-de-los-ciervos-parcela-unica-blend.png";
-import fichaUnRefugioMalbec from "./assets/fichas-vinos/ficha-un-refugio-malbec.png";
-import fichaCalfulenMalbecReserva from "./assets/fichas-vinos/ficha-calfulen-malbec-reserva.png";
-import fichaCalfulenRiesling from "./assets/fichas-vinos/ficha-calfulen-resling.png";
-import fichaCalfulenTorrontes from "./assets/fichas-vinos/ficha-calfulen-torrontes.png";
-import fichaGranCalfulenMalbec from "./assets/fichas-vinos/ficha-gran-calfulen-malbec.png";
-import fichaEnclaveSurPinotNoir from "./assets/fichas-vinos/ficha-enclave-sur-pinot-noir.png";
-import fichaEnclaveSurRosadoDulce from "./assets/fichas-vinos/ficha-enclave-sur-rosado-dulce.png";
-import fichaMaromaBlend from "./assets/fichas-vinos/ficha-maroma-blend.png";
-import fichaMaromaRosado from "./assets/fichas-vinos/ficha-maroma-rosado.png";
-import fichaMaromaSauvignonBlanc from "./assets/fichas-vinos/ficha-maroma-sauvignon-blanc.png";
-import rivusMalbecReservaPhoto from "./assets/vinos/rivus-malbec-reserva.png";
-import rivusCabernetSauvignonReservaPhoto from "./assets/vinos/rivus-cabernet-sauvignon-reserva.png";
-import rivusPinotNoirPhoto from "./assets/vinos/rivus-pinot-noir.png";
-import unRefugioMalbecPhoto from "./assets/vinos/un-refugio-malbec.png";
+import rivusMalbecReservaPhoto from "./assets/botellas/rivus-malbec-reserva.webp";
+import rivusCabernetSauvignonReservaPhoto from "./assets/botellas/rivus-cabernet-sauvignon-reserva.webp";
+import rivusPinotNoirPhoto from "./assets/botellas/rivus-pinot-noir.webp";
+import unRefugioMalbecPhoto from "./assets/botellas/un-refugio-malbec.webp";
 
-import savuMalbecPhoto from "./assets/vinos/savu-malbec.jpg";
-import savuMalbecRosadoPhoto from "./assets/vinos/savu-malbec-rosado.jpg";
-import savuSyrahPhoto from "./assets/vinos/savu-syrah.jpg";
-import savuCabernetSauvignonPhoto from "./assets/vinos/savu-cabernet-sauvignon.jpg";
-import familiaHerreroTintoPhoto from "./assets/vinos/familia-herrero-tinto-malbec-y-cabernet-sauvignon.jpg";
-import familiaHerreroBlancoPhoto from "./assets/vinos/familia-herrero-blanco-chenin.jpg";
-import donAmaroMalbecPhoto from "./assets/vinos/bodega-amaro-don-amaro-malbec.jpg";
-import enclaveSurPinotNoirPhoto from "./assets/vinos/enclave-sur-pinot-noir.jpg";
-import enclaveSurRosadoPhoto from "./assets/vinos/enclave-sur-rosado.jpg";
-import enclaveSurChardonnayPhoto from "./assets/vinos/enclave-sur-chardonnay.jpg";
-import enclaveSurMalbecPhoto from "./assets/vinos/enclave-sur-malbec.jpg";
-import enclaveSeleccionCabernetSauvignonPhoto from "./assets/vinos/enclave-seleccion-cabernet-sauvignon.jpg";
-import enclaveSurReservaMalbecBlendPhoto from "./assets/vinos/enclave-sur-reserva-malbec-blend.jpg";
-import enclaveSurReservaMalbecPhoto from "./assets/vinos/enclave-sur-reserva-malbec.jpg";
-import enclaveSurReservaCabernetFrancPhoto from "./assets/vinos/enclave-sur-reserva-cabernet-franc.jpg";
-import enclaveSurReservaCabernetSauvignonPhoto from "./assets/vinos/enclave-sur-reserva-cabernet-sauvignon.jpg";
-import enclaveSurReservaMerlotPhoto from "./assets/vinos/enclave-sur-reserva-merlot.jpg";
-import trinaBlendDeMalbecPhoto from "./assets/vinos/bodega-trina-blend-de-malbec.jpg";
-import trinaNaranjoDeCriollasPhoto from "./assets/vinos/bodega-trina-naranjo-de-criollas.jpg";
-import trinaReservaDeMalbecPhoto from "./assets/vinos/bodega-trina-reserva-de-malbec.jpg";
-import deBernardiPinotNoirPhoto from "./assets/vinos/familia-de-bernardi-pinot-noir.jpg";
-import deBernardiGewurztraminerPhoto from "./assets/vinos/familia-de-bernardi-gewurztraminer.png";
-import deBernardiMerlotPhoto from "./assets/vinos/familia-de-bernardi-merlot.jpg";
-import deBernardiMerlotRosePhoto from "./assets/vinos/familia-de-bernardi-merlot-rose.jpg";
-import araucanaRioDeLosCiervosMalbecRosePhoto from "./assets/vinos/ribera-del-cuarzo-araucana-río-de-los-ciervos-malbec-rose.jpg";
-import araucanaRioDeLosCiervosPinotNoirPhoto from "./assets/vinos/ribera-del-cuarzo-araucana-río-de-los-ciervos-pinot-noir.jpg";
-import araucanaRioDeLosCiervosMalbecPhoto from "./assets/vinos/ribera-del-cuarzo-araucana-río-de-los-ciervos-malbec.jpg";
-import araucanaAzulPhoto from "./assets/vinos/ribera-del-cuarzo-araucana-azul.jpg";
-import clasicoPatinasBlancasPhoto from "./assets/vinos/ribera-del-cuarzo-clásico-patinas-blancas.jpg";
-import clasicoMerlotRosePhoto from "./assets/vinos/ribera-del-cuarzo-clásico-merlot-rose.jpg";
-import clasicoMerlotPhoto from "./assets/vinos/ribera-del-cuarzo-clásico-merlot.jpg";
-import clasicoMalbecPhoto from "./assets/vinos/ribera-del-cuarzo-clásico-malbec.jpg";
-import parcelaUnicaPhoto from "./assets/vinos/ribera-del-cuarzo-parcela-unica.jpg";
+import savuMalbecPhoto from "./assets/botellas/savu-malbec.webp";
+import savuMalbecRosadoPhoto from "./assets/botellas/savu-malbec-rosado.webp";
+import savuSyrahPhoto from "./assets/botellas/savu-syrah.webp";
+import savuCabernetSauvignonPhoto from "./assets/botellas/savu-cabernet-sauvignon.webp";
+import familiaHerreroTintoPhoto from "./assets/botellas/familia-herrero-tinto-malbec-y-cabernet-sauvignon.webp";
+import familiaHerreroBlancoPhoto from "./assets/botellas/familia-herrero-blanco-chenin.webp";
+import donAmaroMalbecPhoto from "./assets/botellas/bodega-amaro-don-amaro-malbec.webp";
+import enclaveSurPinotNoirPhoto from "./assets/botellas/enclave-sur-pinot-noir.webp";
+import enclaveSurRosadoPhoto from "./assets/botellas/enclave-sur-rosado.webp";
+import enclaveSurChardonnayPhoto from "./assets/botellas/enclave-sur-chardonnay.webp";
+import enclaveSurMalbecPhoto from "./assets/botellas/enclave-sur-malbec.webp";
+import enclaveSeleccionCabernetSauvignonPhoto from "./assets/botellas/enclave-seleccion-cabernet-sauvignon.webp";
+import enclaveSurReservaMalbecBlendPhoto from "./assets/botellas/enclave-sur-reserva-malbec-blend.webp";
+import enclaveSurReservaMalbecPhoto from "./assets/botellas/enclave-sur-reserva-malbec.webp";
+import enclaveSurReservaCabernetFrancPhoto from "./assets/botellas/enclave-sur-reserva-cabernet-franc.webp";
+import enclaveSurReservaCabernetSauvignonPhoto from "./assets/botellas/enclave-sur-reserva-cabernet-sauvignon.webp";
+import enclaveSurReservaMerlotPhoto from "./assets/botellas/enclave-sur-reserva-merlot.webp";
+import trinaBlendDeMalbecPhoto from "./assets/botellas/bodega-trina-blend-de-malbec.webp";
+import trinaNaranjoDeCriollasPhoto from "./assets/botellas/bodega-trina-naranjo-de-criollas.webp";
+import trinaReservaDeMalbecPhoto from "./assets/botellas/bodega-trina-reserva-de-malbec.webp";
+import deBernardiPinotNoirPhoto from "./assets/botellas/familia-de-bernardi-pinot-noir.webp";
+import deBernardiGewurztraminerPhoto from "./assets/botellas/familia-de-bernardi-gewurztraminer.webp";
+import deBernardiMerlotPhoto from "./assets/botellas/familia-de-bernardi-merlot.webp";
+import deBernardiMerlotRosePhoto from "./assets/botellas/familia-de-bernardi-merlot-rose.webp";
+import araucanaRioDeLosCiervosMalbecRosePhoto from "./assets/botellas/ribera-del-cuarzo-araucana-río-de-los-ciervos-malbec-rose.webp";
+import araucanaRioDeLosCiervosPinotNoirPhoto from "./assets/botellas/ribera-del-cuarzo-araucana-río-de-los-ciervos-pinot-noir.webp";
+import araucanaRioDeLosCiervosMalbecPhoto from "./assets/botellas/ribera-del-cuarzo-araucana-río-de-los-ciervos-malbec.webp";
+import araucanaAzulPhoto from "./assets/botellas/ribera-del-cuarzo-araucana-azul.webp";
+import clasicoPatinasBlancasPhoto from "./assets/botellas/ribera-del-cuarzo-clásico-patinas-blancas.webp";
+import clasicoMerlotRosePhoto from "./assets/botellas/ribera-del-cuarzo-clásico-merlot-rose.webp";
+import clasicoMerlotPhoto from "./assets/botellas/ribera-del-cuarzo-clásico-merlot.webp";
+import clasicoMalbecPhoto from "./assets/botellas/ribera-del-cuarzo-clásico-malbec.webp";
+import parcelaUnicaPhoto from "./assets/botellas/ribera-del-cuarzo-parcela-unica.webp";
 
-import mirasJovemMalbecPhoto from "./assets/vinos/bodega-miras-jovem-malbec.jpg";
-import humbertoCanaleGranReservaMalbecPhoto from "./assets/vinos/bodega-humberto-canale-gran-reserva-malbec.jpg";
-import wapisaSauvignonBlancPhoto from "./assets/vinos/wapisa-sauvignon-blanc.jpg";
-import wapisaPinotNoirPhoto from "./assets/vinos/wapisa-pinot-noir.jpg";
-import wapisaCabernetSauvignonPhoto from "./assets/vinos/wapisa-cabernet-sauvignon.jpg";
-import wapisaMalbecPhoto from "./assets/vinos/wapisa-malbec.jpg";
+import mirasJovemMalbecPhoto from "./assets/botellas/bodega-miras-jovem-malbec.webp";
+import humbertoCanaleGranReservaMalbecPhoto from "./assets/botellas/bodega-humberto-canale-gran-reserva-malbec.webp";
+import wapisaSauvignonBlancPhoto from "./assets/botellas/wapisa-sauvignon-blanc.webp";
+import wapisaPinotNoirPhoto from "./assets/botellas/wapisa-pinot-noir.webp";
+import wapisaCabernetSauvignonPhoto from "./assets/botellas/wapisa-cabernet-sauvignon.webp";
+import wapisaMalbecPhoto from "./assets/botellas/wapisa-malbec.webp";
 
 // Fotos reales de Antigua Bodega Patagónica (reemplazan las imágenes viejas /wines/antigua-*.png)
-import antiguaUnSauvignonBlancPhoto from "./assets/vinos/antigua-bodega-patagonica-un-sauvignon-blanc.jpg";
-import antiguaUnChardonnayPhoto from "./assets/vinos/antigua-bodega-patagonica-un-chardonnay.jpg";
-import antiguaUnRosePhoto from "./assets/vinos/antigua-bodega-patagonica-un-rose.jpg";
-import antiguaUnMalbecReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-malbec-reserva.jpg";
-import antiguaUnPinotNoirReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-pinot-noir-reserva.jpg";
-import antiguaUnGranCorteReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-gran-corte-reserva.jpg";
-import antiguaUnMalbecGranReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-malbec-gran-reserva.jpg";
-import antiguaUnMerlotGranReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-merlot-gran-reserva.jpg";
-import antiguaBellacoPinotNoirPhoto from "./assets/vinos/antigua-bodega-patagonica-bellaco-malcriado-pinot-noir.jpg";
-import antiguaBellacoMerlotPhoto from "./assets/vinos/antigua-bodega-patagonica-bellaco-malcriado-merlot.jpg";
-import antiguaBellacoMalbecPhoto from "./assets/vinos/antigua-bodega-patagonica-bellaco-malcriado-malbec.jpg";
-import antiguaUnPinotNoirGranReservaPhoto from "./assets/vinos/antigua-bodega-patagonica-un-pinot-noir-gran-reserva.jpg";
+import fincaFraschettiPinotNoirPhoto from "./assets/botellas/finca-fraschetti-pinot-noir.webp";
+import antiguaUnSauvignonBlancPhoto from "./assets/botellas/antigua-bodega-patagonica-un-sauvignon-blanc.webp";
+import antiguaUnChardonnayPhoto from "./assets/botellas/antigua-bodega-patagonica-un-chardonnay.webp";
+import antiguaUnRosePhoto from "./assets/botellas/antigua-bodega-patagonica-un-rose.webp";
+import antiguaUnMalbecReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-malbec-reserva.webp";
+import antiguaUnPinotNoirReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-pinot-noir-reserva.webp";
+import antiguaUnGranCorteReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-gran-corte-reserva.webp";
+import antiguaUnMalbecGranReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-malbec-gran-reserva.webp";
+import antiguaUnMerlotGranReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-merlot-gran-reserva.webp";
+import antiguaBellacoPinotNoirPhoto from "./assets/botellas/antigua-bodega-patagonica-bellaco-malcriado-pinot-noir.webp";
+import antiguaBellacoMerlotPhoto from "./assets/botellas/antigua-bodega-patagonica-bellaco-malcriado-merlot.webp";
+import antiguaBellacoMalbecPhoto from "./assets/botellas/antigua-bodega-patagonica-bellaco-malcriado-malbec.webp";
+import antiguaUnPinotNoirGranReservaPhoto from "./assets/botellas/antigua-bodega-patagonica-un-pinot-noir-gran-reserva.webp";
 
 // Prompt 2 — Alto Valle tanda 1 + Bodega Costa: fotos de portada
 import bodegaCostaPhoto from "./assets/bodega-fotos/bodega-costa.jpg";
@@ -278,60 +233,60 @@ import bodegaAgrestisPhoto from "./assets/bodega-fotos/bodega-agrestis.jpg";
 import bodegaHumbertoTronelliPhoto from "./assets/bodega-fotos/bodega-humberto-tronelli.png";
 
 // Prompt 2 — Bodega Costa
-import bodegaCostaChardonnayPhoto from "./assets/vinos/bodega-costa-chardonnay.jpg";
-import bodegaCostaRieslingPhoto from "./assets/vinos/bodega-costa-riesling.jpg";
-import bodegaCostaPinotNoirPhoto from "./assets/vinos/bodega-costa-pinot-noir.jpg";
-import bodegaCostaMalbecPhoto from "./assets/vinos/bodega-costa-malbec.jpg";
-import bodegaCostaPetitVerdotPhoto from "./assets/vinos/bodega-costa-petit-verdot.jpg";
+import bodegaCostaChardonnayPhoto from "./assets/botellas/bodega-costa-chardonnay.webp";
+import bodegaCostaRieslingPhoto from "./assets/botellas/bodega-costa-riesling.webp";
+import bodegaCostaPinotNoirPhoto from "./assets/botellas/bodega-costa-pinot-noir.webp";
+import bodegaCostaMalbecPhoto from "./assets/botellas/bodega-costa-malbec.webp";
+import bodegaCostaPetitVerdotPhoto from "./assets/botellas/bodega-costa-petit-verdot.webp";
 
 // Prompt 2 — Chacras de Fígaro
-import chacrasDelFigaroPrimoBacioMalbecPhoto from "./assets/vinos/chacras-del-figaro-primo-bacio-malbec.jpg";
-import chacrasDelFigaroFigaro9Photo from "./assets/vinos/chacras-del-figaro-figaro-9.jpg";
+import chacrasDelFigaroPrimoBacioMalbecPhoto from "./assets/botellas/chacras-del-figaro-primo-bacio-malbec.webp";
+import chacrasDelFigaroFigaro9Photo from "./assets/botellas/chacras-del-figaro-figaro-9.webp";
 
 // Prompt 2 — Familia Dellanzo
-import dellanzoPuntaDeRielBlendEstibaUnicaPhoto from "./assets/vinos/bodega-familia-dellanzo-punta-de-riel-blend-estiba-unica.jpg";
-import dellanzoPuntaDeRielMalbecPhoto from "./assets/vinos/bodega-familia-dellanzo-punta-de-riel-malbec.jpg";
-import dellanzoBuonaTerraRosadoPhoto from "./assets/vinos/bodega-familia-dellanzo-buona-terra-rosado.jpg";
-import dellanzoBuonaTerraTorrontesPhoto from "./assets/vinos/bodega-familia-dellanzo-buona-terra-torrontes.jpg";
+import dellanzoPuntaDeRielBlendEstibaUnicaPhoto from "./assets/botellas/bodega-familia-dellanzo-punta-de-riel-blend-estiba-unica.webp";
+import dellanzoPuntaDeRielMalbecPhoto from "./assets/botellas/bodega-familia-dellanzo-punta-de-riel-malbec.webp";
+import dellanzoBuonaTerraRosadoPhoto from "./assets/botellas/bodega-familia-dellanzo-buona-terra-rosado.webp";
+import dellanzoBuonaTerraTorrontesPhoto from "./assets/botellas/bodega-familia-dellanzo-buona-terra-torrontes.webp";
 
 // Prompt 2 — San Sebastián
-import sanSebastianLechuzaReservaMalbecPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-lechuza-reserva-malbec.jpg";
-import sanSebastianLechuzaReservaCabernetFrancPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-lechuza-reserva-cabernet-franc.jpg";
-import sanSebastianLechuzaReservaMerlotPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-lechuza-reserva-merlot.jpg";
-import sanSebastianLechuzaReservaTrousseauPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-lechuza-reserva-trousseau.jpg";
-import sanSebastianGranReservaLechuzaBlendPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-gran-reserva-lechuza-blend-malbec-merlot.jpg";
-import sanSebastianFenomenoMalbecRosePhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-fenómeno-malbec-rose.jpg";
-import sanSebastianFenomenoMalbecPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-fenómeno-malbec.jpg";
-import sanSebastianFenomenoNaranjoTorrontesPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-fenómeno-naranjo-torrontes.jpg";
-import sanSebastianFenomenoMerlotPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-fenómeno-merlot.jpg";
-import sanSebastianReservaHollejosCabernetFrancPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-reserva-hollejos-cabernet-franc.jpg";
-import sanSebastianReservaHollejosMalbecPhoto from "./assets/vinos/bodega-y-viñedos-san-sebastian-reserva-hollejos-malbec.jpg";
+import sanSebastianLechuzaReservaMalbecPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-lechuza-reserva-malbec.webp";
+import sanSebastianLechuzaReservaCabernetFrancPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-lechuza-reserva-cabernet-franc.webp";
+import sanSebastianLechuzaReservaMerlotPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-lechuza-reserva-merlot.webp";
+import sanSebastianLechuzaReservaTrousseauPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-lechuza-reserva-trousseau.webp";
+import sanSebastianGranReservaLechuzaBlendPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-gran-reserva-lechuza-blend-malbec-merlot.webp";
+import sanSebastianFenomenoMalbecRosePhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-fenómeno-malbec-rose.webp";
+import sanSebastianFenomenoMalbecPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-fenómeno-malbec.webp";
+import sanSebastianFenomenoNaranjoTorrontesPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-fenómeno-naranjo-torrontes.webp";
+import sanSebastianFenomenoMerlotPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-fenómeno-merlot.webp";
+import sanSebastianReservaHollejosCabernetFrancPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-reserva-hollejos-cabernet-franc.webp";
+import sanSebastianReservaHollejosMalbecPhoto from "./assets/botellas/bodega-y-viñedos-san-sebastian-reserva-hollejos-malbec.webp";
 
 // Prompt 2 — Gennari
-import gennariMalbecPhoto from "./assets/vinos/bodega-gennari-malbec.jpg";
-import gennariRosePhoto from "./assets/vinos/bodega-gennari-rose.jpg";
-import gennariSingleVineyardPhoto from "./assets/vinos/bodega-gennari-single-vineyard.jpg";
+import gennariMalbecPhoto from "./assets/botellas/bodega-gennari-malbec.webp";
+import gennariRosePhoto from "./assets/botellas/bodega-gennari-rose.webp";
+import gennariSingleVineyardPhoto from "./assets/botellas/bodega-gennari-single-vineyard.webp";
 
 // Prompt 2 — Aonikenk
-import aonikenkPincenMerlotPhoto from "./assets/vinos/bodega-aonikenk-pincen-merlot.jpg";
-import aonikenkPincenCabernetSauvignonPhoto from "./assets/vinos/bodega-aonikenk-pincen-cabernet-sauvignon.jpg";
-import aonikenkPincenRosadoPhoto from "./assets/vinos/bodega-aonikenk-pincen-rosado.jpg";
+import aonikenkPincenMerlotPhoto from "./assets/botellas/bodega-aonikenk-pincen-merlot.webp";
+import aonikenkPincenCabernetSauvignonPhoto from "./assets/botellas/bodega-aonikenk-pincen-cabernet-sauvignon.webp";
+import aonikenkPincenRosadoPhoto from "./assets/botellas/bodega-aonikenk-pincen-rosado.webp";
 
 // Prompt 2 — Agrestis
-import agrestisMalbecPhoto from "./assets/vinos/bodega-agrestis-malbec.jpg";
-import agrestisCabernetSauvignonPhoto from "./assets/vinos/bodega-agrestis-cabernet-sauvignon.jpg";
-import agrestisTenuisPinotNoirPhoto from "./assets/vinos/bodega-agrestis-tenuis-pinot-noir.jpg";
+import agrestisMalbecPhoto from "./assets/botellas/bodega-agrestis-malbec.webp";
+import agrestisCabernetSauvignonPhoto from "./assets/botellas/bodega-agrestis-cabernet-sauvignon.webp";
+import agrestisTenuisPinotNoirPhoto from "./assets/botellas/bodega-agrestis-tenuis-pinot-noir.webp";
 
 // Prompt 2 — Tronelli
-import tronelliGranReservaCabernetFrancPhoto from "./assets/vinos/bodega-humberto-tronelli-gran-reserva-cabernet-franc.jpg";
-import tronelliGranReservaMalbecPhoto from "./assets/vinos/bodega-humberto-tronelli-gran-reserva-malbec.jpg";
-import tronelliReservaMalbecPhoto from "./assets/vinos/bodega-humberto-tronelli-reserva-malbec.jpg";
-import tronelliMalbecPhoto from "./assets/vinos/bodega-humberto-tronelli-malbec.jpg";
-import tronelliMerlotPhoto from "./assets/vinos/bodega-humberto-tronelli-merlot.jpg";
-import tronelliRosePhoto from "./assets/vinos/bodega-humberto-tronelli-rose.jpg";
-import tronelliTorrontesPhoto from "./assets/vinos/bodega-humberto-tronelli-torrontes.jpg";
-import tronelliCosechaTardiaPhoto from "./assets/vinos/bodega-humberto-tronelli-cosecha-tardia.jpg";
-import tronelliBlendPhoto from "./assets/vinos/bodega-humberto-tronelli-blend-malbec-cabernet-franc-merlot.jpg";
+import tronelliGranReservaCabernetFrancPhoto from "./assets/botellas/bodega-humberto-tronelli-gran-reserva-cabernet-franc.webp";
+import tronelliGranReservaMalbecPhoto from "./assets/botellas/bodega-humberto-tronelli-gran-reserva-malbec.webp";
+import tronelliReservaMalbecPhoto from "./assets/botellas/bodega-humberto-tronelli-reserva-malbec.webp";
+import tronelliMalbecPhoto from "./assets/botellas/bodega-humberto-tronelli-malbec.webp";
+import tronelliMerlotPhoto from "./assets/botellas/bodega-humberto-tronelli-merlot.webp";
+import tronelliRosePhoto from "./assets/botellas/bodega-humberto-tronelli-rose.webp";
+import tronelliTorrontesPhoto from "./assets/botellas/bodega-humberto-tronelli-torrontes.webp";
+import tronelliCosechaTardiaPhoto from "./assets/botellas/bodega-humberto-tronelli-cosecha-tardia.webp";
+import tronelliBlendPhoto from "./assets/botellas/bodega-humberto-tronelli-blend-malbec-cabernet-franc-merlot.webp";
 
 // Prompt 3 — Alto Valle tanda final: fotos de portada
 import bodegaWeinglasPhoto from "./assets/bodega-fotos/bodega-weinglas.jpeg";
@@ -349,161 +304,161 @@ import bodegaDominioDeFerenezaPhoto from "./assets/bodega-fotos/bodega-dominio-d
 import bodegaGeromeMarteauPhoto from "./assets/bodega-fotos/bodega-gerome-marteau.jpeg";
 
 // Prompt 3 — Weinglas
-import weinglasQuinta12MerlotPhoto from "./assets/vinos/bodega-weinglas-quinta-12-merlot.jpg";
-import weinglasQuinta12MalbecPhoto from "./assets/vinos/bodega-weinglas-quinta-12-malbec.jpg";
-import weinglasBlackGranReservaMerlotPhoto from "./assets/vinos/bodega-weinglas-black-gran-reserva-merlot.jpg";
-import weinglasBlackGranReservaCabernetSauvignonPhoto from "./assets/vinos/bodega-weinglas-black-gran-reserva-cabernet-sauvignon.jpg";
-import weinglasBlackGranReservaMalbecPhoto from "./assets/vinos/bodega-weinglas-black-gran-reserva-malbec.jpg";
+import weinglasQuinta12MerlotPhoto from "./assets/botellas/bodega-weinglas-quinta-12-merlot.webp";
+import weinglasQuinta12MalbecPhoto from "./assets/botellas/bodega-weinglas-quinta-12-malbec.webp";
+import weinglasBlackGranReservaMerlotPhoto from "./assets/botellas/bodega-weinglas-black-gran-reserva-merlot.webp";
+import weinglasBlackGranReservaCabernetSauvignonPhoto from "./assets/botellas/bodega-weinglas-black-gran-reserva-cabernet-sauvignon.webp";
+import weinglasBlackGranReservaMalbecPhoto from "./assets/botellas/bodega-weinglas-black-gran-reserva-malbec.webp";
 
 // Prompt 3 — Fabre Montmayou
-import fabreMontmayouGranReservaMerlotPhoto from "./assets/vinos/bodega-fabre-montmayou-patagonia-gran-reserva-merlot.jpg";
-import fabreMontmayouBarrelSelectMalbecPhoto from "./assets/vinos/bodega-fabre-montmayou-patagonia-gran-reserva-malbec.jpg";
+import fabreMontmayouGranReservaMerlotPhoto from "./assets/botellas/bodega-fabre-montmayou-patagonia-gran-reserva-merlot.webp";
+import fabreMontmayouBarrelSelectMalbecPhoto from "./assets/botellas/bodega-fabre-montmayou-patagonia-gran-reserva-malbec.webp";
 
 // Prompt 3 — Viñas del Lago Pellegrini
-import vinasDelLagoCabernetSauvignonPhoto from "./assets/vinos/viñas-del-lago-pellegrini-cabernet-sauvignon.jpg";
-import vinasDelLagoMalbecPhoto from "./assets/vinos/viñas-del-lago-pellegrini-malbec.jpg";
-import vinasDelLagoMerlotPhoto from "./assets/vinos/viñas-del-lago-pellegrini-merlot.jpg";
+import vinasDelLagoCabernetSauvignonPhoto from "./assets/botellas/viñas-del-lago-pellegrini-cabernet-sauvignon.webp";
+import vinasDelLagoMalbecPhoto from "./assets/botellas/viñas-del-lago-pellegrini-malbec.webp";
+import vinasDelLagoMerlotPhoto from "./assets/botellas/viñas-del-lago-pellegrini-merlot.webp";
 
 // Prompt 3 — Tierra del Viento
-import tierraDelVientoReservaMalbecPhoto from "./assets/vinos/bodega-tierra-del-viento-reserva-malbec.jpg";
-import tierraDelVientoReservaSyrahPhoto from "./assets/vinos/bodega-tierra-del-viento-reserva-syrah.jpg";
-import tierraDelVientoMalbecPhoto from "./assets/vinos/bodega-tierra-del-viento-malbec.jpg";
-import tierraDelVientoMerlotPhoto from "./assets/vinos/bodega-tierra-del-viento-merlot.jpg";
+import tierraDelVientoReservaMalbecPhoto from "./assets/botellas/bodega-tierra-del-viento-reserva-malbec.webp";
+import tierraDelVientoReservaSyrahPhoto from "./assets/botellas/bodega-tierra-del-viento-reserva-syrah.webp";
+import tierraDelVientoMalbecPhoto from "./assets/botellas/bodega-tierra-del-viento-malbec.webp";
+import tierraDelVientoMerlotPhoto from "./assets/botellas/bodega-tierra-del-viento-merlot.webp";
 
 // Prompt 3 — Moschini
-import moschiniKm1120MalbecReservaPhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-malbec-reserva.jpg";
-import moschiniKm1120MalbecJovenPhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-malbec.jpg";
-import moschiniKm1120MerlotPhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-merlot.jpg";
-import moschiniKm1120CabernetFrancPhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-cabernet-franc.jpg";
-import moschiniDolzoBlancoNaturalDulcePhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-dolzo-blanco-natural-dulce.jpg";
-import moschiniBlancoPhoto from "./assets/vinos/bodega-y-viñedos-moschini-km-1120-blanco.jpg";
+import moschiniKm1120MalbecReservaPhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-malbec-reserva.webp";
+import moschiniKm1120MalbecJovenPhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-malbec.webp";
+import moschiniKm1120MerlotPhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-merlot.webp";
+import moschiniKm1120CabernetFrancPhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-cabernet-franc.webp";
+import moschiniDolzoBlancoNaturalDulcePhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-dolzo-blanco-natural-dulce.webp";
+import moschiniBlancoPhoto from "./assets/botellas/bodega-y-viñedos-moschini-km-1120-blanco.webp";
 
 // Prompt 3 — Bodega Chacra
-import chacraRokaMalbecPhoto from "./assets/vinos/bodega-chacra-roka-malbec.jpg";
-import chacraLunitaPinotNoirPhoto from "./assets/vinos/bodega-chacra-lunita-pinot-noir.jpg";
-import chacraMainqueChardonnayPhoto from "./assets/vinos/bodega-chacra-mainque-chardonnay.jpg";
-import chacraChardonnayPhoto from "./assets/vinos/bodega-chacra-chardonnay.jpg";
-import chacraCincuentaYCincoPinotNoirPhoto from "./assets/vinos/bodega-chacra-cincuenta-y-cinco-pinot-noir.jpg";
-import chacraTreintaYDosPinotNoirPhoto from "./assets/vinos/bodega-chacra-treinta-y-dos-pinot-noir.jpg";
-import chacraTroussseauPhoto from "./assets/vinos/bodega-chacra-trosseau.jpg";
-import chacraSinAzufrePinotNoirPhoto from "./assets/vinos/bodega-chacra-sin-azufre-pinot-noir.jpg";
-import chacraBardaPinotNoirPhoto from "./assets/vinos/bodega-chacra-barda-pinot-noir.jpg";
+import chacraRokaMalbecPhoto from "./assets/botellas/bodega-chacra-roka-malbec.webp";
+import chacraLunitaPinotNoirPhoto from "./assets/botellas/bodega-chacra-lunita-pinot-noir.webp";
+import chacraMainqueChardonnayPhoto from "./assets/botellas/bodega-chacra-mainque-chardonnay.webp";
+import chacraChardonnayPhoto from "./assets/botellas/bodega-chacra-chardonnay.webp";
+import chacraCincuentaYCincoPinotNoirPhoto from "./assets/botellas/bodega-chacra-cincuenta-y-cinco-pinot-noir.webp";
+import chacraTreintaYDosPinotNoirPhoto from "./assets/botellas/bodega-chacra-treinta-y-dos-pinot-noir.webp";
+import chacraTroussseauPhoto from "./assets/botellas/bodega-chacra-trosseau.webp";
+import chacraSinAzufrePinotNoirPhoto from "./assets/botellas/bodega-chacra-sin-azufre-pinot-noir.webp";
+import chacraBardaPinotNoirPhoto from "./assets/botellas/bodega-chacra-barda-pinot-noir.webp";
 
 // Prompt 3 — Bodega Noemía
-import noemiaALisaMalbecPhoto from "./assets/vinos/bodega-noemia-alisa-malbec.jpg";
-import noemiaJAlbertoMalbecPhoto from "./assets/vinos/bodega-noemia-j-alberto-malbec.jpg";
-import noemiaMalbecPhoto from "./assets/vinos/bodega-noemia-malbec.jpg";
+import noemiaALisaMalbecPhoto from "./assets/botellas/bodega-noemia-alisa-malbec.webp";
+import noemiaJAlbertoMalbecPhoto from "./assets/botellas/bodega-noemia-j-alberto-malbec.webp";
+import noemiaMalbecPhoto from "./assets/botellas/bodega-noemia-malbec.webp";
 
 // Prompt 3 — Favretto
-import favretto70AniosPhoto from "./assets/vinos/bodega-favretto-ferruiccio-favretto-70-años-malbec-cabernet-sauvignon.jpg";
-import favrettoGranMalbecPhoto from "./assets/vinos/bodega-favretto-ferruiccio-favretto-gran-malbec.jpg";
-import favrettoOirMerlotPhoto from "./assets/vinos/bodega-favretto-oir-merlot.jpg";
-import favrettoOirCabernetFrancPhoto from "./assets/vinos/bodega-favretto-oir-cabernet-franc.jpg";
-import favrettoOirSauvignonBlancPhoto from "./assets/vinos/bodega-favretto-oir-sauvignon-blanc.jpg";
-import favrettoOirSyrahPhoto from "./assets/vinos/bodega-favretto-oir-syrah.jpg";
-import favrettoOirPinotNoirPhoto from "./assets/vinos/bodega-favretto-oir-pinot-noir.jpg";
+import favretto70AniosPhoto from "./assets/botellas/bodega-favretto-ferruiccio-favretto-70-años-malbec-cabernet-sauvignon.webp";
+import favrettoGranMalbecPhoto from "./assets/botellas/bodega-favretto-ferruiccio-favretto-gran-malbec.webp";
+import favrettoOirMerlotPhoto from "./assets/botellas/bodega-favretto-oir-merlot.webp";
+import favrettoOirCabernetFrancPhoto from "./assets/botellas/bodega-favretto-oir-cabernet-franc.webp";
+import favrettoOirSauvignonBlancPhoto from "./assets/botellas/bodega-favretto-oir-sauvignon-blanc.webp";
+import favrettoOirSyrahPhoto from "./assets/botellas/bodega-favretto-oir-syrah.webp";
+import favrettoOirPinotNoirPhoto from "./assets/botellas/bodega-favretto-oir-pinot-noir.webp";
 
 // Prompt 3 — Flor del Prado
-import florDelPradoPinotNoirPhoto from "./assets/vinos/bodega-flor-del-prado-pinot-noir.jpg";
-import florDelPradoChardonnayPhoto from "./assets/vinos/bodega-flor-del-prado-chardonnay.jpg";
-import florDelPradoSauvignonBlancPhoto from "./assets/vinos/bodega-flor-del-prado-sauvignon-blanc.jpg";
-import florDelPradoMalbecRosePhoto from "./assets/vinos/bodega-flor-del-prado-malbec-rose.jpg";
-import florDelPradoMalbecPhoto from "./assets/vinos/bodega-flor-del-prado-malbec.jpg";
-import florDelPradoCabernetFrancPhoto from "./assets/vinos/bodega-flor-del-prado-cabernet-franc.jpg";
+import florDelPradoPinotNoirPhoto from "./assets/botellas/bodega-flor-del-prado-pinot-noir.webp";
+import florDelPradoChardonnayPhoto from "./assets/botellas/bodega-flor-del-prado-chardonnay.webp";
+import florDelPradoSauvignonBlancPhoto from "./assets/botellas/bodega-flor-del-prado-sauvignon-blanc.webp";
+import florDelPradoMalbecRosePhoto from "./assets/botellas/bodega-flor-del-prado-malbec-rose.webp";
+import florDelPradoMalbecPhoto from "./assets/botellas/bodega-flor-del-prado-malbec.webp";
+import florDelPradoCabernetFrancPhoto from "./assets/botellas/bodega-flor-del-prado-cabernet-franc.webp";
 
 // Prompt 3 — Bonomi y Bernal
-import bonomiYBernalTorminiBlancDeBlancsPhoto from "./assets/vinos/bodega-bonomi-y-bernal-tormini-blanc-de-blancs.jpg";
-import bonomiYBernalVerziereMalbecPhoto from "./assets/vinos/bodega-bonomi-y-bernal-tormini-verziere-malbec.jpg";
-import bonomiYBernalSelvapianaBlendDeGuardaPhoto from "./assets/vinos/bodega-bonomi-y-bernal-selvapiana-blend-de-guarda.jpeg";
+import bonomiYBernalTorminiBlancDeBlancsPhoto from "./assets/botellas/bodega-bonomi-y-bernal-tormini-blanc-de-blancs.webp";
+import bonomiYBernalVerziereMalbecPhoto from "./assets/botellas/bodega-bonomi-y-bernal-tormini-verziere-malbec.webp";
+import bonomiYBernalSelvapianaBlendDeGuardaPhoto from "./assets/botellas/bodega-bonomi-y-bernal-selvapiana-blend-de-guarda.webp";
 
 // Prompt 3 — Pujante (Arrayán)
-import pujanteArrayanGranPinotPhoto from "./assets/vinos/bodega-pujante-viñedos-patagonicos-arrayan-gran-pinot.jpg";
-import pujanteArrayanGranMalbecPhoto from "./assets/vinos/bodega-pujante-viñedos-patagonicos-arrayan-gran-malbec.jpg";
-import pujanteArrayanMalbecBurdeosEcoPhoto from "./assets/vinos/bodega-pujante-viñedos-patagonicos-arrayan-malbec-burdeos-eco.jpg";
-import pujanteArrayanCabernetFrancMalbecBurdeosEcoPhoto from "./assets/vinos/bodega-pujante-viñedos-patagonicos-arrayan-cabernet-franc-malbec-burdeos-eco.jpg";
+import pujanteArrayanGranPinotPhoto from "./assets/botellas/bodega-pujante-viñedos-patagonicos-arrayan-gran-pinot.webp";
+import pujanteArrayanGranMalbecPhoto from "./assets/botellas/bodega-pujante-viñedos-patagonicos-arrayan-gran-malbec.webp";
+import pujanteArrayanMalbecBurdeosEcoPhoto from "./assets/botellas/bodega-pujante-viñedos-patagonicos-arrayan-malbec-burdeos-eco.webp";
+import pujanteArrayanCabernetFrancMalbecBurdeosEcoPhoto from "./assets/botellas/bodega-pujante-viñedos-patagonicos-arrayan-cabernet-franc-malbec-burdeos-eco.webp";
 
 // Prompt 3 — Dominio de Freneza
-import ferenezaLaVojaPinotNoirPhoto from "./assets/vinos/bodega-dominio-de-fereneza-la-voja-pinot-noir.jpg";
-import ferenezaLaVojaChardonnayPhoto from "./assets/vinos/bodega-dominio-de-fereneza-la-voja-chardonnay.jpg";
-import ferenezaLaFerenezaPinotNoirPhoto from "./assets/vinos/bodega-dominio-de-fereneza-la-freneza-pinot-noir.jpg";
-import ferenezaLaRufaPinotNoirRosePhoto from "./assets/vinos/bodega-dominio-de-fereneza-la-rufa-pinot-noir-rose.jpg";
-import ferenezaIlKavaliroPhoto from "./assets/vinos/bodega-dominio-de-fereneza-il-kavaliro.jpg";
+import ferenezaLaVojaPinotNoirPhoto from "./assets/botellas/bodega-dominio-de-fereneza-la-voja-pinot-noir.webp";
+import ferenezaLaVojaChardonnayPhoto from "./assets/botellas/bodega-dominio-de-fereneza-la-voja-chardonnay.webp";
+import ferenezaLaFerenezaPinotNoirPhoto from "./assets/botellas/bodega-dominio-de-fereneza-la-freneza-pinot-noir.webp";
+import ferenezaLaRufaPinotNoirRosePhoto from "./assets/botellas/bodega-dominio-de-fereneza-la-rufa-pinot-noir-rose.webp";
+import ferenezaIlKavaliroPhoto from "./assets/botellas/bodega-dominio-de-fereneza-il-kavaliro.webp";
 
 // Prompt 3 — Gérôme Marteau
-import geromeMarteauJovenMalbecPhoto from "./assets/vinos/bodega-gerome-marteau-linea-joven-malbec.jpg";
-import geromeMarteauRoseDeMalbecPhoto from "./assets/vinos/bodega-gerome-marteau-rose-de-malbec.jpg";
-import geromeMarteauTorrontesTardioPhoto from "./assets/vinos/bodega-gerome-marteau-torrontes-tardio.jpg";
-import geromeMarteauTorrontesPhoto from "./assets/vinos/bodega-gerome-marteau-torrontes.jpg";
-import geromeMarteauPremiumMalbecPhoto from "./assets/vinos/bodega-gerome-marteau-premium-malbec.jpg";
-import geromeMarteauPremiumMerlotPhoto from "./assets/vinos/bodega-gerome-marteau-premium-merlot.jpg";
-import geromeMarteauReservaCabernetFrancPhoto from "./assets/vinos/bodega-gerome-marteau-reserva-cabernet-franc.jpg";
-import geromeMarteauReservaMalbecPhoto from "./assets/vinos/bodega-gerome-marteau-reserva-malbec.jpg";
-import geromeMarteauRebecaDeTerroirsPhoto from "./assets/vinos/bodega-gerome-marteau-rebeca-de-terroirs.jpg";
+import geromeMarteauJovenMalbecPhoto from "./assets/botellas/bodega-gerome-marteau-linea-joven-malbec.webp";
+import geromeMarteauRoseDeMalbecPhoto from "./assets/botellas/bodega-gerome-marteau-rose-de-malbec.webp";
+import geromeMarteauTorrontesTardioPhoto from "./assets/botellas/bodega-gerome-marteau-torrontes-tardio.webp";
+import geromeMarteauTorrontesPhoto from "./assets/botellas/bodega-gerome-marteau-torrontes.webp";
+import geromeMarteauPremiumMalbecPhoto from "./assets/botellas/bodega-gerome-marteau-premium-malbec.webp";
+import geromeMarteauPremiumMerlotPhoto from "./assets/botellas/bodega-gerome-marteau-premium-merlot.webp";
+import geromeMarteauReservaCabernetFrancPhoto from "./assets/botellas/bodega-gerome-marteau-reserva-cabernet-franc.webp";
+import geromeMarteauReservaMalbecPhoto from "./assets/botellas/bodega-gerome-marteau-reserva-malbec.webp";
+import geromeMarteauRebecaDeTerroirsPhoto from "./assets/botellas/bodega-gerome-marteau-rebeca-de-terroirs.webp";
 
-import videlaDornaGranCalfuenMalbecPhoto from "./assets/vinos/videla-dorna-gran-calfuen-malbec.jpg";
+import videlaDornaGranCalfuenMalbecPhoto from "./assets/botellas/videla-dorna-gran-calfuen-malbec.webp";
 
 // Fotos reales que reemplazan las imágenes viejas de fichas ya cargadas (Aniello, Miras, Humberto Canale, Videla Dorna)
-import anielo006MerlotPhoto from "./assets/vinos/bodega-finca-anielo-006-merlot.jpg";
-import anielo006PinotNoirPhoto from "./assets/vinos/bodega-finca-anielo-006-pinot-noir.jpg";
-import mirasPinotSalvajeCuriosoPhoto from "./assets/vinos/bodega-miras-pinot-salvaje-curiosos.jpg";
-import humbertoCanaleOldVineyardPinotNoirPhoto from "./assets/vinos/bodega-humberto-canale-old-vineyard-pinot-noir.jpg";
-import videlaDornaCalfuenPinotNoirReservaPhoto from "./assets/vinos/videla-dorna-calfuen-pinot-noir-reserva.jpg";
+import anielo006MerlotPhoto from "./assets/botellas/bodega-finca-anielo-006-merlot.webp";
+import anielo006PinotNoirPhoto from "./assets/botellas/bodega-finca-anielo-006-pinot-noir.webp";
+import mirasPinotSalvajeCuriosoPhoto from "./assets/botellas/bodega-miras-pinot-salvaje-curiosos.webp";
+import humbertoCanaleOldVineyardPinotNoirPhoto from "./assets/botellas/bodega-humberto-canale-old-vineyard-pinot-noir.webp";
+import videlaDornaCalfuenPinotNoirReservaPhoto from "./assets/botellas/videla-dorna-calfuen-pinot-noir-reserva.webp";
 
 // Catálogo nuevo — Bodega Finca Aniello
-import anielo006ChardonnayPhoto from "./assets/vinos/bodega-finca-anielo-006-chardonnay.jpg";
-import anielo006MalbecPhoto from "./assets/vinos/bodega-finca-anielo-006-malbec.jpg";
-import anieloSoilPinotNoirPhoto from "./assets/vinos/bodega-finca-anielo-soil-pinot-noir.jpg";
-import anieloSoilMalbecPhoto from "./assets/vinos/bodega-finca-anielo-soil-malbec.jpg";
-import anieloSoilMerlotPhoto from "./assets/vinos/bodega-finca-anielo-soil-merlot.jpg";
-import anieloSoilBlancoPinotNoirPhoto from "./assets/vinos/bodega-finca-anielo-soil-blanco-pinot-noir.jpg";
-import anieloVina1932TrousseauPhoto from "./assets/vinos/bodega-finca-anielo-viña-1932-trousseau.jpg";
+import anielo006ChardonnayPhoto from "./assets/botellas/bodega-finca-anielo-006-chardonnay.webp";
+import anielo006MalbecPhoto from "./assets/botellas/bodega-finca-anielo-006-malbec.webp";
+import anieloSoilPinotNoirPhoto from "./assets/botellas/bodega-finca-anielo-soil-pinot-noir.webp";
+import anieloSoilMalbecPhoto from "./assets/botellas/bodega-finca-anielo-soil-malbec.webp";
+import anieloSoilMerlotPhoto from "./assets/botellas/bodega-finca-anielo-soil-merlot.webp";
+import anieloSoilBlancoPinotNoirPhoto from "./assets/botellas/bodega-finca-anielo-soil-blanco-pinot-noir.webp";
+import anieloVina1932TrousseauPhoto from "./assets/botellas/bodega-finca-anielo-viña-1932-trousseau.webp";
 
 // Catálogo nuevo — Bodega Miras
-import mirasCrianzaMalbecPhoto from "./assets/vinos/bodega-miras-crianza-malbec.jpg";
-import mirasCrianzaMerlotPhoto from "./assets/vinos/bodega-miras-crianza-merlot.jpg";
-import familiaMirasMalbecPhoto from "./assets/vinos/bodega-miras-familia-miras-malbec.jpg";
-import familiaMirasSemillonPhoto from "./assets/vinos/bodega-miras-familia-miras-semillon.jpg";
-import mirasJovemChardonnayPhoto from "./assets/vinos/bodega-miras-jovem-chardonnay.jpg";
-import mirasJovemMerlotPhoto from "./assets/vinos/bodega-miras-jovem-merlot.jpg";
-import mirasNaranjoCuriososPhoto from "./assets/vinos/bodega-miras-jovem-naranjo-curiosos.jpg";
-import mirasJovemPinotNoirPhoto from "./assets/vinos/bodega-miras-jovem-pinot-noir.jpg";
-import mirasJovemRosePhoto from "./assets/vinos/bodega-miras-jovem-rose.jpg";
-import mirasJovemSemillonPhoto from "./assets/vinos/bodega-miras-jovem-semillon.jpg";
-import mirasTrosseauCuriosoPhoto from "./assets/vinos/bodega-miras-jovem-trosseau-curiosos.jpg";
-import mirasLivianoMalbecPhoto from "./assets/vinos/bodega-miras-liviano-malbec.jpg";
+import mirasCrianzaMalbecPhoto from "./assets/botellas/bodega-miras-crianza-malbec.webp";
+import mirasCrianzaMerlotPhoto from "./assets/botellas/bodega-miras-crianza-merlot.webp";
+import familiaMirasMalbecPhoto from "./assets/botellas/bodega-miras-familia-miras-malbec.webp";
+import familiaMirasSemillonPhoto from "./assets/botellas/bodega-miras-familia-miras-semillon.webp";
+import mirasJovemChardonnayPhoto from "./assets/botellas/bodega-miras-jovem-chardonnay.webp";
+import mirasJovemMerlotPhoto from "./assets/botellas/bodega-miras-jovem-merlot.webp";
+import mirasNaranjoCuriososPhoto from "./assets/botellas/bodega-miras-jovem-naranjo-curiosos.webp";
+import mirasJovemPinotNoirPhoto from "./assets/botellas/bodega-miras-jovem-pinot-noir.webp";
+import mirasJovemRosePhoto from "./assets/botellas/bodega-miras-jovem-rose.webp";
+import mirasJovemSemillonPhoto from "./assets/botellas/bodega-miras-jovem-semillon.webp";
+import mirasTrosseauCuriosoPhoto from "./assets/botellas/bodega-miras-jovem-trosseau-curiosos.webp";
+import mirasLivianoMalbecPhoto from "./assets/botellas/bodega-miras-liviano-malbec.webp";
 
 // Catálogo nuevo — Humberto Canale
-import barziCanaleBlendDeFamiliaPhoto from "./assets/vinos/bodega-humberto-canale-barzi-canale-blend-de-familia.jpg";
-import barziCanalePinotNoirPhoto from "./assets/vinos/bodega-humberto-canale-barzi-canale-pinot-noir.jpg";
-import humbertoCanaleBlushPhoto from "./assets/vinos/bodega-humberto-canale-blush.jpg";
-import estateCabernetFrancPhoto from "./assets/vinos/bodega-humberto-canale-estate-cabernet-franc.jpg";
-import estateCabernetSauvignonPhoto from "./assets/vinos/bodega-humberto-canale-estate-cabernet-sauvignon.jpg";
-import estateMalbecPhoto from "./assets/vinos/bodega-humberto-canale-estate-malbec.jpg";
-import estateMerlotPhoto from "./assets/vinos/bodega-humberto-canale-estate-merlot.jpg";
-import estatePinotNoirPhoto from "./assets/vinos/bodega-humberto-canale-estate-pinot-noir.jpg";
-import estateSauvignonBlancPhoto from "./assets/vinos/bodega-humberto-canale-estate-sauvignon-blanc.jpg";
-import estateSauvignonGrisPhoto from "./assets/vinos/bodega-humberto-canale-estate-sauvignon-gris.jpg";
-import granReservaCabernetFrancPhoto from "./assets/vinos/bodega-humberto-canale-gran-reserva-cabernet-franc.jpg";
-import granReservaMerlotPhoto from "./assets/vinos/bodega-humberto-canale-gran-reserva-merlot.jpg";
-import granReservaPinotNoirPhoto from "./assets/vinos/bodega-humberto-canale-gran-reserva-pinot-noir.jpg";
-import intimoCabernetSauvignonPhoto from "./assets/vinos/bodega-humberto-canale-intimo-cabernet-sauvignon.jpg";
-import intimoMalbecMerlotCabernetPhoto from "./assets/vinos/bodega-humberto-canale-intimo-malbec-merlot-cabernet.jpg";
-import intimoMalbecPhoto from "./assets/vinos/bodega-humberto-canale-intimo-malbec.jpg";
-import intimoSauvignonSemillonPhoto from "./assets/vinos/bodega-humberto-canale-intimo-sauvignon-semillon.jpg";
-import oldVineyardBlendPhoto from "./assets/vinos/bodega-humberto-canale-old-vineyard-blend.jpg";
-import oldVineyardMalbecPhoto from "./assets/vinos/bodega-humberto-canale-old-vineyard-malbec.jpg";
-import oldVineyardRieslingPhoto from "./assets/vinos/bodega-humberto-canale-old-vineyard-riesling.jpg";
-import oldVineyardSemillonPhoto from "./assets/vinos/bodega-humberto-canale-old-vineyard-semillon.jpg";
-import humbertoCanaleRoseNoirPhoto from "./assets/vinos/bodega-humberto-canale-rose-noir.jpg";
+import barziCanaleBlendDeFamiliaPhoto from "./assets/botellas/bodega-humberto-canale-barzi-canale-blend-de-familia.webp";
+import barziCanalePinotNoirPhoto from "./assets/botellas/bodega-humberto-canale-barzi-canale-pinot-noir.webp";
+import humbertoCanaleBlushPhoto from "./assets/botellas/bodega-humberto-canale-blush.webp";
+import estateCabernetFrancPhoto from "./assets/botellas/bodega-humberto-canale-estate-cabernet-franc.webp";
+import estateCabernetSauvignonPhoto from "./assets/botellas/bodega-humberto-canale-estate-cabernet-sauvignon.webp";
+import estateMalbecPhoto from "./assets/botellas/bodega-humberto-canale-estate-malbec.webp";
+import estateMerlotPhoto from "./assets/botellas/bodega-humberto-canale-estate-merlot.webp";
+import estatePinotNoirPhoto from "./assets/botellas/bodega-humberto-canale-estate-pinot-noir.webp";
+import estateSauvignonBlancPhoto from "./assets/botellas/bodega-humberto-canale-estate-sauvignon-blanc.webp";
+import estateSauvignonGrisPhoto from "./assets/botellas/bodega-humberto-canale-estate-sauvignon-gris.webp";
+import granReservaCabernetFrancPhoto from "./assets/botellas/bodega-humberto-canale-gran-reserva-cabernet-franc.webp";
+import granReservaMerlotPhoto from "./assets/botellas/bodega-humberto-canale-gran-reserva-merlot.webp";
+import granReservaPinotNoirPhoto from "./assets/botellas/bodega-humberto-canale-gran-reserva-pinot-noir.webp";
+import intimoCabernetSauvignonPhoto from "./assets/botellas/bodega-humberto-canale-intimo-cabernet-sauvignon.webp";
+import intimoMalbecMerlotCabernetPhoto from "./assets/botellas/bodega-humberto-canale-intimo-malbec-merlot-cabernet.webp";
+import intimoMalbecPhoto from "./assets/botellas/bodega-humberto-canale-intimo-malbec.webp";
+import intimoSauvignonSemillonPhoto from "./assets/botellas/bodega-humberto-canale-intimo-sauvignon-semillon.webp";
+import oldVineyardBlendPhoto from "./assets/botellas/bodega-humberto-canale-old-vineyard-blend.webp";
+import oldVineyardMalbecPhoto from "./assets/botellas/bodega-humberto-canale-old-vineyard-malbec.webp";
+import oldVineyardRieslingPhoto from "./assets/botellas/bodega-humberto-canale-old-vineyard-riesling.webp";
+import oldVineyardSemillonPhoto from "./assets/botellas/bodega-humberto-canale-old-vineyard-semillon.webp";
+import humbertoCanaleRoseNoirPhoto from "./assets/botellas/bodega-humberto-canale-rose-noir.webp";
 
 // Catálogo nuevo — Bodega Videla Dorna
-import calfulenMalbecPhoto from "./assets/vinos/videla-dorna-calfuen-malbec.jpg";
-import calfulenMerlotPhoto from "./assets/vinos/videla-dorna-calfuen-merlot.jpg";
-import calfulenRieslingPhoto from "./assets/vinos/videla-dorna-calfuen-riesling.jpg";
-import calfulenTorrontesPhoto from "./assets/vinos/videla-dorna-calfuen-torrontes.jpg";
-import maromaBlendPhoto from "./assets/vinos/videla-dorna-maroma-blend.jpg";
-import maromaRosadoPhoto from "./assets/vinos/videla-dorna-maroma-rosado.jpg";
-import maromaSauvignonBlancPhoto from "./assets/vinos/videla-dorna-maroma-sauvignon-blanc.jpg";
+import calfulenMalbecPhoto from "./assets/botellas/videla-dorna-calfuen-malbec.webp";
+import calfulenMerlotPhoto from "./assets/botellas/videla-dorna-calfuen-merlot.webp";
+import calfulenRieslingPhoto from "./assets/botellas/videla-dorna-calfuen-riesling.webp";
+import calfulenTorrontesPhoto from "./assets/botellas/videla-dorna-calfuen-torrontes.webp";
+import maromaBlendPhoto from "./assets/botellas/videla-dorna-maroma-blend.webp";
+import maromaRosadoPhoto from "./assets/botellas/videla-dorna-maroma-rosado.webp";
+import maromaSauvignonBlancPhoto from "./assets/botellas/videla-dorna-maroma-sauvignon-blanc.webp";
 
 type RegionKey =
   | "alto-valle"
@@ -612,7 +567,6 @@ type TabKey =
 
 type DetailEntry =
   | { kind: "wine"; id: string; fromShop?: boolean }
-  | { kind: "homeWineFicha"; id: string }
   | { kind: "winery"; id: string }
   | { kind: "shop"; id: string }
   | { kind: "event"; id: string };
@@ -627,8 +581,8 @@ const theme = {
   text: "#141410",
   subtext: "#6b635b",
   line: "#E6DED5",
-  wine: "#6b1a2c",
-  wineDark: "#6b1a2c",
+  wine: "#c2243f",
+  wineDark: "#c2243f",
   gold: "#9c7a3c",
   cream: "#FBF8F3",
   river: "#0a3a5c",
@@ -1782,7 +1736,7 @@ const WINES: Wine[] = [
   description: "Finca Fraschetti Pinot Noir es un vino tinto de alta gama elaborado por la bodega pionera Finca Fraschetti, en El Bolsón, Río Negro, al pie del cerro Piltriquitrón. Expresa la esencia de la Patagonia a través de un viñedo 100 % orgánico y sostenible, con manejo artesanal, vendimia manual y mínima intervención. El resultado es un Pinot Noir elegante, complejo y de gran personalidad.",
   availableAt: ALL_SHOP_NAMES,
   tag: "Nuevo en Cordillera",
-  image: "/wines/finca-fraschetti-pinot-noir.png",
+  image: fincaFraschettiPinotNoirPhoto,
   vintage: "2015",
   aging: "36 meses en barricas de roble",
   servingTemp: "16 – 18 °C",
@@ -5352,57 +5306,122 @@ const HOME_NEARBY_WINES: Wine[] = (() => {
   return [...antiguaWines, ...picked];
 })();
 
-// ---- Tarjetas grandes de vino en Inicio ----
-// Dos listas FIJAS de 8 vinos, en orden exacto (el 1º de cada una es de Antigua
-// Bodega Patagónica, regla de negocio "Antigua siempre primera"). Cada tarjeta
-// es una imagen "botón" que, al tocarla, abre una ficha grande (imagen "ficha")
-// con los bloques reales del vino (bodega de origen / disponible en / también te
-// pueden gustar) debajo. La asociación imagen→datos reales se hace por wineId
-// contra WINES (resuelto en carga; si un id no existiera, error explícito).
-type HomeWineCard = {
-  wineId: string;
-  boton: string;
-  ficha: string;
+// ---- Recorrido de Inicio ----
+// Vinos elegidos a mano, en orden. Encabezan el recorrido de su región; el resto
+// se completa con un vino por bodega (ver JOURNEY).
+const HOME_PICKS = [
+  "v16", "v9", "v2", "v1", "v39", "v28", "v6", "v44",
+  "v11", "v10", "v75", "v3", "v7", "v5", "v19", "v43",
+];
+
+type JourneyStop = {
+  region: RegionKey;
+  title: string;
+  color: string;
+  ink: string;
+  wines: Wine[];
+  wineCount: number;
+  wineryCount: number;
 };
 
-const HOME_NEARBY_CARDS: HomeWineCard[] = [
-  { wineId: "v16", boton: botonBellacoMalcriadoPn, ficha: experienciaPinotAltovalleBellacomalcriadoFichaPhoto },
-  { wineId: "v9", boton: botonUnChardonnay, ficha: fichaUnChardonnay },
-  { wineId: "v2", boton: botonAniello006Merlot, ficha: fichaAniello006Merlot },
-  { wineId: "v1", boton: botonMirasSalvajeCurioso, ficha: fichaMirasSalvajeCurioso },
-  { wineId: "v39", boton: botonDeBernardiPn, ficha: fichaDeBernardiPn },
-  { wineId: "v28", boton: botonEnclaveSurChardonnay, ficha: fichaEnclaveSurChardonnay },
-  { wineId: "v6", boton: botonWapisaPn, ficha: fichaWapisaPn },
-  { wineId: "v44", boton: botonAraucanaPn, ficha: experienciaPinotEstepaAraucanaFichaPhoto },
-];
+const JOURNEY_WINES_PER_STOP = 8;
 
-const HOME_RECOMMENDED_CARDS: HomeWineCard[] = [
-  { wineId: "v11", boton: botonUnMalbecReserva, ficha: fichaUnMalbecReserva },
-  { wineId: "v10", boton: botonUnRose, ficha: fichaUnRose },
-  { wineId: "v75", boton: botonBarziCanaleBlend, ficha: fichaBarziCanaleBlend },
-  { wineId: "v3", boton: botonOldVineyardPn, ficha: fichaOldVineyardPn },
-  { wineId: "v7", boton: botonFincaFraschettiPn, ficha: fichaFincaFraschettiPnCe },
-  { wineId: "v5", boton: botonCalfulenPnReserva, ficha: experienciaPinotVallemedioCalfulenFichaPhoto },
-  { wineId: "v19", boton: botonSavuMalbec, ficha: fichaSavuMalbec },
-  { wineId: "v43", boton: botonAraucanaMalbecRose, ficha: fichaAraucanaMalbecRose },
-];
-
-// Búsqueda de la ficha de un vino a partir de su id (para la pantalla de ficha
-// grande abierta desde Inicio). Undefined si el vino no está en ninguna lista.
-const HOME_WINE_FICHA_BY_ID: Record<string, string> = [
-  ...HOME_NEARBY_CARDS,
-  ...HOME_RECOMMENDED_CARDS,
-].reduce((acc, c) => {
-  acc[c.wineId] = c.ficha;
-  return acc;
-}, {} as Record<string, string>);
-
-// Falla ruidosamente en build/dev si alguna tarjeta apunta a un id inexistente.
-[...HOME_NEARBY_CARDS, ...HOME_RECOMMENDED_CARDS].forEach((c) => {
-  if (!WINES.some((w) => w.id === c.wineId)) {
-    throw new Error(`HOME_*_CARDS: wineId inexistente en WINES: ${c.wineId}`);
-  }
+const JOURNEY: JourneyStop[] = (
+  [
+    { region: "cordillera", color: "#7a4a80", ink: "#fff" },
+    { region: "alto-valle", color: "#3f7029", ink: "#fff" },
+    { region: "valle-medio", color: "#9dbb55", ink: "#1f2a0c" },
+    { region: "linea-sur", color: "#e8ab48", ink: "#2e1c02" },
+    { region: "mar", color: "#17678a", ink: "#fff" },
+  ] as Array<Pick<JourneyStop, "region" | "color" | "ink">>
+).map((stop) => {
+  const wineries = WINERIES.filter((w) => w.region === stop.region);
+  const names = new Set(wineries.map((w) => w.name));
+  const wines = WINES.filter((w) => names.has(w.winery));
+  const picks = HOME_PICKS.map((id) => wines.find((w) => w.id === id)).filter(
+    (w): w is Wine => Boolean(w)
+  );
+  // Antigua siempre primera (regla de negocio) donde está.
+  picks.sort(
+    (a, b) => Number(b.winery === ANTIGUA_NAME) - Number(a.winery === ANTIGUA_NAME)
+  );
+  const chosen: Wine[] = [];
+  const add = (list: Wine[], onePerWinery: boolean) =>
+    list.forEach((w) => {
+      if (chosen.length >= JOURNEY_WINES_PER_STOP || chosen.includes(w)) return;
+      if (onePerWinery && chosen.some((c) => c.winery === w.winery)) return;
+      chosen.push(w);
+    });
+  add(picks, true);
+  add(wines, true);
+  add(picks, false);
+  add(wines, false);
+  return {
+    ...stop,
+    title: REGION_META[stop.region].title,
+    wines: chosen,
+    wineCount: wines.length,
+    wineryCount: wineries.length,
+  };
 });
+
+// ---- Color de cada vino, según su uva ----
+type WineColor = { bg: string; word: string; ink: string };
+const DARK_INK = "#1c1013";
+const GRAPE_COLORS: Record<string, WineColor> = {
+  Malbec: { bg: "#d42845", word: "#ffb3b3", ink: "#fff" },
+  "Pinot Noir": { bg: "#74bfe0", word: "#d9f1fb", ink: DARK_INK },
+  Merlot: { bg: "#7a4a9c", word: "#d6b6ea", ink: "#fff" },
+  "Cabernet Sauvignon": { bg: "#1d6b52", word: "#93d3b8", ink: "#fff" },
+  "Cabernet Franc": { bg: "#f08a45", word: "#ffd9b5", ink: DARK_INK },
+  Syrah: { bg: "#3f45a3", word: "#b9bdf7", ink: "#fff" },
+  Trousseau: { bg: "#f29bb0", word: "#ffdbe3", ink: DARK_INK },
+  "Petit Verdot": { bg: "#2c5d8f", word: "#a9cdf0", ink: "#fff" },
+  Blend: { bg: "#e2a23c", word: "#ffe3a8", ink: DARK_INK },
+  Rosé: { bg: "#ffc7ba", word: "#ff927f", ink: DARK_INK },
+  Naranjo: { bg: "#f7a24b", word: "#ffdcae", ink: DARK_INK },
+  Chardonnay: { bg: "#f2d04e", word: "#fff1b0", ink: DARK_INK },
+  "Sauvignon Blanc": { bg: "#b9d65a", word: "#e9f5bd", ink: DARK_INK },
+  "Sauvignon Gris": { bg: "#a9c3b0", word: "#dbeade", ink: DARK_INK },
+  Torrontés: { bg: "#f6bd55", word: "#ffe7b5", ink: DARK_INK },
+  Semillón: { bg: "#8fd6c2", word: "#d5f4ea", ink: DARK_INK },
+  Riesling: { bg: "#8cc9d9", word: "#d6f0f6", ink: DARK_INK },
+  Gewürztraminer: { bg: "#d9a5e0", word: "#f3dcf6", ink: DARK_INK },
+};
+
+function wineColor(wine: Wine): WineColor {
+  const byGrape = GRAPE_COLORS[varietalChip(wine) ?? ""];
+  if (byGrape) return byGrape;
+  const type = wineType(wine);
+  if (type === "blanco") return GRAPE_COLORS.Chardonnay;
+  if (type === "rosé") return GRAPE_COLORS["Rosé"];
+  if (type === "naranjo") return GRAPE_COLORS.Naranjo;
+  return GRAPE_COLORS.Blend;
+}
+
+// La uva en letras enormes detrás de la botella, cortada en renglones.
+const GRAPE_WORD_LINES: Record<string, string[]> = {
+  Malbec: ["Mal", "bec"],
+  Merlot: ["Mer", "lot"],
+  Chardonnay: ["Char", "don", "nay"],
+  Trousseau: ["Trous", "seau"],
+  Torrontés: ["Torron", "tés"],
+  Semillón: ["Semi", "llón"],
+  Riesling: ["Ries", "ling"],
+  Naranjo: ["Naran", "jo"],
+  Gewürztraminer: ["Gewürz", "traminer"],
+};
+
+function grapeWord(wine: Wine): { lines: string[]; fontSize: number } {
+  const type = wineType(wine);
+  const chip =
+    varietalChip(wine) ??
+    (type ? type.charAt(0).toUpperCase() + type.slice(1) : "Vino");
+  const word = chip.length > 20 ? "Blend" : chip;
+  const lines = GRAPE_WORD_LINES[word] ?? word.split(" ");
+  const longest = Math.max(...lines.map((l) => l.length));
+  return { lines, fontSize: Math.min(124, Math.round(270 / (longest * 0.54))) };
+}
 
 function GlobalStyles() {
   return (
@@ -5493,6 +5512,13 @@ function GlobalStyles() {
           transition-duration: 0.01ms !important;
         }
       }
+
+      /* La botella entra una vez al abrir la ficha. */
+      @keyframes bottleIn {
+        from { transform: translateY(70px) rotate(16deg); opacity: 0; }
+        to { transform: rotate(9deg); opacity: 1; }
+      }
+      .ficha-bottle { animation: bottleIn 520ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 
       @keyframes splashLogoEntrance {
         0% { opacity: 0; transform: scale(0.88); }
@@ -5603,8 +5629,6 @@ export default function App() {
     });
   const openWine = (id: string, fromShop?: boolean) =>
     pushDetail({ kind: "wine", id, fromShop });
-  const openHomeWineFicha = (id: string) =>
-    pushDetail({ kind: "homeWineFicha", id });
   const openWinery = (id: string) => pushDetail({ kind: "winery", id });
   const openShop = (id: string) => pushDetail({ kind: "shop", id });
   const openEvent = (id: string) => pushDetail({ kind: "event", id });
@@ -5613,10 +5637,12 @@ export default function App() {
   // se deja este no-op para no tocar las firmas de onMenuClick que todavía
   // se pasan por Header/PhotoHeader y las pantallas intermedias.
   const toggleMenu = () => {};
+  const [routeRegion, setRouteRegion] = useState<RegionKey | "todas">("todas");
 
   const goToTab = (nextTab: TabKey) => {
     setDetailStack([]);
     setCameFromHomeShortcut(false);
+    setRouteRegion("todas");
     setTab(nextTab);
   };
 
@@ -5629,6 +5655,11 @@ export default function App() {
     setCameFromHomeShortcut(true);
     setDetailStack([]);
     setTab(nextTab);
+  };
+
+  const openRegion = (region: RegionKey) => {
+    goHomeShortcut("bodegas");
+    setRouteRegion(region);
   };
 
   const backToHome = () => {
@@ -5679,7 +5710,7 @@ export default function App() {
   const detailView = useMemo(() => {
     const current = detailStack[detailStack.length - 1];
     if (!current) return null;
-    if (current.kind === "wine" || current.kind === "homeWineFicha")
+    if (current.kind === "wine")
       return WINES.find((x) => x.id === current.id);
     if (current.kind === "winery")
       return WINERIES.find((x) => x.id === current.id);
@@ -5825,7 +5856,7 @@ export default function App() {
      <Screen
        ref={scrollRef}
        header={
-         tab in PHOTO_HEADER_CONFIG ? (
+         tab !== "home" && tab in PHOTO_HEADER_CONFIG ? (
            <PhotoHeader
              {...PHOTO_HEADER_CONFIG[tab as keyof typeof PHOTO_HEADER_CONFIG]}
              onMenuClick={toggleMenu}
@@ -5839,7 +5870,8 @@ export default function App() {
                 onOpenWinery={openWinery}
                 onOpenShop={openShop}
                 onOpenEvent={openEvent}
-                onOpenHomeWineFicha={openHomeWineFicha}
+                onOpenWine={openWine}
+                onOpenRegion={openRegion}
                 onSetTab={goToTab}
                 onSetTabFromHome={goHomeShortcut}
                 favorites={favorites}
@@ -5865,6 +5897,7 @@ export default function App() {
               />
             ) : tab === "bodegas" ? (
               <RegionsScreen
+                initialRegion={routeRegion}
                 onOpenWinery={openWinery}
                 showBackToHome={cameFromHomeShortcut}
                 onBackToHome={backToHome}
@@ -5943,22 +5976,6 @@ export default function App() {
                   isFavorite={isFavorite}
                   fromShop={detail.fromShop}
                   onAddToCart={addToCart}
-                  userCoords={userCoords}
-                />
-              ) : detail.kind === "homeWineFicha" ? (
-                <HomeWineFichaScreen
-                  wine={detailView as Wine}
-                  fichaImage={HOME_WINE_FICHA_BY_ID[(detailView as Wine).id]}
-                  onBack={closeDetail}
-                  onOpenShop={openShop}
-                  onOpenWinery={(name) => {
-                    const found = WINERIES.find((w) => w.name === name);
-                    if (found) openWinery(found.id);
-                  }}
-                  onOpenWine={(name) => {
-                    const found = WINES.find((w) => w.name === name);
-                    if (found) openWine(found.id);
-                  }}
                   userCoords={userCoords}
                 />
               ) : detail.kind === "winery" ? (
@@ -6191,58 +6208,6 @@ const CORDILLERA_ESTEPA_EXPERIENCE_WINES: ExperienceWine[] = [
   },
 ];
 
-// Mapeo centralizado wineId → fichaImage para WineDetail (la ficha normal de
-// cualquier vino, ver fichas-nuevas-en-wine-detail.txt): combina las fichas
-// de las Experiencias con las de Inicio, sin duplicar datos. Cuando un vino
-// tiene ficha distinta en ambos lados (hoy solo Araucana), gana la de Inicio
-// (usa el logo de región real de la app y la ciudad real de la bodega, más
-// consistente con el resto de la app). Bellaco Malcriado, Calfulén y Finca
-// Fraschetti usan en Inicio la misma ficha rediseñada de su Experiencia
-// (una sola ficha por vino, ver reemplazar-fichas-tanda1-rediseno.txt).
-const EXPERIENCE_WINE_FICHA_BY_ID: Record<string, string> = {};
-[
-  ...PINOT_EXPERIENCE_WINES,
-  ...MALBEC_EXPERIENCE_WINES,
-  ...CORDILLERA_ESTEPA_EXPERIENCE_WINES,
-].forEach((w) => {
-  EXPERIENCE_WINE_FICHA_BY_ID[w.wineId] = w.fichaImage;
-});
-
-// Fichas de vinos que no están en Inicio ni en ninguna Experiencia: se
-// muestran solo desde la ficha normal del vino (bodega, búsqueda, listados).
-const CATALOG_WINE_FICHA_BY_ID: Record<string, string> = {
-  v213: fichaRivusMalbecReserva,
-  v214: fichaRivusCabernetSauvignonReserva,
-  v215: fichaRivusPinotNoir,
-  v216: fichaUnRefugioMalbec,
-  v54: fichaWapisaSauvignonBlanc,
-  v104: fichaWapisaCabernetSauvignon,
-  v105: fichaWapisaMalbec,
-  v20: fichaSavuMalbecRosado,
-  v21: fichaSavuSyrah,
-  v22: fichaSavuCabernetSauvignon,
-  v23: fichaFamiliaHerreroTinto,
-  v24: fichaFamiliaHerreroBlanco,
-  v47: fichaClasicoPatinasBlancas,
-  v49: fichaClasicoMerlot,
-  v51: fichaParcelaUnicaBlend,
-  v97: fichaCalfulenMalbecReserva,
-  v99: fichaCalfulenRiesling,
-  v100: fichaCalfulenTorrontes,
-  v55: fichaGranCalfulenMalbec,
-  v26: fichaEnclaveSurPinotNoir,
-  v27: fichaEnclaveSurRosadoDulce,
-  v101: fichaMaromaBlend,
-  v102: fichaMaromaRosado,
-  v103: fichaMaromaSauvignonBlanc,
-};
-
-const WINE_FICHA_BY_ID: Record<string, string> = {
-  ...CATALOG_WINE_FICHA_BY_ID,
-  ...EXPERIENCE_WINE_FICHA_BY_ID,
-  ...HOME_WINE_FICHA_BY_ID,
-};
-
 type ExperienceBox = {
   name: string;
   description: string;
@@ -6423,6 +6388,7 @@ function ShopScreen({
     body = (
       <Screen
         header={
+        openExperienceWine ? undefined : (
         <PhotoHeader
           imageUrl={openProduct.featured?.headerImage ?? experienciaPinotPhoto}
           title={openProduct.name}
@@ -6437,6 +6403,7 @@ function ShopScreen({
           }
           aspectRatio={openProduct.featured ? "2010 / 783" : undefined}
         />
+        )
         }
       >
           {openProduct.featured?.wineCards ? (
@@ -6722,6 +6689,10 @@ function ShopWineCard({
       <div
         style={{
           ...styles.shopWineThumb,
+          height: 150,
+          padding: "12px 0 8px",
+          backgroundOrigin: "content-box",
+          backgroundColor: wineColor(wine).bg,
           backgroundImage: `url('${wine.image}')`,
           backgroundSize: "contain",
           backgroundRepeat: "no-repeat",
@@ -6857,19 +6828,10 @@ function WineExperienceFichaScreen({
   onOpenWinery: (name: string) => void;
 }) {
   const originWinery = WINERIES.find((w) => w.name === wine.winery);
+  const fullWine = WINES.find((w) => w.id === wine.wineId);
   return (
     <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-      {/* A sangre: -16 a cada lado cancela el padding de sheetSurface */}
-      <div style={{ marginLeft: -16, marginRight: -16 }}>
-        <img
-          src={wine.fichaImage}
-          alt={`Ficha de ${wine.name}`}
-          style={{ width: "100%", display: "block" }}
-        />
-      </div>
+      {fullWine && <WineFicha wine={fullWine} onBack={onBack} />}
 
       <WineryOriginBlock winery={originWinery} onOpenWinery={onOpenWinery} />
     </div>
@@ -7292,60 +7254,6 @@ const PHOTO_HEADER_CONFIG: Record<
   },
 };
 
-// Tarjeta "botón" (imagen a ancho casi completo) de un vino destacado de Inicio.
-// Al tocarla abre su ficha grande (HomeWineFichaScreen).
-function HomeWineCardButton({
-  card,
-  onClick,
-}: {
-  card: HomeWineCard;
-  onClick: () => void;
-}) {
-  const wine = WINES.find((w) => w.id === card.wineId);
-  return (
-    <button style={styles.wineCardButton} onClick={onClick}>
-      <img
-        src={card.boton}
-        alt={wine ? `${wine.name} — ${wine.winery}` : ""}
-        // Alto proporcional (aspect-ratio nativo del PNG) en vez de height fijo +
-        // objectFit "cover": con "cover" y alto fijo, en pantallas mobile más
-        // angostas que 400px el recorte se comía el logo de región, y en las más
-        // anchas se comía la base de la botella (el PNG tiene solo 33px de margen
-        // abajo). Así la imagen se ve entera a cualquier ancho, sin recorte.
-        style={{ width: "100%", aspectRatio: "1966 / 813", display: "block" }}
-      />
-    </button>
-  );
-}
-
-// Carrusel horizontal de tarjetas de vino en Inicio. Fuerza el arranque en
-// scrollLeft 0 al montar (primera carga y cada vuelta a Inicio, que re-monta
-// HomeScreen) para que la primera tarjeta se vea completa desde el borde
-// izquierdo — el snap "proximity" no la vuelve a mover.
-function HomeWineCarousel({
-  cards,
-  onOpenHomeWineFicha,
-}: {
-  cards: HomeWineCard[];
-  onOpenHomeWineFicha: (id: string) => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (ref.current) ref.current.scrollLeft = 0;
-  }, []);
-  return (
-    <div ref={ref} className="no-scrollbar" style={styles.wineCardScroller}>
-      {cards.map((card) => (
-        <HomeWineCardButton
-          key={card.wineId}
-          card={card}
-          onClick={() => onOpenHomeWineFicha(card.wineId)}
-        />
-      ))}
-    </div>
-  );
-}
-
 // Tarjeta de un evento dentro de un carrusel horizontal: si el evento tiene
 // ficha propia en FEATURED_EVENTS, muestra su imagen "boton" con el corazón
 // de favorito superpuesto; si no, la tarjeta de texto genérica de siempre.
@@ -7540,11 +7448,162 @@ function HomeMap({
   );
 }
 
+// Accesos por uva de Inicio, con una botella de muestra de cada una.
+const GRAPE_TILES = [
+  "Malbec",
+  "Pinot Noir",
+  "Chardonnay",
+  "Merlot",
+  "Sauvignon Blanc",
+  "Cabernet Franc",
+  "Torrontés",
+]
+  .map((grape) => ({ grape, wine: WINES.find((w) => w.varietal === grape) }))
+  .filter((t): t is { grape: string; wine: Wine } => Boolean(t.wine));
+
+// Inicio: el recorrido "de la cordillera al mar". Cada región es una loma de
+// color (los del logo), con sus botellas paradas encima y el río que las une.
+function HomeJourney({
+  search,
+  setSearch,
+  onSearch,
+  onOpenWine,
+  onOpenRegion,
+}: {
+  search: string;
+  setSearch: (value: string) => void;
+  onSearch: () => void;
+  onOpenWine: (id: string) => void;
+  onOpenRegion: (region: RegionKey) => void;
+}) {
+  return (
+    <div style={styles.journey}>
+      <div style={styles.journeySky}>
+        <div style={styles.journeyBrand} translate="no">
+          Vinos de Río Negro
+        </div>
+        <h1 style={styles.journeyTitle}>
+          De la cordillera
+          <br />
+          al mar
+        </h1>
+        <div style={{ ...styles.searchBar, marginTop: 18, border: 0, boxShadow: "none" }}>
+          <button
+            type="button"
+            style={styles.searchBarIconButton}
+            onClick={onSearch}
+            aria-label="Buscar"
+          >
+            <SearchIcon />
+          </button>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") onSearch();
+            }}
+            aria-label="Buscá tu vino o bodega"
+            placeholder="Buscá tu vino o bodega"
+            style={styles.searchBarInput}
+          />
+        </div>
+        <svg
+          viewBox="0 0 390 130"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style={styles.journeyPeaks}
+        >
+          <path fill="#b98bb0" d="M0 78 58 30 100 62 172 0 232 56 284 22 340 68 390 38V130H0z" />
+          <path fill="#fff" opacity="0.88" d="M172 0 141 27 159 23 173 35 187 23 207 32zM58 30 37 48 56 45 70 51 79 46z" />
+        </svg>
+      </div>
+
+      <div style={{ position: "relative" }}>
+      {/* Un solo trazo de punta a punta; el mar (última región) lo tapa. */}
+      <svg
+        viewBox="0 0 390 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        style={styles.journeyRiver}
+      >
+        <path
+          d="M334 -14C330 60 236 60 238 125S368 200 364 262 232 330 236 395 366 470 360 530 240 580 246 640 352 700 356 760 300 840 330 900"
+          fill="none"
+          stroke="#2a80a6"
+          strokeWidth={13}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      {JOURNEY.map((stop, i) => (
+        <section
+          key={stop.region}
+          style={{
+            ...styles.journeyStop,
+            background: stop.color,
+            color: stop.ink,
+            zIndex: stop.region === "mar" ? 1 : undefined,
+          }}
+          aria-label={stop.title}
+        >
+          <svg
+            viewBox="0 0 390 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            style={styles.journeyHill}
+          >
+            <path
+              fill={stop.color}
+              d={
+                i % 2 === 0
+                  ? "M0 40C70 2 140 6 210 28S330 48 390 14V60H0z"
+                  : "M0 18C80 -6 150 40 230 42S340 6 390 24V60H0z"
+              }
+            />
+          </svg>
+          <div style={styles.journeyStopHead}>
+            <h2 style={styles.journeyStopTitle}>{stop.title}</h2>
+            {stop.wineryCount > 0 ? (
+              <button
+                style={styles.journeyStopLink}
+                onClick={() => onOpenRegion(stop.region)}
+              >
+                {stop.wineryCount === 1 ? "Ver la bodega" : `Ver ${stop.wineryCount} bodegas`}
+              </button>
+            ) : (
+              <p style={styles.journeyStopNote}>{REGION_META[stop.region].subtitle}</p>
+            )}
+          </div>
+          <div className="no-scrollbar" style={styles.journeyBottles}>
+            {stop.wines.map((wine) => (
+              <button
+                key={wine.id}
+                style={styles.journeyBottle}
+                onClick={() => onOpenWine(wine.id)}
+              >
+                <img
+                  src={wine.image}
+                  alt=""
+                  loading={i === 0 ? "eager" : "lazy"}
+                  style={styles.journeyBottleImage}
+                />
+                <span style={styles.journeyBottleName}>{wine.name}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+      </div>
+    </div>
+  );
+}
+
 function HomeScreen({
   onOpenWinery,
   onOpenShop,
   onOpenEvent,
-  onOpenHomeWineFicha,
+  onOpenWine,
+  onOpenRegion,
   onSetTab,
   onSetTabFromHome,
   favorites,
@@ -7556,7 +7615,8 @@ function HomeScreen({
   onOpenWinery: (id: string) => void;
   onOpenShop: (id: string) => void;
   onOpenEvent: (id: string) => void;
-  onOpenHomeWineFicha: (id: string) => void;
+  onOpenWine: (id: string) => void;
+  onOpenRegion: (region: RegionKey) => void;
   onSetTab: (tab: TabKey) => void;
   onSetTabFromHome: (tab: TabKey) => void;
   favorites: FavoriteItem[];
@@ -7568,51 +7628,52 @@ function HomeScreen({
   const homeEvents = upcomingEvents(new Date());
 
   return (
-    <div style={styles.stack22}>
-      <div style={{ ...styles.searchBar, marginTop: 0 }}>
-        <button
-          type="button"
-          style={styles.searchBarIconButton}
-          onClick={() => onSetTab("search")}
-          aria-label="Buscar"
-        >
-          <SearchIcon />
-        </button>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") onSetTab("search");
-          }}
-          placeholder="Buscá tu vino o bodega"
-          style={styles.searchBarInput}
-        />
+    <div style={styles.homeBleed}>
+      <HomeJourney
+        search={search}
+        setSearch={setSearch}
+        onSearch={() => onSetTab("search")}
+        onOpenWine={onOpenWine}
+        onOpenRegion={onOpenRegion}
+      />
+
+      <div style={{ ...styles.sheetSurface, ...styles.stack22, marginTop: -28 }}>
+      <SectionTitle
+        title="¿Qué abrimos hoy?"
+        action={`Ver los ${WINES.length}`}
+        onAction={() => onSetTabFromHome("winelist")}
+      />
+      <div className="no-scrollbar" style={styles.horizontalScroller}>
+        {GRAPE_TILES.map(({ grape, wine }) => (
+          <button
+            key={grape}
+            style={{
+              ...styles.grapeTile,
+              background: wineColor(wine).bg,
+              color: wineColor(wine).ink,
+            }}
+            onClick={() => {
+              setSearch(grape);
+              onSetTab("search");
+            }}
+          >
+            {grape}
+            <img src={wine.image} alt="" loading="lazy" style={styles.grapeTileBottle} />
+          </button>
+        ))}
       </div>
 
-      <div>
-        <div style={styles.sectionTitle}>{homeGreeting(userCoords)}</div>
-        <div style={styles.homeGreetingSubtitle}>
-          {WINES.length} etiquetas rionegrinas cerca tuyo
-        </div>
-      </div>
-
+      <SectionTitle
+        title={homeGreeting(userCoords)}
+        action="Vinos cerca tuyo"
+        onAction={() => onSetTabFromHome("nearby")}
+      />
       <HomeMap
         wineries={WINERIES}
         shops={SHOPS}
         userCoords={userCoords}
         onOpenWinery={onOpenWinery}
         onOpenShop={onOpenShop}
-      />
-
-      <SectionTitle
-        title="Vinos cerca tuyo"
-        action="Ver todos"
-        onAction={() => onSetTabFromHome("nearby")}
-      />
-
-      <HomeWineCarousel
-        cards={HOME_NEARBY_CARDS}
-        onOpenHomeWineFicha={onOpenHomeWineFicha}
       />
 
       {/* Solo eventos vigentes; sin ninguno, la sección no se muestra. */}
@@ -7637,17 +7698,6 @@ function HomeScreen({
           </div>
         </>
       )}
-
-      <SectionTitle
-        title="Vinos recomendados"
-        action="Ver todos"
-        onAction={() => onSetTabFromHome("winelist")}
-      />
-
-      <HomeWineCarousel
-        cards={HOME_RECOMMENDED_CARDS}
-        onOpenHomeWineFicha={onOpenHomeWineFicha}
-      />
 
       <SectionTitle
         title="Bodegas recomendadas"
@@ -7735,6 +7785,7 @@ function HomeScreen({
           );
         })}
       </div>
+      </div>
     </div>
   );
 }
@@ -7814,7 +7865,8 @@ function WineListScreen({
         {shownWines.map((wine) => (
           <WineGridCard
             key={wine.id}
-            image={wine.image}
+            color={wineColor(wine).bg}
+              image={wine.image}
             title={wine.name}
             subtitle={varietalOrDefault(wine.varietal, "Vino")}
             tag={wine.tag}
@@ -7893,7 +7945,8 @@ function SearchScreen({
                 {results.wines.map((wine) => (
                   <WineGridCard
                     key={wine.id}
-                    image={wine.image}
+                    color={wineColor(wine).bg}
+              image={wine.image}
                     title={wine.name}
                     subtitle={varietalOrDefault(wine.varietal, "Vino")}
                     tag={wine.tag}
@@ -8079,15 +8132,17 @@ const RUTA_ZONES: Array<{
 ];
 
 function RegionsScreen({
+  initialRegion,
   onOpenWinery,
   showBackToHome,
   onBackToHome,
 }: {
+  initialRegion: RegionKey | "todas";
   onOpenWinery: (id: string) => void;
   showBackToHome?: boolean;
   onBackToHome?: () => void;
 }) {
-  const [activeRegion, setActiveRegion] = useState<RegionKey | "todas">("todas");
+  const [activeRegion, setActiveRegion] = useState<RegionKey | "todas">(initialRegion);
 
   const wineries =
     activeRegion === "todas"
@@ -8311,12 +8366,15 @@ function WineThumbRow({
 
 function WineGridCard({
   image,
+  color,
   title,
   subtitle,
   tag,
   onClick,
 }: {
   image: string;
+  // Fondo de la foto: el color de la uva (vinos, botella recortada).
+  color?: string;
   title: string;
   subtitle: string;
   tag?: string;
@@ -8327,6 +8385,9 @@ function WineGridCard({
       <div
         style={{
           ...styles.wineGridCardPhoto,
+          ...(color
+            ? { height: 168, padding: "14px 0 10px", backgroundOrigin: "content-box", backgroundColor: color }
+            : {}),
           backgroundImage: `url('${image}')`,
         }}
       />
@@ -8409,7 +8470,7 @@ function ShopNameMark({ name, fontSize }: { name: string; fontSize: number }) {
   return (
     <span
       style={{
-        fontFamily: '"Lora", serif',
+        fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
         fontWeight: 700,
         fontSize,
         lineHeight: 1.1,
@@ -8978,7 +9039,8 @@ function ProfileScreen({
                 style={{ ...styles.horizontalCard, width: 245, flexShrink: 0 }}
               >
                 <WineGridCard
-                  image={wine.image}
+                  color={wineColor(wine).bg}
+              image={wine.image}
                   title={wine.name}
                   subtitle={varietalOrDefault(wine.varietal, "Vino")}
                   tag={wine.tag}
@@ -9071,6 +9133,121 @@ function ProfileScreen({
   );
 }
 
+// Ficha de un vino: el color de su uva, la botella grande y los datos reales
+// (solo los que están cargados). La usan WineDetail y las Experiencias.
+function WineFicha({
+  wine,
+  onBack,
+  toggleFavorite,
+  isFavorite,
+  action,
+}: {
+  wine: Wine;
+  onBack: () => void;
+  toggleFavorite?: (item: FavoriteItem) => void;
+  isFavorite?: (id: string) => boolean;
+  action?: React.ReactNode;
+}) {
+  const color = wineColor(wine);
+  const word = grapeWord(wine);
+  const longestWord = Math.max(...wine.name.split(" ").map((w) => w.length));
+  const winery = WINERIES.find((w) => w.name === wine.winery);
+  const saved = isFavorite?.(wine.id) ?? false;
+  const facts: Array<[string, string | undefined]> = [
+    ["Uva", hasRealVarietal(wine.varietal) ? wine.varietal : undefined],
+    ["Cosecha", wine.vintage],
+    ["Servir a", wine.servingTemp],
+    ["Crianza", wine.aging],
+  ];
+  const tasting: Array<[string, string | undefined]> = [
+    ["Vista", wine.tastingVista],
+    ["Nariz", wine.tastingNariz],
+    ["Boca", wine.tastingBoca],
+  ];
+  const hasTasting = tasting.some(([, value]) => value);
+  return (
+    <div style={styles.ficha}>
+      <div style={{ ...styles.fichaHero, background: color.bg, color: color.ink }}>
+        <div
+          aria-hidden="true"
+          style={{ ...styles.fichaWord, color: color.word, fontSize: word.fontSize }}
+        >
+          {word.lines.map((line) => (
+            <div key={line}>{line}</div>
+          ))}
+        </div>
+        <img
+          key={wine.id}
+          className="ficha-bottle"
+          src={wine.image}
+          alt={`Botella de ${wine.name}`}
+          style={styles.fichaBottle}
+        />
+        <div style={styles.fichaBar}>
+          <button style={styles.fichaIconButton} onClick={onBack} aria-label="Volver">
+            <ArrowLeftIcon />
+          </button>
+          {toggleFavorite && (
+            <button
+              style={styles.fichaIconButton}
+              aria-label={saved ? "Quitar de guardados" : "Guardar"}
+              aria-pressed={saved}
+              onClick={() =>
+                toggleFavorite({ id: wine.id, name: wine.name, kind: "wine" })
+              }
+            >
+              <HeartIcon active={saved} />
+            </button>
+          )}
+        </div>
+        <div style={styles.fichaHeadline}>
+          <h1 style={{ ...styles.fichaName, fontSize: longestWord > 12 ? 19 : wine.name.length > 24 ? 22 : 28 }}>
+            {wine.name}
+          </h1>
+          <div style={styles.fichaWinery}>
+            {wine.winery}
+            {winery && (
+              <>
+                <br />
+                {REGION_META[winery.region].title}
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div style={styles.fichaSheet}>
+        {(wine.description || wine.note) && (
+          <p style={styles.fichaText}>{wine.description || wine.note}</p>
+        )}
+        <dl style={styles.fichaFacts}>
+          {facts.map(([label, value]) =>
+            value ? (
+              <div key={label}>
+                <dt style={styles.fichaFactLabel}>{label}</dt>
+                <dd style={styles.fichaFactValue}>{value}</dd>
+              </div>
+            ) : null
+          )}
+        </dl>
+        {action}
+        {hasTasting && (
+          <div>
+            <div style={styles.sectionTitle}>Cómo se siente</div>
+            {tasting.map(([label, value]) =>
+              value ? (
+                <p key={label} style={styles.fichaTasting}>
+                  <strong style={{ color: theme.text }}>{label}.</strong> {value}
+                </p>
+              ) : null
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function WineDetail({
   wine,
   onBack,
@@ -9096,14 +9273,8 @@ function WineDetail({
 }) {
   const [justAdded, setJustAdded] = useState(false);
 
-  const fichaImage = WINE_FICHA_BY_ID[wine.id];
   const originWinery = WINERIES.find((w) => w.name === wine.winery);
-  const regionTitle = originWinery
-    ? REGION_META[originWinery.region].title
-    : undefined;
-  const regionLogo = originWinery
-    ? REGION_LOGO[originWinery.region]
-    : undefined;
+  const availabilityRef = useRef<HTMLDivElement>(null);
 
   const handleAddToCart = () => {
     onAddToCart(wine);
@@ -9116,151 +9287,36 @@ function WineDetail({
 
   return (
     <div style={styles.stack22}>
-      <div style={styles.rowBetweenCenter}>
-        <button style={styles.backButton} onClick={onBack}>
-          <ArrowLeftIcon /> Volver
-        </button>
-        <button
-          style={{ ...styles.secondaryButton, marginTop: 0 }}
-          onClick={() =>
-            toggleFavorite({
-              id: wine.id,
-              name: wine.name,
-              kind: "wine",
-            })
-          }
-        >
-          <HeartIcon active={isFavorite(wine.id)} />{" "}
-          {isFavorite(wine.id) ? "Guardado" : "Guardar"}
-        </button>
-      </div>
-
-      {fichaImage ? (
-        // A sangre: -16 a cada lado cancela el padding de sheetSurface/content
-        <div style={{ marginLeft: -16, marginRight: -16 }}>
-          <img
-            src={fichaImage}
-            alt={`Ficha de ${wine.name}`}
-            style={{ width: "100%", display: "block" }}
-          />
-        </div>
-      ) : (
-      <div style={styles.wineHeroCard}>
-        <div style={styles.wineHeroTopRow}>
-          {regionTitle && regionLogo && (
-            <div style={styles.wineRegionLogoCol}>
-              <img
-                src={regionLogo}
-                alt={regionTitle}
-                style={styles.wineRegionLogoImg}
-              />
-              <div style={styles.wineRegionLogoLabel}>
-                {regionTitle.toUpperCase()}
-              </div>
-            </div>
-          )}
-          <div
-            style={{
-              ...styles.wineDetailImage,
-              flex: 1,
-              backgroundImage: `url('${wine.image}')`,
-            }}
-          />
-        </div>
-        <div style={styles.wineInfoArea}>
-          <div style={styles.wineDetailTitle}>{wine.name}</div>
-          <div style={styles.wineVarietalLabel}>
-            {wine.varietal.toUpperCase()}
-          </div>
-          <div style={styles.wineVintageLabel}>{wine.vintage ?? "-"}</div>
-
-          <div style={styles.wineDividerRow}>
-            <div style={styles.wineDividerLine} />
-            <div style={styles.wineDividerDiamond} />
-            <div style={styles.wineDividerLine} />
-          </div>
-
-          {regionTitle && (
-            <div style={styles.wineRegionRepeat}>{regionTitle}</div>
-          )}
-
-          <div style={{ ...styles.itemSub, marginTop: 10 }}>
-            {originWinery ? (
-              <button
-                style={styles.wineryLinkButton}
-                onClick={() => onOpenWinery(wine.winery)}
-              >
-                {wine.winery}
-              </button>
-            ) : (
-              wine.winery
-            )}
-            {hasRealVarietal(wine.varietal) ? ` · ${wine.varietal}` : ""}
-          </div>
-
-          <div style={{ ...styles.placeText, marginTop: 16 }}>
-            {wine.description || wine.note}
-          </div>
-
-          <div style={styles.wineStatsGrid}>
-            <IconStat
-              icon={<MapPinIcon size={26} />}
-              label="ORIGEN"
-              value={originWinery?.city ?? "-"}
-            />
-            <IconStat
-              icon={<WineIcon size={26} />}
-              label="VARIETAL"
-              value={wine.varietal}
-            />
-            <IconStat
-              icon={<AgingIcon />}
-              label="CRIANZA"
-              value={wine.aging ?? "-"}
-            />
-            <IconStat
-              icon={<ServingTempIcon />}
-              label="SERVICIO"
-              value={wine.servingTemp ?? "-"}
-            />
-          </div>
-
-          <div style={styles.thinDivider} />
-
-          <SectionTitle title="Notas de cata" />
-          <div style={styles.wineTastingGrid}>
-            <IconStat
-              icon={<TastingEyeIcon />}
-              label="VISTA"
-              value={wine.tastingVista ?? "-"}
-            />
-            <IconStat
-              icon={<TastingNoseIcon />}
-              label="NARIZ"
-              value={wine.tastingNariz ?? "-"}
-            />
-            <IconStat
-              icon={<TastingMouthIcon />}
-              label="BOCA"
-              value={wine.tastingBoca ?? "-"}
-            />
-          </div>
-        </div>
-      </div>
-      )}
+      <WineFicha
+        wine={wine}
+        onBack={onBack}
+        toggleFavorite={toggleFavorite}
+        isFavorite={isFavorite}
+        action={
+          fromShop ? (
+            <button style={styles.fichaAction} onClick={handleAddToCart}>
+              {justAdded ? "Agregado" : "Agregar al carrito"}
+            </button>
+          ) : (
+            <button
+              style={styles.fichaAction}
+              onClick={() =>
+                availabilityRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+              }
+            >
+              Dónde conseguirlo
+            </button>
+          )
+        }
+      />
 
       <WineryOriginBlock winery={originWinery} onOpenWinery={onOpenWinery} />
 
-      {fromShop ? (
-        <div style={styles.wineCartCard}>
-          <div style={styles.wineCartCardLabel}>
-            Disponible en nuestra Tienda
-          </div>
-          <button style={styles.wineCartCardButton} onClick={handleAddToCart}>
-            {justAdded ? "✓ Agregado" : "Agregar al carrito"}
-          </button>
-        </div>
-      ) : (
+      {!fromShop && (
+        <div ref={availabilityRef}>
         <Block title="Disponible en">
           <WineAvailabilityList
             wine={wine}
@@ -9269,6 +9325,7 @@ function WineDetail({
             onOpenWinery={onOpenWinery}
           />
         </Block>
+        </div>
       )}
 
       <Block title="También te pueden gustar">
@@ -9276,6 +9333,7 @@ function WineDetail({
           {similar.map((w) => (
             <WineGridCard
               key={w.id}
+              color={wineColor(w).bg}
               image={w.image}
               title={w.name}
               subtitle={varietalOrDefault(w.varietal, "Vino")}
@@ -9289,14 +9347,9 @@ function WineDetail({
   );
 }
 
-// Bloques "Bodega de origen" / "Disponible en" / "También te pueden gustar"
-// tal cual aparecen hoy en la ficha real de vino (WineDetail, variante no-Tienda
-// y no-Experiencia). Se usan tal cual, sin ocultar nada, debajo de la imagen de
-// ficha de los 16 vinos destacados de Inicio.
 // Bloque "Bodega de origen" reutilizable: título + chip con el nombre de la
 // bodega real, que navega a su WineryDetail. Usado en la ficha de vino
-// normal (WineDetail), en la ficha de los vinos destacados de Inicio
-// (WineOriginBlocks) y en la ficha de los vinos de Experiencia
+// normal (WineDetail) y en la de los vinos de Experiencia
 // (WineExperienceFichaScreen).
 function WineryOriginBlock({
   winery,
@@ -9314,103 +9367,6 @@ function WineryOriginBlock({
         onClick={() => onOpenWinery(winery.name)}
       />
     </Block>
-  );
-}
-
-function WineOriginBlocks({
-  wine,
-  onOpenShop,
-  onOpenWinery,
-  onOpenWine,
-  userCoords,
-}: {
-  wine: Wine;
-  onOpenShop: (id: string) => void;
-  onOpenWinery: (name: string) => void;
-  onOpenWine: (name: string) => void;
-  userCoords: Coords | null;
-}) {
-  const originWinery = WINERIES.find((w) => w.name === wine.winery);
-
-  const similar = similarWines(wine);
-
-
-  return (
-    <>
-      <WineryOriginBlock winery={originWinery} onOpenWinery={onOpenWinery} />
-
-      <Block title="Disponible en">
-        <WineAvailabilityList
-          wine={wine}
-          userCoords={userCoords}
-          onOpenShop={onOpenShop}
-          onOpenWinery={onOpenWinery}
-        />
-      </Block>
-
-      <Block title="También te pueden gustar">
-        <div style={styles.wineCardGrid}>
-          {similar.map((w) => (
-            <WineGridCard
-              key={w.id}
-              image={w.image}
-              title={w.name}
-              subtitle={varietalOrDefault(w.varietal, "Vino")}
-              tag={w.tag}
-              onClick={() => onOpenWine(w.name)}
-            />
-          ))}
-        </div>
-      </Block>
-    </>
-  );
-}
-
-// Ficha grande (imagen "ficha") de un vino destacado de Inicio, a sangre completa,
-// con "← Volver" arriba y los bloques reales del vino debajo (sin ocultar nada,
-// a diferencia de la ficha de Experiencias).
-function HomeWineFichaScreen({
-  wine,
-  fichaImage,
-  onBack,
-  onOpenShop,
-  onOpenWinery,
-  onOpenWine,
-  userCoords,
-}: {
-  wine: Wine;
-  fichaImage?: string;
-  onBack: () => void;
-  onOpenShop: (id: string) => void;
-  onOpenWinery: (name: string) => void;
-  onOpenWine: (name: string) => void;
-  userCoords: Coords | null;
-}) {
-  return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-
-      {fichaImage && (
-        // A sangre: -16 a cada lado cancela el padding del contenedor
-        <div style={{ marginLeft: -16, marginRight: -16 }}>
-          <img
-            src={fichaImage}
-            alt={`Ficha de ${wine.name}`}
-            style={{ width: "100%", display: "block" }}
-          />
-        </div>
-      )}
-
-      <WineOriginBlocks
-        wine={wine}
-        onOpenShop={onOpenShop}
-        onOpenWinery={onOpenWinery}
-        onOpenWine={onOpenWine}
-        userCoords={userCoords}
-      />
-    </div>
   );
 }
 
@@ -9505,6 +9461,7 @@ function WineryDetail({
             return (
               <WineGridCard
                 key={w}
+                color={wineData ? wineColor(wineData).bg : undefined}
                 image={wineData?.image || ""}
                 title={w}
                 subtitle={varietalOrDefault(wineData?.varietal, "Vino")}
@@ -9678,6 +9635,7 @@ function ShopDetail({
             return (
               <WineGridCard
                 key={w}
+                color={wineData ? wineColor(wineData).bg : undefined}
                 image={wineData?.image || ""}
                 title={w}
                 subtitle={wineData?.varietal || ""}
@@ -10182,7 +10140,7 @@ const styles: Record<string, React.CSSProperties> = {
     zIndex: 1,
   },
   headerTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 700,
     color: theme.text,
     letterSpacing: -0.6,
@@ -10281,35 +10239,6 @@ const styles: Record<string, React.CSSProperties> = {
     position: "relative",
     cursor: "pointer",
   },
-  // Carrusel horizontal de las tarjetas grandes de vino en Inicio. Corre a
-  // sangre, pero cada tarjeta tiene su marco y deja asomar la siguiente. El alto
-  // lo da el aspect-ratio de la imagen (ver HomeWineCardButton).
-  wineCardScroller: {
-    display: "flex",
-    gap: 12,
-    overflowX: "auto",
-    paddingBottom: 6,
-    marginLeft: -16,
-    marginRight: -16,
-    paddingLeft: 16,
-    paddingRight: 16,
-    scrollPaddingLeft: 16,
-    // "proximity" (no "mandatory"): snapea al deslizar, pero no fuerza un snap
-    // en la carga/resize, así el carrusel arranca en scrollLeft 0 (ver
-    // HomeWineCarousel). Con "mandatory" el snap inicial en mobile podía
-    // engancharse corrido y cortar el logo de la primera tarjeta.
-    scrollSnapType: "x proximity",
-  },
-  wineCardButton: {
-    flex: "0 0 92%",
-    scrollSnapAlign: "start",
-    padding: 0,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 16,
-    overflow: "hidden",
-    background: "#fcf8f4",
-    cursor: "pointer",
-  },
   shopWineGrid: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
@@ -10348,7 +10277,7 @@ const styles: Record<string, React.CSSProperties> = {
     boxShadow: "0 4px 10px rgba(0,0,0,0.12)",
   },
   shopWineName: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 700,
     fontSize: 15,
     color: theme.text,
@@ -10499,7 +10428,7 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: 20,
   },
   orderConfirmTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     color: "#fff",
     fontSize: 28,
     fontWeight: 700,
@@ -10659,7 +10588,7 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: "auto",
   },
   homePhotoTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     color: "#fff",
     fontSize: 30,
     lineHeight: 1.05,
@@ -10719,7 +10648,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   locationGreeting: {
     marginTop: 10,
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 23,
     fontWeight: 600,
   },
@@ -10829,7 +10758,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: 16,
   },
   sectionTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 21,
     lineHeight: 1.2,
     fontWeight: 700,
@@ -10860,7 +10789,7 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
   },
   itemTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 700,
     color: theme.text,
     fontSize: 15,
@@ -10975,7 +10904,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: 16,
   },
   imageCardTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 20,
     fontWeight: 700,
     color: theme.text,
@@ -11073,7 +11002,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: theme.text,
   },
   detailTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 31,
     lineHeight: 1.02,
     fontWeight: 700,
@@ -11149,7 +11078,7 @@ const styles: Record<string, React.CSSProperties> = {
     textAlign: "center",
   },
   wineDetailTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 38,
     lineHeight: 1.02,
     fontWeight: 700,
@@ -11280,7 +11209,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   membershipTitle: {
     marginTop: 0,
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 32,
     fontWeight: 700,
     letterSpacing: -0.8,
@@ -11359,7 +11288,7 @@ const styles: Record<string, React.CSSProperties> = {
   wineGridCard: {
     background: theme.paper,
     border: `1px solid ${theme.line}`,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: "hidden",
     cursor: "pointer",
     // Columna: el body ocupa el alto sobrante y la etiqueta queda al pie,
@@ -11382,7 +11311,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   // Sin límite de líneas: el nombre del vino se lee completo.
   wineGridCardTitle: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 700,
     color: theme.text,
     fontSize: 13,
@@ -11436,6 +11365,219 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.2,
     letterSpacing: -0.2,
     whiteSpace: "nowrap",
+  },
+  homeBleed: { margin: "-18px -16px -16px" },
+  journey: { overflow: "hidden" },
+  journeySky: {
+    position: "relative",
+    padding: "calc(20px + env(safe-area-inset-top)) 16px 150px",
+    background: "linear-gradient(#f9d9c0, #f3b9a8)",
+    color: "#241b35",
+  },
+  journeyBrand: { fontWeight: 600, fontSize: 15 },
+  journeyTitle: {
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 800,
+    fontSize: 44,
+    lineHeight: 0.95,
+    letterSpacing: "-0.04em",
+    margin: "18px 0 0",
+  },
+  journeyPeaks: {
+    position: "absolute",
+    left: 0,
+    bottom: 0,
+    width: "100%",
+    height: 134,
+    display: "block",
+  },
+  journeyStop: { position: "relative", padding: "14px 0 78px" },
+  journeyHill: {
+    position: "absolute",
+    left: 0,
+    top: -58,
+    width: "100%",
+    height: 60,
+    display: "block",
+  },
+  journeyRiver: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+    width: "100%",
+    height: "100%",
+    display: "block",
+    overflow: "visible",
+    zIndex: 1,
+    pointerEvents: "none",
+  },
+  journeyStopHead: { position: "relative", zIndex: 2, padding: "0 16px", maxWidth: 250 },
+  journeyStopTitle: {
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 800,
+    fontSize: 34,
+    lineHeight: 1,
+    letterSpacing: "-0.035em",
+    margin: 0,
+  },
+  journeyStopLink: {
+    border: 0,
+    background: "transparent",
+    color: "inherit",
+    padding: 0,
+    minHeight: 44,
+    fontSize: 15,
+    fontWeight: 600,
+    textDecoration: "underline",
+    textUnderlineOffset: 4,
+    cursor: "pointer",
+  },
+  journeyStopNote: { margin: "10px 0 24px", maxWidth: 210, fontSize: 15, lineHeight: 1.4 },
+  journeyBottles: {
+    position: "relative",
+    zIndex: 2,
+    display: "flex",
+    gap: 14,
+    overflowX: "auto",
+    padding: "6px 16px 0",
+    scrollSnapType: "x proximity",
+    scrollPaddingLeft: 16,
+  },
+  journeyBottle: {
+    flex: "0 0 98px",
+    border: 0,
+    background: "transparent",
+    color: "inherit",
+    padding: 0,
+    textAlign: "center",
+    cursor: "pointer",
+    scrollSnapAlign: "start",
+    display: "flex",
+    flexDirection: "column",
+  },
+  journeyBottleImage: {
+    width: "100%",
+    height: 236,
+    objectFit: "contain",
+    objectPosition: "bottom",
+    display: "block",
+    filter: "drop-shadow(0 10px 8px rgba(0,0,0,0.28))",
+  },
+  journeyBottleName: { marginTop: 12, fontSize: 13, fontWeight: 600, lineHeight: 1.25 },
+  grapeTile: {
+    position: "relative",
+    flex: "0 0 136px",
+    height: 124,
+    border: 0,
+    borderRadius: 16,
+    overflow: "hidden",
+    padding: 12,
+    display: "flex",
+    alignItems: "flex-start",
+    textAlign: "left",
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 700,
+    fontSize: 17,
+    lineHeight: 1.1,
+    cursor: "pointer",
+    scrollSnapAlign: "start",
+  },
+  grapeTileBottle: {
+    position: "absolute",
+    left: 72,
+    top: 34,
+    height: 230,
+    transform: "rotate(9deg)",
+  },
+  ficha: { margin: "-18px -16px 0" },
+  fichaHero: {
+    position: "relative",
+    height: 580,
+    overflow: "hidden",
+  },
+  fichaWord: {
+    position: "absolute",
+    left: 14,
+    top: 84,
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 800,
+    letterSpacing: "-0.04em",
+    lineHeight: 0.86,
+  },
+  fichaBottle: {
+    position: "absolute",
+    left: "max(52%, 184px)",
+    top: 66,
+    height: 590,
+    transform: "rotate(9deg)",
+    filter: "drop-shadow(0 18px 16px rgba(0,0,0,0.28))",
+  },
+  fichaBar: {
+    position: "absolute",
+    left: 8,
+    right: 8,
+    top: "calc(10px + env(safe-area-inset-top))",
+    display: "flex",
+    justifyContent: "space-between",
+  },
+  fichaIconButton: {
+    width: 48,
+    height: 48,
+    border: 0,
+    borderRadius: "50%",
+    background: "transparent",
+    color: "inherit",
+    display: "grid",
+    placeItems: "center",
+    cursor: "pointer",
+  },
+  fichaHeadline: { position: "absolute", left: 16, bottom: 52, width: "46%" },
+  fichaName: {
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 800,
+    letterSpacing: "-0.03em",
+    lineHeight: 1.05,
+    margin: 0,
+    overflowWrap: "break-word",
+  },
+  fichaWinery: { marginTop: 10, fontSize: 15, lineHeight: 1.35 },
+  fichaSheet: {
+    position: "relative",
+    marginTop: -28,
+    borderRadius: "28px 28px 0 0",
+    background: theme.paper,
+    padding: "26px 16px 0",
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: 24,
+  },
+  fichaText: { margin: 0, fontSize: 17, lineHeight: 1.5, color: theme.text },
+  fichaFacts: {
+    margin: 0,
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "18px 20px",
+  },
+  fichaFactLabel: { fontSize: 14, color: theme.subtext },
+  fichaFactValue: {
+    margin: "2px 0 0",
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 700,
+    fontSize: 18,
+    lineHeight: 1.2,
+    color: theme.text,
+  },
+  fichaTasting: { margin: "12px 0 0", fontSize: 16, lineHeight: 1.5, color: theme.subtext },
+  fichaAction: {
+    width: "100%",
+    minHeight: 56,
+    border: 0,
+    borderRadius: 999,
+    background: DARK_INK,
+    color: "#fff",
+    fontSize: 17,
+    fontWeight: 600,
+    cursor: "pointer",
   },
   splashPage: {
     height: "100vh",
@@ -11520,7 +11662,7 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
   },
   ageGateQuestion: {
-    fontFamily: '"Lora", serif',
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontSize: 24,
     fontWeight: 700,
     color: theme.text,
