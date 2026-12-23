@@ -33,6 +33,8 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
+// Carrito armado con botellas reales de la app sobre una foto libre (Pexels 7101917).
+import storePhoto from "./assets/otros/tienda-carrito.webp";
 import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
 import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
@@ -5486,6 +5488,7 @@ function PosterCard({
         ...styles.poster,
         background: color.bg,
         color: color.ink,
+        paddingBottom: wines.length > 0 ? 0 : 20,
         cursor: onClick ? "pointer" : undefined,
       }}
       {...pressable(onClick)}
@@ -5869,7 +5872,11 @@ function GlobalStyles() {
       .no-scrollbar { scrollbar-width: none; }
       .no-scrollbar::-webkit-scrollbar { display: none; }
 
+      .journey-wave { animation: waveDrift 12s linear infinite; }
+      @keyframes waveDrift { to { transform: translateX(130px); } }
+
       @media (prefers-reduced-motion: reduce) {
+        .journey-wave { animation: none !important; }
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
           animation-delay: 0ms !important;
@@ -6775,21 +6782,12 @@ function ShopMainView({
   filterOpen: boolean;
   setFilterOpen: (updater: (prev: boolean) => boolean) => void;
 }) {
-  const headerConfig =
+  const headerSubtitle =
     activeShopTab === "Cajas Experiencia"
-      ? {
-          title: "Cajas Experiencia",
-          subtitle: "La provincia entera, en una caja.",
-        }
+      ? "La provincia entera, en una caja."
       : activeShopTab === "Cursos"
-      ? {
-          title: "Cursos de vino",
-          subtitle: "Aprendé, descubrí y viví el vino rionegrino.",
-        }
-      : {
-          title: "Vinos",
-          subtitle: "Nuestros vinos, para vos — con envío a todo el país.",
-        };
+      ? "Aprendé, descubrí y viví el vino rionegrino."
+      : "Nuestros vinos, con envío a todo el país.";
 
   const filteredShopWines = WINES.filter((w) => {
     const matchesVarietal =
@@ -6803,11 +6801,11 @@ function ShopMainView({
   return (
     <Screen
       header={
-      <PhotoHeader
-        {...headerConfig}
-        color={GRAPE_COLORS["Cabernet Franc"]}
-        wines={["v75", "v2"]}
-      />
+      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "75% 0", color: DARK_INK }}>
+        <div style={styles.storeShade} />
+        <h1 style={styles.agendaTitle}>Tienda</h1>
+        <p style={styles.agendaSubtitle}>{headerSubtitle}</p>
+      </div>
       }
     >
         <div style={styles.stack22}>
@@ -7916,6 +7914,31 @@ function HomeHero({
   );
 }
 
+// Una ola que rompe, de 130 de ancho; se repite para cubrir el tramo.
+const WAVE_CREST = "c42 0 62 -46 98 -46c26 0 36 24 21 34c-1 -14 -17 -17 -24 -5c-6 11 10 17 35 17";
+const WAVES = [
+  { y: 58, shift: -190, color: "#3f9dbd", duration: 16 },
+  { y: 92, shift: -130, color: "#2a80a6", duration: 12 },
+  { y: 126, shift: -170, color: "#0f4a66", duration: 9 },
+];
+
+// El final del recorrido: las olas del mar, como las montañas del principio.
+function JourneyWaves() {
+  return (
+    <svg viewBox="0 0 390 160" preserveAspectRatio="none" aria-hidden="true" style={styles.journeyWaves}>
+      {WAVES.map((w) => {
+        const crest = `M${w.shift} ${w.y}${WAVE_CREST.repeat(5)}`;
+        return (
+          <g key={w.y} className="journey-wave" style={{ animationDuration: `${w.duration}s` }}>
+            <path fill={w.color} d={`${crest}V170H${w.shift}z`} />
+            <path fill="none" stroke="#fff" strokeOpacity={0.9} strokeWidth={4} strokeLinejoin="round" d={crest} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 // Accesos por uva de Inicio, con una botella de muestra de cada una.
 const GRAPE_TILES = [
   "Malbec",
@@ -8031,6 +8054,7 @@ function RouteJourney({
               </button>
             ))}
           </div>
+          {stop.region === "mar" && <JourneyWaves />}
         </section>
       ))}
       </div>
@@ -10318,6 +10342,7 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
 const styles: Record<string, React.CSSProperties> = {
   agendaHeader: { position: "relative", flexShrink: 0, margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", height: 330, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 22px" },
   agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
+  storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(240,138,69,0) 45%, ${GRAPE_COLORS["Cabernet Franc"].bg} 72%)` },
   agendaTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 72, lineHeight: 0.9, letterSpacing: "-0.05em", margin: 0 },
   agendaSubtitle: { textWrap: "balance", position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
   heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
@@ -11461,6 +11486,7 @@ const styles: Record<string, React.CSSProperties> = {
     margin: 0,
   },
   journeyIntro: { margin: "12px 0 0", maxWidth: 300, fontSize: 16, lineHeight: 1.4 },
+  journeyWaves: { display: "block", width: "100%", height: 170, marginTop: 34, marginBottom: -78 },
   journeyPeaks: {
     position: "absolute",
     left: 0,
