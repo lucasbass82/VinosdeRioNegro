@@ -6482,8 +6482,8 @@ const MALBEC_EXPERIENCE_WINES: ExperienceWine[] = [
 ];
 
 // A diferencia de Pinot y Malbec (armadas por varietal, 5 regiones), esta va
-// por REGIÓN: 3 de Cordillera + 3 de Estepa, varietales mixtos.
-const CORDILLERA_ESTEPA_EXPERIENCE_WINES: ExperienceWine[] = [
+// por REGIÓN: 3 de Cordillera + 3 de Alto Valle, varietales mixtos.
+const CORDILLERA_ALTO_VALLE_EXPERIENCE_WINES: ExperienceWine[] = [
   {
     id: "cordillera-debernardigewurztraminer",
     name: "De Bernardi Gewürztraminer",
@@ -6534,8 +6534,8 @@ const EXPERIENCE_BOXES: ExperienceBox[] = [
     name: "Experiencia Ruta del Vino Pinot Noir",
     description: "6 Pinot Noir de toda la provincia, de la cordillera al mar.",
     about: [
-  "Un viaje por Río Negro a través de seis Pinot Noir. Una selección que recorre nuestra Ruta del Vino, desde la Cordillera hasta el Mar, atravesando cinco regiones vitivinícolas únicas.",
-  "Cada paisaje imprime su identidad: distintos climas, suelos y terroirs dan origen a vinos con personalidad propia. Seis vinos, cinco regiones y una misma provincia, para descubrir la diversidad del Pinot Noir rionegrino en una sola experiencia."
+  "Un viaje por Río Negro a través de seis Pinot Noir. Una selección que recorre nuestra Ruta del Vino, desde la Cordillera hasta el Mar, atravesando cuatro regiones vitivinícolas únicas.",
+  "Cada paisaje imprime su identidad: distintos climas, suelos y terroirs dan origen a vinos con personalidad propia. Seis vinos, cuatro regiones y una misma provincia, para descubrir la diversidad del Pinot Noir rionegrino en una sola experiencia."
 ],
     wines: PINOT_EXPERIENCE_WINES,
   },
@@ -6549,13 +6549,13 @@ const EXPERIENCE_BOXES: ExperienceBox[] = [
     wines: MALBEC_EXPERIENCE_WINES,
   },
   {
-    name: "Experiencia Ruta del Vino Cordillera y Estepa",
-    description: "3 vinos de Cordillera y 3 de Estepa, los extremos de la provincia en una sola caja.",
+    name: "Experiencia Ruta del Vino Cordillera y Alto Valle",
+    description: "3 vinos de Cordillera y 3 del Alto Valle, la montaña y el valle en una sola caja.",
     about: [
-  "Un recorrido por dos paisajes únicos de Río Negro, la Cordillera y la Estepa, a través de seis vinos que expresan la diversidad de nuestra provincia.",
+  "Un recorrido por dos paisajes únicos de Río Negro, la Cordillera y el Alto Valle, a través de seis vinos que expresan la diversidad de nuestra provincia.",
   "Merlot, Malbec, Pinot Noir, Blend, Merlot Rosé y Gewürztraminer muestran cómo el clima, los suelos y la identidad de cada región dan origen a vinos diferentes, auténticos y llenos de carácter."
 ],
-    wines: CORDILLERA_ESTEPA_EXPERIENCE_WINES,
+    wines: CORDILLERA_ALTO_VALLE_EXPERIENCE_WINES,
   },
 ];
 
@@ -6565,7 +6565,7 @@ function boxWines(box: ExperienceBox): Wine[] {
 function boxColor(box: ExperienceBox): WineColor {
   const colors = boxWines(box).map(wineColor);
   const main = colors.find((c) => colors.filter((x) => x === c).length > colors.length / 2);
-  return main ?? REGION_COLOR["linea-sur"];
+  return main ?? REGION_COLOR.cordillera;
 }
 
 const WINE_COURSES: Array<{ name: string; description: string }> = [
@@ -7831,36 +7831,17 @@ function HomeHero({
   onSearch: () => void;
   onOpenWine: (id: string) => void;
 }) {
-  // PROVISORIO: tres títulos para elegir (?t=1, 2 o 3). Dejar solo el elegido.
-  const variant = new URLSearchParams(window.location.search).get("t") ?? "1";
   return (
     <div>
       <div style={styles.heroTop}>
-        {variant === "1" && (
-          <h1 style={styles.heroTitle}>Todo el vino de Río Negro en un solo lugar</h1>
-        )}
-        {variant === "2" && (
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <img src="/icon-192.png" alt="" style={{ width: 56, height: 56, borderRadius: 16 }} />
-            <h1 style={{ ...styles.heroTitle, fontSize: 21, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-              Todo el vino de Río Negro
-              <br />
-              en un solo lugar
-            </h1>
-          </div>
-        )}
-        {variant === "3" && (
-          <>
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", height: 160, margin: "0 -16px 16px", overflow: "hidden" }}>
-              {winesById(["v28", "v18", "v9", "v2", "v43", "v16", "v8", "v11", "v54", "v75", "v10", "v5", "v83"]).map((w) => (
-                <img key={w.id} src={w.image} alt="" style={{ height: 156, flexShrink: 0 }} />
-              ))}
-            </div>
-            <h1 style={{ ...styles.heroTitle, fontSize: 27, textAlign: "center", maxWidth: "none" }}>
-              Todo el vino de Río Negro en un solo lugar
-            </h1>
-          </>
-        )}
+        <div style={styles.heroBrand}>
+          <img src="/icon-192.png" alt="" style={styles.heroLogo} />
+          <h1 style={styles.heroTitle}>
+            Todo el vino de Río Negro
+            <br />
+            en un solo lugar
+          </h1>
+        </div>
         <div style={{ ...styles.searchBar, marginTop: 18, padding: "13px 16px", border: 0, boxShadow: "none", background: theme.card }}>
           <button
             type="button"
@@ -11436,7 +11417,9 @@ const styles: Record<string, React.CSSProperties> = {
   },
   homeBleed: { margin: "-18px -16px -6px" },
   heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
-  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1.02, letterSpacing: "-0.035em", margin: 0, maxWidth: 330, textWrap: "balance" },
+  heroBrand: { display: "flex", alignItems: "center", gap: 12 },
+  heroLogo: { width: 56, height: 56, borderRadius: 16, flexShrink: 0 },
+  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 21, lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 },
   heroTrack: { display: "flex", gap: 10, overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", padding: "0 16px", scrollPadding: "0 16px", marginTop: 14 },
   heroSlide: {
     position: "relative",
