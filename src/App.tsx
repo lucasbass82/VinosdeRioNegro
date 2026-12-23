@@ -33,8 +33,7 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
-// Carrito armado con botellas reales de la app sobre una foto libre (Pexels 7101917).
-import storePhoto from "./assets/otros/tienda-carrito.webp";
+import storePhoto from "./assets/otros/tienda-header.jpg";
 import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
 import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
@@ -5873,10 +5872,12 @@ function GlobalStyles() {
       .no-scrollbar::-webkit-scrollbar { display: none; }
 
       .journey-wave { animation: waveDrift 12s linear infinite; }
+      .journey-range { animation: rangeDrift 42s linear infinite; }
+      @keyframes rangeDrift { to { transform: translateX(260px); } }
       @keyframes waveDrift { to { transform: translateX(130px); } }
 
       @media (prefers-reduced-motion: reduce) {
-        .journey-wave { animation: none !important; }
+        .journey-wave, .journey-range { animation: none !important; }
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
           animation-delay: 0ms !important;
@@ -6801,7 +6802,7 @@ function ShopMainView({
   return (
     <Screen
       header={
-      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "75% 0", color: DARK_INK }}>
+      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "86% 0", color: DARK_INK }}>
         <div style={styles.storeShade} />
         <h1 style={styles.agendaTitle}>Tienda</h1>
         <p style={styles.agendaSubtitle}>{headerSubtitle}</p>
@@ -7829,11 +7830,14 @@ function HomeHero({
   onSearch: () => void;
   onOpenWine: (id: string) => void;
 }) {
+  // PROVISORIO: tres logos para elegir (?logo=1, 2 o 3). Dejar solo el elegido.
+  const asked = new URLSearchParams(window.location.search).get("logo") ?? "";
+  const logo = ["1", "2", "3"].includes(asked) ? asked : "1";
   return (
     <div>
       <div style={styles.heroTop}>
         <div style={styles.heroBrand}>
-          <img src="/icon-192.png" alt="" style={styles.heroLogo} />
+          <img src={`/logo-${logo}.svg`} alt="" style={styles.heroLogo} />
           <h1 style={styles.heroTitle}>
             Todo el vino de Río Negro
             <br />
@@ -7922,6 +7926,34 @@ const WAVES = [
   { y: 126, shift: -170, color: "#0f4a66", duration: 9 },
 ];
 
+// Un tramo de cordillera de 260 de ancho; se repite para cubrir el paisaje.
+const PEAKS = "l58 -52l34 28l52 -64l46 48l30 -22l40 62";
+const PEAKS_SNOW = "m58 -52l-19 17l15 -4l10 8l10 -7zm86 -36l-23 28l15 -5l12 11l11 -11l14 4z";
+const RANGES = [
+  { y: 92, shift: -330, color: "#dda5ae", duration: 60 },
+  { y: 122, shift: -430, color: "#b98bb0", duration: 42 },
+];
+
+// El principio del recorrido: la cordillera pasa despacio, como desde la ruta.
+function JourneyMountains() {
+  return (
+    <svg viewBox="0 0 390 150" preserveAspectRatio="none" aria-hidden="true" style={styles.journeyPeaks}>
+      {RANGES.map((m) => {
+        const ridge = `M${m.shift} ${m.y}${PEAKS.repeat(4)}`;
+        return (
+          <g key={m.y} className="journey-range" style={{ animationDuration: `${m.duration}s` }}>
+            <path fill={m.color} d={`${ridge}V160H${m.shift}z`} />
+            {[0, 1, 2, 3].map((n) => (
+              <path key={n} fill="#fff" d={`M${m.shift + n * 260} ${m.y}${PEAKS_SNOW}`} />
+            ))}
+            <path fill="none" stroke="#fff" strokeOpacity={0.9} strokeWidth={4} strokeLinejoin="round" d={ridge} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 // El final del recorrido: las olas del mar, como las montañas del principio.
 function JourneyWaves() {
   return (
@@ -7970,15 +8002,7 @@ function RouteJourney({
         <p style={styles.journeyIntro}>
           Recorré Río Negro de la cordillera al mar y conocé los vinos de cada región.
         </p>
-        <svg
-          viewBox="0 0 390 130"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          style={styles.journeyPeaks}
-        >
-          <path fill="#b98bb0" d="M0 78 58 30 100 62 172 0 232 56 284 22 340 68 390 38V130H0z" />
-          <path fill="#fff" opacity="0.88" d="M172 0 141 27 159 23 173 35 187 23 207 32zM58 30 37 48 56 45 70 51 79 46z" />
-        </svg>
+        <JourneyMountains />
       </div>
 
       <div style={{ position: "relative" }}>
@@ -10342,7 +10366,7 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
 const styles: Record<string, React.CSSProperties> = {
   agendaHeader: { position: "relative", flexShrink: 0, margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", height: 330, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 22px" },
   agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
-  storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(240,138,69,0) 45%, ${GRAPE_COLORS["Cabernet Franc"].bg} 72%)` },
+  storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(240,138,69,0) 48%, ${GRAPE_COLORS["Cabernet Franc"].bg} 76%)` },
   agendaTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 72, lineHeight: 0.9, letterSpacing: "-0.05em", margin: 0 },
   agendaSubtitle: { textWrap: "balance", position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
   heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
@@ -11476,7 +11500,7 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: "-0.025em",
   },
   journey: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden",},
-  journeySky: { position: "relative", padding: "20px 16px 150px", background: "linear-gradient(#f9d9c0, #f3b9a8)", color: "#241b35" },
+  journeySky: { position: "relative", padding: "20px 16px 176px", background: "linear-gradient(#f9d9c0, #f3b9a8)", color: "#241b35" },
   journeyTitle: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 800,
@@ -11492,7 +11516,7 @@ const styles: Record<string, React.CSSProperties> = {
     left: 0,
     bottom: 0,
     width: "100%",
-    height: 134,
+    height: 154,
     display: "block",
   },
   journeyStop: { position: "relative", padding: "14px 0 78px" },
