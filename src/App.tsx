@@ -625,7 +625,7 @@ const theme = {
   paper: "#FBF8F3",
   card: "#FBF8F3",
   text: "#141410",
-  subtext: "#777777",
+  subtext: "#6b635b",
   line: "#E6DED5",
   wine: "#6b1a2c",
   wineDark: "#6b1a2c",
@@ -5423,6 +5423,77 @@ function GlobalStyles() {
         font-family: "Inter", sans-serif;
       }
 
+      ::selection { background: ${theme.wine}; color: #fff; }
+
+      input { caret-color: ${theme.wine}; }
+      /* 16px: con menos, iPhone hace zoom solo al tocar el campo. */
+      input { font-size: 16px !important; }
+      input::placeholder { color: ${theme.subtext}; opacity: 1; }
+
+      :focus-visible {
+        outline: 2px solid ${theme.wine};
+        outline-offset: 2px;
+      }
+
+      /* Respuesta al toque en todo lo que se puede tocar. */
+      button, [role="button"] {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      button:active, [role="button"]:active { transform: scale(0.98); }
+      [role="button"]:has(button:active) { transform: none; }
+
+      /* Celular: la app ocupa toda la pantalla. Pantallas más grandes: marco
+         centrado con aire alrededor. */
+      .app-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: ${theme.bgTop};
+      }
+      .app-frame {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        background: ${theme.paper};
+      }
+      @media (min-width: 560px) {
+        .app-page { padding: 24px; background: #efe8df; }
+        .app-frame {
+          max-width: 430px;
+          height: calc(100vh - 48px);
+          height: calc(100dvh - 48px);
+          max-height: 900px;
+          border-radius: 32px;
+          box-shadow: 0 24px 80px rgba(61, 23, 35, 0.16);
+        }
+      }
+
+      .nav-icon, .nav-icon span { display: flex; height: 20px; align-items: center; }
+
+      @media (max-width: 345px) { nav button > span:last-child { font-size: 10px !important; letter-spacing: -0.4px !important; } }
+
+      /* Los carruseles se deslizan con el dedo: sin barra a la vista. */
+      .no-scrollbar { scrollbar-width: none; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-delay: 0ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
       @keyframes splashLogoEntrance {
         0% { opacity: 0; transform: scale(0.88); }
         100% { opacity: 1; transform: scale(1); }
@@ -5431,11 +5502,6 @@ function GlobalStyles() {
       @keyframes splashShimmer {
         0% { background-position: -120% 0; }
         100% { background-position: 220% 0; }
-      }
-
-      @keyframes splashBreathe {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.015); }
       }
 
       ::-webkit-scrollbar {
@@ -5492,8 +5558,8 @@ export default function App() {
   const [cameFromHomeShortcut, setCameFromHomeShortcut] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setSplashFading(true), 3400);
-    const hideTimer = setTimeout(() => setShowSplash(false), 3800);
+    const fadeTimer = setTimeout(() => setSplashFading(true), 1500);
+    const hideTimer = setTimeout(() => setShowSplash(false), 1800);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
@@ -5661,7 +5727,7 @@ export default function App() {
           }}
         >
           <div style={styles.splashLogoEntranceWrap}>
-            <div style={styles.splashLogoBreatheWrap}>
+            <div style={styles.splashLogoWrap}>
               <img
                 src={logoAppPhoto}
                 alt="Vinos Río Negro — De la Cordillera al Mar"
@@ -5681,11 +5747,16 @@ export default function App() {
         <div style={styles.ageGatePage}>
           {ageGate === "ask" && (
             <div style={styles.ageGateCard}>
+              <img
+                src={logoAppPhoto}
+                alt="Vinos Río Negro — De la Cordillera al Mar"
+                style={styles.ageGateLogo}
+              />
               <p style={styles.ageGateQuestion}>¿Sos mayor de 18 años?</p>
-              <button style={styles.primaryButton} onClick={confirmAge}>
-                Sí
+              <button style={styles.ageGateYes} onClick={confirmAge}>
+                Sí, soy mayor
               </button>
-              <button style={styles.secondaryButton} onClick={denyAge}>
+              <button style={styles.ageGateNo} onClick={denyAge}>
                 No
               </button>
             </div>
@@ -5707,20 +5778,8 @@ export default function App() {
   return (
     <>
       <GlobalStyles />
-      <div style={styles.page}>
-        <div style={styles.backgroundBlurOne} />
-        <div style={styles.backgroundBlurTwo} />
-        <div style={styles.backgroundDots} />
-
-        <div style={styles.phone}>
-         {!detail && tab !== "agenda" && tab !== "shop" && tab in PHOTO_HEADER_CONFIG && (
-  <PhotoHeader
-    {...PHOTO_HEADER_CONFIG[tab as keyof typeof PHOTO_HEADER_CONFIG]}
-    onMenuClick={toggleMenu}
-    onProfile={() => goToTab("profile")}
-  />
-)}
-
+      <div className="app-page">
+        <div className="app-frame">
          {!detail && tab !== "agenda" && tab !== "shop" && !(tab in PHOTO_HEADER_CONFIG) && (
   <Header
     currentTab={tab}
@@ -5728,20 +5787,6 @@ export default function App() {
     onProfile={() => goToTab("profile")}
   />
 )}
-
-         {detail?.kind === "event" &&
-           detailView &&
-           !FEATURED_EVENTS[(detailView as EventItem).id] && (
-             <PhotoHeader
-               imageUrl={eventHeaderImage((detailView as EventItem).place)}
-               title={(detailView as EventItem).title}
-               subtitle={`${(detailView as EventItem).place} · ${
-                 (detailView as EventItem).city
-               }`}
-               onMenuClick={toggleMenu}
-               onProfile={() => goToTab("profile")}
-             />
-           )}
 
      {/* Pantallas de tab: se quedan siempre montadas mientras siguen siendo
          el tab activo (solo se ocultan con display:none al abrir un
@@ -5777,10 +5822,18 @@ export default function App() {
          isFavorite={isFavorite}
        />
      ) : (
-     <div
-  ref={scrollRef}
-  style={tab in PHOTO_HEADER_CONFIG ? styles.sheetSurface : styles.content}
->
+     <Screen
+       ref={scrollRef}
+       header={
+         tab in PHOTO_HEADER_CONFIG ? (
+           <PhotoHeader
+             {...PHOTO_HEADER_CONFIG[tab as keyof typeof PHOTO_HEADER_CONFIG]}
+             onMenuClick={toggleMenu}
+             onProfile={() => goToTab("profile")}
+           />
+         ) : undefined
+       }
+     >
             {tab === "home" ? (
               <HomeScreen
                 onOpenWinery={openWinery}
@@ -5851,12 +5904,28 @@ export default function App() {
                 toggleFavorite={toggleFavorite}
               />
             )}
-          </div>
+     </Screen>
      )}
      </div>
 
           {detail && detailView && (
-            <div ref={detailScrollRef} style={styles.content}>
+            <Screen
+              ref={detailScrollRef}
+              header={
+                detail.kind === "event" &&
+                !FEATURED_EVENTS[(detailView as EventItem).id] ? (
+                  <PhotoHeader
+                    imageUrl={eventHeaderImage((detailView as EventItem).place)}
+                    title={(detailView as EventItem).title}
+                    subtitle={`${(detailView as EventItem).place} · ${
+                      (detailView as EventItem).city
+                    }`}
+                    onMenuClick={toggleMenu}
+                    onProfile={() => goToTab("profile")}
+                  />
+                ) : undefined
+              }
+            >
               {detail.kind === "wine" ? (
                 <WineDetail
                   wine={detailView as Wine}
@@ -5928,7 +5997,7 @@ export default function App() {
                   userCoords={userCoords}
                 />
               )}
-            </div>
+            </Screen>
           )}
 
           {!detail && <BottomNav tab={tab} setTab={goToTab} />}
@@ -6310,7 +6379,8 @@ function ShopScreen({
 
   if (cartView === "cart") {
     body = (
-      <>
+      <Screen
+        header={
         <PhotoHeader
           imageUrl={experienciaPinotPhoto}
           title="Tu carrito"
@@ -6318,7 +6388,8 @@ function ShopScreen({
           onMenuClick={onMenuClick}
           onProfile={onProfile}
         />
-        <div style={styles.sheetSurface}>
+        }
+      >
           <CartScreen
             cart={cart}
             onUpdateQuantity={updateQuantity}
@@ -6326,12 +6397,12 @@ function ShopScreen({
             onBack={() => setCartView("none")}
             onCheckout={() => setCartView("checkout")}
           />
-        </div>
-      </>
+      </Screen>
     );
   } else if (cartView === "checkout") {
     body = (
-      <>
+      <Screen
+        header={
         <PhotoHeader
           imageUrl={experienciaPinotPhoto}
           title="Finalizar compra"
@@ -6339,18 +6410,19 @@ function ShopScreen({
           onMenuClick={onMenuClick}
           onProfile={onProfile}
         />
-        <div style={styles.sheetSurface}>
+        }
+      >
           <CheckoutScreen
             cart={cart}
             onBack={() => setCartView("cart")}
             onConfirm={() => setCartView("confirm")}
           />
-        </div>
-      </>
+      </Screen>
     );
   } else if (openProduct) {
     body = (
-      <>
+      <Screen
+        header={
         <PhotoHeader
           imageUrl={openProduct.featured?.headerImage ?? experienciaPinotPhoto}
           title={openProduct.name}
@@ -6363,10 +6435,10 @@ function ShopScreen({
               ? "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0))"
               : undefined
           }
-          backgroundSize={openProduct.featured ? "contain" : undefined}
-          height={openProduct.featured ? 161 : undefined}
+          aspectRatio={openProduct.featured ? "2010 / 783" : undefined}
         />
-        <div style={styles.sheetSurface}>
+        }
+      >
           {openProduct.featured?.wineCards ? (
             openExperienceWine ? (
               <WineExperienceFichaScreen
@@ -6395,8 +6467,7 @@ function ShopScreen({
               onBack={() => setOpenProduct(null)}
             />
           )}
-        </div>
-      </>
+      </Screen>
     );
   } else {
     body = (
@@ -6492,18 +6563,19 @@ function ShopMainView({
   });
 
   return (
-    <>
+    <Screen
+      header={
       <PhotoHeader
         {...headerConfig}
         imageUrl={tiendaHeaderPhoto}
-        backgroundSize="contain"
-        height={160}
+        aspectRatio="800 / 383"
         onMenuClick={onMenuClick}
         onProfile={onProfile}
       />
-      <div style={styles.sheetSurface}>
+      }
+    >
         <div style={styles.stack22}>
-          <div style={styles.chipsRow}>
+          <div className="no-scrollbar" style={styles.chipsRow}>
             {SHOP_TABS.map((t) => (
               <button
                 key={t}
@@ -6557,7 +6629,7 @@ function ShopMainView({
                 </div>
               </div>
 
-              <div style={styles.chipsRow}>
+              <div className="no-scrollbar" style={styles.chipsRow}>
                 <button
                   style={
                     shopVarietalFilter === "Todos"
@@ -6628,8 +6700,7 @@ function ShopMainView({
             </div>
           )}
         </div>
-      </div>
-    </>
+    </Screen>
   );
 }
 
@@ -7038,7 +7109,7 @@ function Header({
       <div
         style={{
           ...styles.headerTitleWrap,
-          minHeight: isSearch ? 60 : 118,
+          minHeight: isSearch ? 0 : 118,
           paddingRight: 0,
         }}
       >
@@ -7046,10 +7117,9 @@ function Header({
           style={{
             ...styles.headerTitle,
             whiteSpace: "pre-line",
-            fontSize: 36,
-            lineHeight: 1.02,
-            marginTop: isSearch ? 2 : 10,
-            maxWidth: 320,
+            fontSize: isSearch ? 26 : 36,
+            lineHeight: 1.1,
+            marginTop: isSearch ? 0 : 10,
           }}
         >
           {title}
@@ -7080,6 +7150,45 @@ const HOME_PHOTO_URL =
 const DEFAULT_HEADER_GRADIENT =
   "linear-gradient(to bottom, rgba(10,10,8,0) 0%, rgba(10,10,8,0.06) 45%, rgba(10,10,8,0.55) 82%, rgba(10,10,8,0.85) 100%)";
 
+// Hace que una tarjeta (div) funcione como botón: foco, Enter/Espacio y lectores
+// de pantalla. Ignora teclas que vienen de un botón interno (ej. el corazón).
+function pressable(onClick?: () => void) {
+  if (!onClick) return {};
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.target !== e.currentTarget) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onClick();
+      }
+    },
+  };
+}
+
+// Pantalla con scroll propio. Con `header`, la foto se desplaza junto con el
+// contenido (antes quedaba fija y ocupaba un tercio del celular).
+const Screen = React.forwardRef<
+  HTMLDivElement,
+  { header?: React.ReactNode; children: React.ReactNode }
+>(function Screen({ header, children }, ref) {
+  if (!header) {
+    return (
+      <div ref={ref} style={styles.content}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <div ref={ref} style={styles.screenScroll}>
+      {header}
+      <div style={styles.sheetSurface}>{children}</div>
+    </div>
+  );
+});
+
 function PhotoHeader({
   imageUrl,
   title,
@@ -7088,7 +7197,7 @@ function PhotoHeader({
   onProfile,
   gradient,
   height = 230,
-  backgroundSize = "cover",
+  aspectRatio,
   hideText = false,
 }: {
   imageUrl: string;
@@ -7098,15 +7207,16 @@ function PhotoHeader({
   onProfile?: () => void;
   gradient?: string;
   height?: number;
-  backgroundSize?: string;
+  // Ancho/alto de la imagen: la muestra entera a cualquier ancho de pantalla
+  // (reemplaza al alto fijo).
+  aspectRatio?: string;
   hideText?: boolean;
 }) {
   return (
     <div
       style={{
         ...styles.homePhoto,
-        height,
-        backgroundSize,
+        ...(aspectRatio ? { aspectRatio } : { height }),
         backgroundImage: `${gradient || DEFAULT_HEADER_GRADIENT}, url('${imageUrl}')`,
       }}
     >
@@ -7137,7 +7247,7 @@ const PHOTO_HEADER_CONFIG: Record<
     subtitle: string;
     gradient?: string;
     height?: number;
-    backgroundSize?: string;
+    aspectRatio?: string;
   }
 > = {
   home: {
@@ -7155,8 +7265,7 @@ const PHOTO_HEADER_CONFIG: Record<
     title: "Ruta del Vino",
     subtitle: "Recorré las bodegas de Río Negro, de la cordillera al mar.",
     gradient: RUTA_DEL_VINO_GRADIENT,
-    height: 180,
-    backgroundSize: "contain",
+    aspectRatio: "1220 / 691",
   },
   winelist: {
     imageUrl: HOME_PHOTO_URL,
@@ -7174,8 +7283,7 @@ const PHOTO_HEADER_CONFIG: Record<
     title: "Vinotecas",
     subtitle: "Dónde encontrar vinos rionegrinos.",
     gradient: RUTA_DEL_VINO_GRADIENT,
-    height: 180,
-    backgroundSize: "contain",
+    aspectRatio: "1220 / 691",
   },
   profile: {
     imageUrl: headPerfilPhoto,
@@ -7226,7 +7334,7 @@ function HomeWineCarousel({
     if (ref.current) ref.current.scrollLeft = 0;
   }, []);
   return (
-    <div ref={ref} style={styles.wineCardScroller}>
+    <div ref={ref} className="no-scrollbar" style={styles.wineCardScroller}>
       {cards.map((card) => (
         <HomeWineCardButton
           key={card.wineId}
@@ -7272,7 +7380,7 @@ function EventCarouselCard({
                 cursor: "pointer",
               }
         }
-        onClick={onOpen}
+        {...pressable(onOpen)}
       >
         <img
           src={featured.boton}
@@ -7280,7 +7388,7 @@ function EventCarouselCard({
           style={{
             width: "100%",
             display: "block",
-            borderRadius: 28,
+            borderRadius: 16,
           }}
         />
         {finished && (
@@ -7290,6 +7398,7 @@ function EventCarouselCard({
         )}
         <button
           style={styles.shopCardHeartButton}
+          aria-label={isFavorite(event.id) ? "Quitar de guardados" : "Guardar"}
           onClick={(ev) => {
             ev.stopPropagation();
             toggleFavorite({ id: event.id, name: event.title, kind: "event" });
@@ -7307,7 +7416,7 @@ function EventCarouselCard({
           ? { ...styles.card, ...styles.eventCardFull }
           : { ...styles.card, ...styles.horizontalCard, cursor: "pointer" }
       }
-      onClick={onOpen}
+      {...pressable(onOpen)}
     >
       <div style={styles.rowGap12}>
         <div style={styles.iconBadgeWine}>
@@ -7515,7 +7624,7 @@ function HomeScreen({
             onAction={() => onSetTabFromHome("agenda")}
           />
 
-          <div style={styles.horizontalScroller}>
+          <div className="no-scrollbar" style={styles.horizontalScroller}>
             {homeEvents.map((e) => (
               <EventCarouselCard
                 key={e.id}
@@ -7546,7 +7655,7 @@ function HomeScreen({
         onAction={() => onSetTabFromHome("bodegas")}
       />
 
-      <div style={styles.horizontalScroller}>
+      <div className="no-scrollbar" style={styles.horizontalScroller}>
         {sortWineriesByDistance(HOME_RECOMMENDED_WINERIES, userCoords).map((w) => {
           const distanceText = distanceLabelFromCoords(w.addressCoordinates, userCoords, "");
           const open = wineryOpenNow(w, new Date());
@@ -7590,7 +7699,7 @@ function HomeScreen({
         onAction={() => onSetTabFromHome("vinotecas")}
       />
 
-      <div style={styles.horizontalScroller}>
+      <div className="no-scrollbar" style={styles.horizontalScroller}>
         {homeRecommendedShops(userCoords).map((s) => {
           const open = shopOpenNow(s, new Date());
           return (
@@ -7683,7 +7792,7 @@ function WineListScreen({
         />
       </div>
 
-      <div style={styles.chipsRow}>
+      <div className="no-scrollbar" style={styles.chipsRow}>
         <button
           style={activeVarietal === "Todos" ? styles.chipActive : styles.chip}
           onClick={() => setActiveVarietal("Todos")}
@@ -7758,7 +7867,7 @@ function SearchScreen({
         </div>
       </div>
 
-      <div style={styles.chipsRow}>
+      <div className="no-scrollbar" style={styles.chipsRow}>
         {["Pinot Noir", "Malbec", "Miras", "Chacra"].map((chip) => (
           <button key={chip} style={styles.chip} onClick={() => setSearch(chip)}>
             {chip}
@@ -7862,7 +7971,7 @@ function ImageCard({
   imageMark?: React.ReactNode;
 }) {
   return (
-    <div style={styles.imageCard} onClick={onClick}>
+    <div style={styles.imageCard} {...pressable(onClick)}>
       <div
         style={
           imageFit === "contain"
@@ -7911,6 +8020,7 @@ function ImageCard({
                   }
                 : styles.iconGlassButton
             }
+            aria-label={favoriteActive ? "Quitar de guardados" : "Guardar"}
             onClick={onFavorite}
           >
             <HeartIcon active={favoriteActive} />
@@ -8128,7 +8238,7 @@ function MapScreen({
         </div>
       </div>
 
-      <div style={styles.chipsRow}>
+      <div className="no-scrollbar" style={styles.chipsRow}>
         {VARIETAL_CHIPS.map((chip) => (
           <button
             key={chip}
@@ -8182,7 +8292,7 @@ function WineThumbRow({
   onClick?: () => void;
 }) {
   return (
-    <div style={styles.resultRow} onClick={onClick}>
+    <div style={styles.resultRow} {...pressable(onClick)}>
       <div
         style={{
           ...styles.wineThumbSmall,
@@ -8213,7 +8323,7 @@ function WineGridCard({
   onClick?: () => void;
 }) {
   return (
-    <div style={styles.wineGridCard} onClick={onClick}>
+    <div style={styles.wineGridCard} {...pressable(onClick)}>
       <div
         style={{
           ...styles.wineGridCardPhoto,
@@ -8606,8 +8716,10 @@ function AgendaScreen({
   if (openEvent) {
     const isFeaturedEvent = Boolean(FEATURED_EVENTS[openEvent.id]);
     return (
-      <>
-        {!isFeaturedEvent && (
+      <Screen
+        ref={agendaScrollRef}
+        header={
+          !isFeaturedEvent ? (
           <PhotoHeader
             imageUrl={eventHeaderImage(openEvent.place)}
             title={openEvent.title}
@@ -8615,24 +8727,23 @@ function AgendaScreen({
             onMenuClick={onMenuClick}
             onProfile={onProfile}
           />
-        )}
-        <div
-          ref={agendaScrollRef}
-          style={isFeaturedEvent ? styles.content : styles.sheetSurface}
-        >
+          ) : undefined
+        }
+      >
           <EventDetailScreen
             event={openEvent}
             onBack={() => setOpenEvent(null)}
             toggleFavorite={toggleFavorite}
             isFavorite={isFavorite}
           />
-        </div>
-      </>
+      </Screen>
     );
   }
 
   return (
-    <>
+    <Screen
+      ref={agendaScrollRef}
+      header={
       <PhotoHeader
         imageUrl={agendaBrindisPhoto}
         title="Agenda"
@@ -8640,7 +8751,8 @@ function AgendaScreen({
         onMenuClick={onMenuClick}
         onProfile={onProfile}
       />
-      <div ref={agendaScrollRef} style={styles.sheetSurface}>
+      }
+    >
         <div style={styles.stack22}>
           {showBackToHome && (
             <button style={styles.backButton} onClick={onBackToHome}>
@@ -8670,7 +8782,7 @@ function AgendaScreen({
               </div>
             </div>
           ) : (
-            <div style={styles.eventCardFullScroller}>
+            <div className="no-scrollbar" style={styles.eventCardFullScroller}>
               {shownEvents.map((e) => (
                 <EventCarouselCard
                   key={e.id}
@@ -8688,7 +8800,7 @@ function AgendaScreen({
             <>
               <SectionTitle title="Todos los eventos" />
 
-              <div style={styles.eventCardFullScroller}>
+              <div className="no-scrollbar" style={styles.eventCardFullScroller}>
                 {allEventsSection.map((e) => (
                   <EventCarouselCard
                     key={e.id}
@@ -8703,8 +8815,7 @@ function AgendaScreen({
             </>
           )}
         </div>
-      </div>
-    </>
+    </Screen>
   );
 }
 
@@ -8860,7 +8971,7 @@ function ProfileScreen({
 
       {favoriteWines.length > 0 && (
         <Block title="Tus vinos">
-          <div style={styles.horizontalScroller}>
+          <div className="no-scrollbar" style={styles.horizontalScroller}>
             {favoriteWines.map((wine) => (
               <div
                 key={wine.id}
@@ -8881,7 +8992,7 @@ function ProfileScreen({
 
       {favoriteWineries.length > 0 && (
         <Block title="Tus bodegas">
-          <div style={styles.horizontalScroller}>
+          <div className="no-scrollbar" style={styles.horizontalScroller}>
             {favoriteWineries.map((winery) => (
               <div
                 key={winery.id}
@@ -8905,7 +9016,7 @@ function ProfileScreen({
 
       {favoriteEvents.length > 0 && (
         <Block title="Tus eventos">
-          <div style={styles.horizontalScroller}>
+          <div className="no-scrollbar" style={styles.horizontalScroller}>
             {favoriteEvents.map((event) => (
               <EventCarouselCard
                 key={event.id}
@@ -9010,7 +9121,7 @@ function WineDetail({
           <ArrowLeftIcon /> Volver
         </button>
         <button
-          style={styles.secondaryButton}
+          style={{ ...styles.secondaryButton, marginTop: 0 }}
           onClick={() =>
             toggleFavorite({
               id: wine.id,
@@ -9477,7 +9588,7 @@ function ShopDetail({
           <ArrowLeftIcon /> Volver
         </button>
         <button
-          style={styles.secondaryButton}
+          style={{ ...styles.secondaryButton, marginTop: 0 }}
           onClick={() =>
             toggleFavorite({
               id: shop.id,
@@ -9596,7 +9707,7 @@ function BottomNav({
   ];
 
   return (
-    <div style={styles.bottomNavWrap}>
+    <nav style={styles.bottomNavWrap} aria-label="Principal">
       <div style={styles.bottomNav}>
         {items.map((item) => {
           const active = tab === item.key;
@@ -9604,9 +9715,10 @@ function BottomNav({
             <button
               key={item.key}
               style={active ? styles.navItemActive : styles.navItem}
+              aria-current={active ? "page" : undefined}
               onClick={() => setTab(item.key)}
             >
-              {item.icon}
+              <span className="nav-icon">{item.icon}</span>
               <span style={styles.navLabel} translate="no">
                 {item.label}
               </span>
@@ -9614,7 +9726,7 @@ function BottomNav({
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -9666,7 +9778,7 @@ function ResultRow({
   onClick?: () => void;
 }) {
   return (
-    <div style={styles.resultRow} onClick={onClick}>
+    <div style={styles.resultRow} {...pressable(onClick)}>
       <div style={{ flex: 1 }}>
         <div style={styles.itemTitle}>{title}</div>
         <div style={styles.itemSub}>{subtitle}</div>
@@ -9988,67 +10100,10 @@ function TastingMouthIcon() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  page: {
-    minHeight: "100vh",
-    background: `linear-gradient(180deg, ${theme.bgTop} 0%, ${theme.bgBottom} 100%)`,
-    display: "flex",
-    justifyContent: "center",
-    padding: 18,
-    position: "relative",
-    overflow: "hidden",
-  },
-  backgroundBlurOne: {
-    position: "absolute",
-    width: 340,
-    height: 340,
-    borderRadius: "50%",
-    background: "rgba(63,142,78,0.10)",
-    top: -90,
-    left: -90,
-    filter: "blur(30px)",
-  },
-  backgroundBlurTwo: {
-    position: "absolute",
-    width: 280,
-    height: 280,
-    borderRadius: "50%",
-    background: "rgba(21,119,200,0.10)",
-    right: -70,
-    bottom: -60,
-    filter: "blur(30px)",
-  },
-  backgroundDots: {
-    position: "absolute",
-    inset: 0,
-    backgroundImage:
-      "radial-gradient(rgba(63,142,78,0.12) 1px, transparent 1px)",
-    backgroundSize: "22px 22px",
-    opacity: 0.25,
-    pointerEvents: "none",
-  },
-  phone: {
-    width: "100%",
-    maxWidth: 410,
-    height: "100dvh",
-    maxHeight: 860,
-    background: "rgba(255,253,251,0.95)",
-    border: `1px solid ${theme.line}`,
-    borderRadius: 38,
-    overflow: "hidden",
-    boxShadow: "0 24px 80px rgba(61, 23, 35, 0.12)",
-    display: "flex",
-    flexDirection: "column",
-    position: "relative",
-    backdropFilter: "blur(10px)",
-  },
   header: {
-    padding: "16px 18px 18px 18px",
-    paddingTop: 28,
-    background: "rgba(255,253,251,0.94)",
-    borderBottom: `1px dashed ${theme.line}`,
+    padding: "24px 16px 0 16px",
     position: "relative",
-    overflow: "hidden",
-    zIndex: 4,
+    flexShrink: 0,
   },
   headerTopRow: {
     display: "flex",
@@ -10066,7 +10121,6 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "center",
     cursor: "pointer",
     color: theme.text,
-    boxShadow: "0 10px 24px rgba(61, 23, 35, 0.06)",
     position: "relative",
     zIndex: 3,
   },
@@ -10081,7 +10135,6 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "center",
     cursor: "pointer",
     color: "#fff",
-    boxShadow: "0 10px 24px rgba(61, 23, 35, 0.06)",
     position: "relative",
     zIndex: 3,
   },
@@ -10117,7 +10170,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   headerTitleWrap: {
     position: "relative",
-    marginBottom: 18,
+    marginBottom: 0,
     overflow: "visible",
   },
   headerBrandArt: {
@@ -10132,7 +10185,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: '"Lora", serif',
     fontWeight: 700,
     color: theme.text,
-    letterSpacing: -1.2,
+    letterSpacing: -0.6,
     position: "relative",
     zIndex: 2,
     textAlign: "left",
@@ -10178,16 +10231,23 @@ const styles: Record<string, React.CSSProperties> = {
   },
   stack22: {
     display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
     gap: 22,
   },
   stack12: {
     display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
     gap: 12,
   },
   horizontalScroller: {
     display: "flex",
     gap: 14,
     overflowX: "auto",
+    marginLeft: -16,
+    marginRight: -16,
+    paddingLeft: 16,
+    paddingRight: 16,
+    scrollPaddingLeft: 16,
     paddingBottom: 10,
     scrollSnapType: "x mandatory",
   },
@@ -10205,30 +10265,35 @@ const styles: Record<string, React.CSSProperties> = {
   // Bodegas recomendadas, Tienda y "Actividades destacadas" de Inicio.
   eventCardFullScroller: {
     display: "flex",
-    gap: 0,
+    gap: 12,
     overflowX: "auto",
     paddingBottom: 10,
     marginLeft: -16,
     marginRight: -16,
+    paddingLeft: 16,
+    paddingRight: 16,
+    scrollPaddingLeft: 16,
     scrollSnapType: "x proximity",
   },
   eventCardFull: {
-    flex: "0 0 98%",
+    flex: "0 0 100%",
     scrollSnapAlign: "start",
     position: "relative",
     cursor: "pointer",
   },
-  // Carrusel horizontal de las tarjetas grandes de vino en Inicio. Tarjetas
-  // casi a ancho completo (a sangre): ancho 98% + gap 0 → asoma ~2% (~8px) de
-  // la tarjeta siguiente para indicar que se puede scrollear. El alto lo da el
-  // aspect-ratio de la imagen (ver HomeWineCardButton), no un height fijo.
+  // Carrusel horizontal de las tarjetas grandes de vino en Inicio. Corre a
+  // sangre, pero cada tarjeta tiene su marco y deja asomar la siguiente. El alto
+  // lo da el aspect-ratio de la imagen (ver HomeWineCardButton).
   wineCardScroller: {
     display: "flex",
-    gap: 0,
+    gap: 12,
     overflowX: "auto",
     paddingBottom: 6,
     marginLeft: -16,
     marginRight: -16,
+    paddingLeft: 16,
+    paddingRight: 16,
+    scrollPaddingLeft: 16,
     // "proximity" (no "mandatory"): snapea al deslizar, pero no fuerza un snap
     // en la carga/resize, así el carrusel arranca en scrollLeft 0 (ver
     // HomeWineCarousel). Con "mandatory" el snap inicial en mobile podía
@@ -10236,11 +10301,13 @@ const styles: Record<string, React.CSSProperties> = {
     scrollSnapType: "x proximity",
   },
   wineCardButton: {
-    flex: "0 0 98%",
+    flex: "0 0 92%",
     scrollSnapAlign: "start",
     padding: 0,
-    border: "none",
-    background: "none",
+    border: `1px solid ${theme.line}`,
+    borderRadius: 16,
+    overflow: "hidden",
+    background: "#fcf8f4",
     cursor: "pointer",
   },
   shopWineGrid: {
@@ -10493,7 +10560,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   chip: {
     borderRadius: 999,
-    padding: "10px 14px",
+    padding: "12px 16px",
     fontSize: 13,
     fontWeight: 700,
     border: `1px solid ${theme.line}`,
@@ -10504,11 +10571,11 @@ const styles: Record<string, React.CSSProperties> = {
   },
   chipActive: {
     borderRadius: 999,
-    padding: "10px 14px",
+    padding: "12px 16px",
     fontSize: 13,
     fontWeight: 700,
-    border: `1px solid ${theme.text}`,
-    background: theme.text,
+    border: `1px solid ${theme.wine}`,
+    background: theme.wine,
     color: "#fff",
     cursor: "pointer",
     whiteSpace: "nowrap",
@@ -10609,18 +10676,25 @@ const styles: Record<string, React.CSSProperties> = {
     textShadow: "0 1px 6px rgba(0,0,0,0.3)",
   },
   sheetSurface: {
-    flex: 1,
-    overflowY: "auto",
+    flex: "1 0 auto",
+    minWidth: 0,
     background: theme.cream,
     borderRadius: "24px 24px 0 0",
     marginTop: -20,
-    padding: "22px 16px 16px 16px",
+    padding: "22px 16px 24px 16px",
     position: "relative",
     zIndex: 5,
-    boxShadow: "0 -14px 24px rgba(20,20,16,0.08)",
+  },
+  screenScroll: {
+    flex: 1,
+    minHeight: 0,
+    overflowY: "auto",
+    overflowX: "hidden",
+    display: "flex",
+    flexDirection: "column",
   },
   gradientCard: {
-    borderRadius: 24,
+    borderRadius: 16,
     padding: 20,
     color: "#fff",
     background: `linear-gradient(135deg, ${theme.text} 0%, #17303f 55%, ${theme.river} 100%)`,
@@ -10667,7 +10741,10 @@ const styles: Record<string, React.CSSProperties> = {
     width: "100%",
     height: 180,
     objectFit: "cover" as const,
-    borderRadius: 24,
+    borderRadius: 16,
+    overflow: "hidden",
+    // Los controles de Leaflet usan z-index altos: que no tapen otra cosa.
+    isolation: "isolate",
   },
   compactLocationBar: {
     display: "flex",
@@ -10731,9 +10808,9 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     cursor: "pointer",
     display: "inline-flex",
+    justifySelf: "start",
     alignItems: "center",
     gap: 8,
-    boxShadow: "0 10px 24px rgba(61, 23, 35, 0.06)",
   },
   grid2: {
     display: "grid",
@@ -10748,13 +10825,13 @@ const styles: Record<string, React.CSSProperties> = {
   card: {
     background: `linear-gradient(135deg, ${theme.card}, #f9f3ee)`,
     border: `1px solid ${theme.line}`,
-    borderRadius: 28,
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
+    borderRadius: 16,
     padding: 16,
   },
   sectionTitle: {
     fontFamily: '"Lora", serif',
-    fontSize: 23,
+    fontSize: 21,
+    lineHeight: 1.2,
     fontWeight: 700,
     color: theme.text,
     letterSpacing: -0.4,
@@ -10763,7 +10840,12 @@ const styles: Record<string, React.CSSProperties> = {
     border: 0,
     background: "transparent",
     color: theme.river,
-    fontWeight: 700,
+    fontWeight: 600,
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    flexShrink: 0,
+    minHeight: 44,
+    margin: "-12px -6px -12px 0",
     cursor: "pointer",
   },
   wineryLinkButton: {
@@ -10795,7 +10877,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   placeText: {
     marginTop: 12,
-    color: "#777777",
+    color: theme.subtext,
     lineHeight: 1.6,
     fontSize: 14,
   },
@@ -10813,7 +10895,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 12,
     fontWeight: 700,
     background: theme.cream,
-    color: "#777777",
+    color: theme.subtext,
     border: `1px solid ${theme.line}`,
   },
   badgeOpen: {
@@ -10856,9 +10938,8 @@ const styles: Record<string, React.CSSProperties> = {
   imageCard: {
     background: theme.paper,
     border: `1px solid ${theme.line}`,
-    borderRadius: 28,
+    borderRadius: 16,
     overflow: "hidden",
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
     cursor: "pointer",
   },
   imageCardTop: {
@@ -10943,12 +11024,6 @@ const styles: Record<string, React.CSSProperties> = {
   },
   searchHeroCard: {
     position: "relative",
-    background: `linear-gradient(135deg, ${theme.paper}, #f8f2ed)`,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 30,
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
-    padding: 18,
-    overflow: "hidden",
   },
   searchHeroArt: {
     display: "none",
@@ -10963,11 +11038,10 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     alignItems: "center",
     gap: 12,
-    padding: 18, 
-    borderRadius: 999,
+    padding: 16,
+    borderRadius: 20,
     border: `1px solid ${theme.line}`,
     background: "#fff",
-    boxShadow: "0 8px 24px rgba(40,24,22,0.04)",
     position: "relative",
     zIndex: 2,
   },
@@ -11010,13 +11084,12 @@ const styles: Record<string, React.CSSProperties> = {
   wineHeroCard: {
     background: theme.paper,
     border: `1px solid ${theme.line}`,
-    borderRadius: 28,
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
+    borderRadius: 16,
     overflow: "hidden",
   },
   wineCartCard: {
     background: theme.wine,
-    borderRadius: 24,
+    borderRadius: 16,
     padding: 20,
     textAlign: "center",
   },
@@ -11163,9 +11236,8 @@ const styles: Record<string, React.CSSProperties> = {
   detailImageCard: {
     background: theme.paper,
     border: `1px solid ${theme.line}`,
-    borderRadius: 28,
+    borderRadius: 16,
     overflow: "hidden",
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
   },
   detailImageTop: {
     height: 210,
@@ -11189,7 +11261,7 @@ const styles: Record<string, React.CSSProperties> = {
   profileHeroCard: {
     background: `linear-gradient(135deg, ${theme.wineDark}, ${theme.wine})`,
     border: "1px solid rgba(108,21,39,0.35)",
-    borderRadius: 28,
+    borderRadius: 16,
     padding: 14,
     color: "#fff",
     display: "grid",
@@ -11222,7 +11294,7 @@ const styles: Record<string, React.CSSProperties> = {
   savingsBigCard: {
     background: "rgba(255,255,255,0.12)",
     border: "1px solid rgba(255,255,255,0.15)",
-    borderRadius: 24,
+    borderRadius: 16,
     padding: 18,
   },
   savingsBigLabel: {
@@ -11261,8 +11333,7 @@ const styles: Record<string, React.CSSProperties> = {
   resultRow: {
     background: theme.paper,
     border: `1px solid ${theme.line}`,
-    borderRadius: 26,
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
+    borderRadius: 16,
     padding: 14,
     cursor: "pointer",
     display: "flex",
@@ -11323,49 +11394,48 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 11,
   },
   bottomNavWrap: {
-    padding: 14,
-    borderTop: `1px dashed ${theme.line}`,
-    background: "rgba(255,253,251,0.95)",
+    flexShrink: 0,
+    borderTop: `1px solid ${theme.line}`,
+    background: theme.paper,
+    paddingBottom: "env(safe-area-inset-bottom)",
   },
   bottomNav: {
     display: "grid",
-    gridTemplateColumns: "repeat(5,1fr)",
-    gap: 8,
-    padding: 8,
-    borderRadius: 30,
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    boxShadow: "0 14px 34px rgba(89, 36, 47, 0.08)",
+    gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+    padding: "4px 4px 6px",
   },
   navItem: {
     border: 0,
-    borderRadius: 22,
-    padding: "10px 4px",
+    minHeight: 54,
+    padding: 0,
     background: "transparent",
-    color: "#9a8f85",
+    color: theme.subtext,
     cursor: "pointer",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 5,
+    justifyContent: "center",
+    gap: 4,
   },
   navItemActive: {
     border: 0,
-    borderRadius: 22,
-    padding: "10px 4px",
-    background: theme.text,
-    color: "#fff",
+    minHeight: 54,
+    padding: 0,
+    background: "transparent",
+    color: theme.wine,
     cursor: "pointer",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 5,
+    justifyContent: "center",
+    gap: 4,
   },
   navLabel: {
-    fontSize: 10.5,
-    fontWeight: 700,
-    textAlign: "center",
-    lineHeight: 1.1,
+    fontSize: 11,
+    fontWeight: 600,
+    lineHeight: 1.2,
+    letterSpacing: -0.2,
+    whiteSpace: "nowrap",
   },
   splashPage: {
     height: "100vh",
@@ -11379,12 +11449,13 @@ const styles: Record<string, React.CSSProperties> = {
     overflow: "hidden",
   },
   splashLogoEntranceWrap: {
-    animation: "splashLogoEntrance 1400ms cubic-bezier(0.34, 1.56, 0.64, 1) both",
+    animation: "splashLogoEntrance 900ms cubic-bezier(0.23, 1, 0.32, 1) both",
+    // El logo es un JPEG con fondo blanco: así se funde con el crema.
+    mixBlendMode: "multiply",
   },
-  splashLogoBreatheWrap: {
+  splashLogoWrap: {
     position: "relative",
     width: "min(72vw, 300px)",
-    animation: "splashBreathe 2.8s ease-in-out 2400ms infinite",
   },
   splashShimmerOverlay: {
     position: "absolute",
@@ -11394,7 +11465,7 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundSize: "300% 100%",
     backgroundPosition: "-120% 0",
     backgroundRepeat: "no-repeat",
-    animation: "splashShimmer 1000ms ease-in-out 1400ms 1",
+    animation: "splashShimmer 700ms ease-in-out 700ms 1",
     pointerEvents: "none",
   },
   splashLogo: {
@@ -11419,11 +11490,41 @@ const styles: Record<string, React.CSSProperties> = {
     width: "min(84vw, 320px)",
     textAlign: "center",
   },
+  ageGateLogo: {
+    width: 200,
+    height: "auto",
+    marginBottom: 28,
+    mixBlendMode: "multiply",
+  },
+  ageGateYes: {
+    width: "100%",
+    minHeight: 52,
+    borderRadius: 999,
+    border: 0,
+    background: theme.wine,
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  ageGateNo: {
+    width: "100%",
+    minHeight: 52,
+    marginTop: 10,
+    borderRadius: 999,
+    border: `1px solid ${theme.line}`,
+    background: "transparent",
+    color: theme.text,
+    fontSize: 16,
+    fontWeight: 600,
+    cursor: "pointer",
+  },
   ageGateQuestion: {
-    fontSize: 20,
+    fontFamily: '"Lora", serif',
+    fontSize: 24,
     fontWeight: 700,
     color: theme.text,
     margin: 0,
-    marginBottom: 8,
+    marginBottom: 20,
   },
 };
