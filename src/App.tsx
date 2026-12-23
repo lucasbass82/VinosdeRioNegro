@@ -7830,14 +7830,11 @@ function HomeHero({
   onSearch: () => void;
   onOpenWine: (id: string) => void;
 }) {
-  // PROVISORIO: tres logos para elegir (?logo=1, 2 o 3). Dejar solo el elegido.
-  const asked = new URLSearchParams(window.location.search).get("logo") ?? "";
-  const logo = ["1", "2", "3"].includes(asked) ? asked : "1";
   return (
     <div>
       <div style={styles.heroTop}>
         <div style={styles.heroBrand}>
-          <img src={`/logo-${logo}.svg`} alt="" style={styles.heroLogo} />
+          <img src="/icon-192.png" alt="" style={styles.heroLogo} />
           <h1 style={styles.heroTitle}>
             Todo el vino de Río Negro
             <br />
