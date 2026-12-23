@@ -1,129 +1,18 @@
 
 import React, {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, ZoomControl, useMap } from "react-leaflet";
 import logoAppPhoto from "./assets/otros/logo-app.jpeg";
-import logoRegionAltoValle from "./assets/logos-region/logo-region-alto-valle.png";
-import logoRegionValleMedio from "./assets/logos-region/logo-region-valle-medio.png";
-import logoRegionCordillera from "./assets/logos-region/logo-region-cordillera.png";
-import logoRegionEstepa from "./assets/logos-region/logo-region-estepa.png";
-import logoRegionMar from "./assets/logos-region/logo-region-mar.png";
-import rioNegroRiverPhoto from "./assets/otros/rio-negro-river.jpg";
-import mapaProvinciaPhoto from "./assets/otros/mapa-provincia.jpg";
-import agendaBrindisPhoto from "./assets/otros/agenda-brindis.jpg";
-import tiendaHeaderPhoto from "./assets/otros/tienda-header.jpg";
-import headPerfilPhoto from "./assets/otros/head-perfil.png";
-import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
-import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
-import bodegaHumbertoCanalePhoto from "./assets/bodega-fotos/bodega-humberto-canale.png";
-import bodegaVideladDornaPhoto from "./assets/bodega-fotos/bodega-videla-dorna.png";
-import bodegaWapisaPhoto from "./assets/bodega-fotos/bodega-wapisa.png";
-import fincaFraschettiPhoto from "./assets/bodega-fotos/finca-fraschetti.png";
-import experienciaPinotPhoto from "./assets/experiencias/experiencia-pinot.png";
-import tarjetaExperienciaRvPinotPhoto from "./assets/experiencias/tarjeta-experiencia-ruta-del-vino-pinot-noir.png";
-import headExperienciaRvPinotPhoto from "./assets/experiencias/head-experiencia-ruta-del-vino-pinot-noir.png";
-import tarjetaDescripcionRvPinotPhoto from "./assets/experiencias/tarjeta-descripcion-ruta-del-vino-pinot-noir.png";
-import experienciaPinotAltovalleBellacomalcriadoFichaPhoto from "./assets/fichas-vinos/experiencia-pinot-altovalle-bellacomalcriado-ficha.png";
-import experienciaPinotVallemedioCalfulenFichaPhoto from "./assets/fichas-vinos/experiencia-pinot-vallemedio-calfulen-ficha.png";
-import experienciaPinotEstepaAraucanaFichaPhoto from "./assets/fichas-vinos/experiencia-pinot-estepa-araucana-ficha.png";
-import experienciaPinotIntroPhoto from "./assets/experiencias/experiencia-pinot-intro.png";
-import cajaExperienciaRvMalbecPhoto from "./assets/experiencias/caja-experiencia-ruta-del-vino-malbec.png";
-import headExperienciaRvMalbecPhoto from "./assets/experiencias/head-experiencia-ruta-del-vino-malbec.png";
-import experienciaMalbecIntroPhoto from "./assets/experiencias/experiencia-malbec-intro.png";
-import botonAgrestisMalbec from "./assets/botones-vinos/boton-agrestis-malbec.png";
-import botonVerziereMalbec from "./assets/botones-vinos/boton-verziere-malbec.png";
-import botonEnclaveSurMalbec from "./assets/botones-vinos/boton-enclave-sur-malbec.png";
-import botonTrinaReservaMalbec from "./assets/botones-vinos/boton-trina-reserva-de-malbec.png";
-import botonDonAmaroMalbec from "./assets/botones-vinos/boton-don-amaro-malbec.png";
-import botonRiberaDelCuarzoMalbec from "./assets/botones-vinos/boton-ribera-del-cuarzo-malbec.png";
-import fichaAgrestisMalbec from "./assets/fichas-vinos/experiencia-malbec-alto-valle-agrestis-ficha.png";
-import fichaVerziereMalbec from "./assets/fichas-vinos/experiencia-malbec-alto-valle-verziere-ficha.png";
-import fichaEnclaveSurMalbec from "./assets/fichas-vinos/experiencia-malbec-valle-medio-enclave-sur-ficha.png";
-import fichaTrinaMalbec from "./assets/fichas-vinos/experiencia-malbec-valle-medio-trina-ficha.png";
-import fichaDonAmaroMalbec from "./assets/fichas-vinos/experiencia-malbec-mar-don-amaro-ficha.png";
-import fichaRiberaDelCuarzoMalbec from "./assets/fichas-vinos/experiencia-malbec-estepa-ribera-del-cuarzo-ficha.png";
-import botonBardaPn from "./assets/botones-vinos/boton-barda-pinot-noir.png";
-import fichaBodegaChacraBardaPn from "./assets/fichas-vinos/ficha-bodega-chacra-barda-pinot-noir.png";
-import botonExperienciaCordilleraEstepa from "./assets/experiencias/boton-experiencia-cordillera-estepa.png";
-import headExperienciaCordilleraEstepa from "./assets/experiencias/head-experiencia-regiones-cordillera-estepa.png";
-import experienciaCordilleraEstepaIntro from "./assets/experiencias/experiencia-region-cordillera-estepa-intro.png";
-import botonDeBernardiGewurztraminerCe from "./assets/botones-vinos/boton-de-bernardi-gewurztraminer.png";
-import botonDeBernardiMerlotCe from "./assets/botones-vinos/boton-familia-de-bernardi-merlot.png";
-// Renombrado en disco desde boton-finca-fraschetti-pinot-noir.png: ese nombre
-// ya lo usaba el botón de Inicio (v7, sin borde) — este es la versión limpia
-// nueva, solo para esta Experiencia (ver nueva-experiencia-cordillera-estepa.txt).
-import botonFincaFraschettiPnCe from "./assets/botones-vinos/boton-finca-fraschetti-pinot-noir-cordillera-estepa.png";
-import botonAraucanaAzulCe from "./assets/botones-vinos/boton-ribera-del-cuarzo-araucana-azul.png";
-import botonAraucanaRioDeLosCiervosMalbecCe from "./assets/botones-vinos/boton-ribera-del-cuarzo-araucana-rio-de-los-ciervos-malbec.png";
-import botonClasicoMerlotRoseCe from "./assets/botones-vinos/boton-ribera-del-cuarzo-clasico-merlot-rose.png";
-import fichaDeBernardiGewurztraminerCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-familia-de-bernardi-gewurztraminer-ficha.png";
-import fichaDeBernardiMerlotCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-familia-de-bernardi-merlot-ficha.png";
-import fichaFincaFraschettiPnCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-finca-fraschetti-pinot-noir-ficha.png";
-import fichaAraucanaAzulCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-ribera-del-cuarzo-araucana-azul-ficha.png";
-import fichaAraucanaRioDeLosCiervosMalbecCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-ribera-del-cuarzo-araucana-rio-de-los-ciervos-malbec-ficha.png";
-import fichaClasicoMerlotRoseCe from "./assets/fichas-vinos/experiencia-region-cordillera-estepa-ribera-del-cuarzo-clasico-merlot-rose-ficha.png";
-
-// Tarjetas "botón" + fichas de los 16 vinos destacados de Inicio
-// ("Vinos Cerca Tuyo" y "Vinos recomendados"). Ver HOME_NEARBY_CARDS /
-// HOME_RECOMMENDED_CARDS más abajo.
-import botonBellacoMalcriadoPn from "./assets/botones-vinos/boton-bellaco-malcriado-pinot-noir.png";
-import botonDeBernardiPn from "./assets/botones-vinos/boton-de-bernardi-pinot-noir.png";
-import botonWapisaPn from "./assets/botones-vinos/boton-wapisa-pinot-noir.png";
-import botonAraucanaPn from "./assets/botones-vinos/boton-araucana-rio-de-los-ciervos-pinot-noir.png";
-import botonCalfulenPnReserva from "./assets/botones-vinos/boton-calfulen-pinot-noir-reserva.png";
-import fichaDeBernardiPn from "./assets/fichas-vinos/ficha-de-bernardi-pinot-noir.png";
-import fichaWapisaPn from "./assets/fichas-vinos/ficha-wapisa-pinot-noir.png";
-
-import cursosPhoto from "./assets/otros/cursos.png";
 import oliviasYSaboresPhoto from "./assets/fichas-eventos/olivas-y-sabores.png";
-import botonBalc2026Photo from "./assets/fichas-eventos/boton-balc2026.png";
-import fichaBalc2026Photo from "./assets/fichas-eventos/ficha-balc2026.png";
-import botonOlivasSaboresEventoPhoto from "./assets/fichas-eventos/boton-evento-olivasysabores.png";
-import fichaOlivasSaboresEventoPhoto from "./assets/fichas-eventos/ficha-evento-olivasysabores.png";
-import tarjetaCataMalbecVinopolitanPhoto from "./assets/fichas-eventos/tarjeta-cata-de-malbec-vinopolitan.png";
-import fichaCataMalbecVinopolitanPhoto from "./assets/fichas-eventos/ficha-cata-de-malbec-vinopolitan.png";
-import fichaAntiguaBodegaPatagonicaPhoto from "./assets/fichas-bodegas/ficha-antigua-bodega-patagonica.jpeg";
-import fichaBodegaAgrestisPhoto from "./assets/fichas-bodegas/ficha-bodega-agrestis.jpeg";
-import fichaBodegaDonAmaroPhoto from "./assets/fichas-bodegas/ficha-bodega-amaro-don-amaro.jpeg";
-import fichaBodegaAonikenkPhoto from "./assets/fichas-bodegas/ficha-bodega-aonikenk.jpeg";
-import fichaBodegaBonomiYBernalPhoto from "./assets/fichas-bodegas/ficha-bodega-bonomi-y-bernal.jpeg";
-import fichaBodegaChacraPhoto from "./assets/fichas-bodegas/ficha-bodega-chacra.jpeg";
-import fichaBodegaCostaPhoto from "./assets/fichas-bodegas/ficha-bodega-costa.jpeg";
-import fichaDominioDeFerenezaPhoto from "./assets/fichas-bodegas/ficha-bodega-dominio-de-fereneza.jpeg";
-import fichaBodegaFabreMontmayouPhoto from "./assets/fichas-bodegas/ficha-bodega-fabre-montmayou.jpeg";
-import fichaBodegaFamiliaDellanzoPhoto from "./assets/fichas-bodegas/ficha-bodega-familia-dellanzo.jpeg";
-import fichaBodegaFavrettoPhoto from "./assets/fichas-bodegas/ficha-bodega-favretto.jpeg";
-import fichaBodegaFincaAnielloPhoto from "./assets/fichas-bodegas/ficha-bodega-finca-anielo.jpeg";
-import fichaBodegaFlorDelPradoPhoto from "./assets/fichas-bodegas/ficha-bodega-flor-del-prado.jpeg";
-import fichaBodegaGennariPhoto from "./assets/fichas-bodegas/ficha-bodega-gennari.jpeg";
-import fichaBodegaGeromeMarteauPhoto from "./assets/fichas-bodegas/ficha-bodega-gerome-marteau.jpeg";
-import fichaHumbertoCanalePhoto from "./assets/fichas-bodegas/ficha-bodega-humberto-canale.jpeg";
-import fichaBodegaTronelliPhoto from "./assets/fichas-bodegas/ficha-bodega-humberto-tronelli.jpeg";
-import fichaBodegaMirasPhoto from "./assets/fichas-bodegas/ficha-bodega-miras.jpeg";
-import fichaBodegaNoemiaPhoto from "./assets/fichas-bodegas/ficha-bodega-noemia.jpeg";
-import fichaBodegaPujantePhoto from "./assets/fichas-bodegas/ficha-bodega-pujante.jpeg";
-import fichaTierraDelVientoPhoto from "./assets/fichas-bodegas/ficha-bodega-tierra-del-viento.jpeg";
-import fichaBodegaTrinaPhoto from "./assets/fichas-bodegas/ficha-bodega-trina.jpeg";
-import fichaBodegaWeinglasPhoto from "./assets/fichas-bodegas/ficha-bodega-weinglas.jpeg";
-import fichaBodegaMoschiniPhoto from "./assets/fichas-bodegas/ficha-bodega-y-viñedos-moschini.jpeg";
-import fichaBodegaSanSebastianPhoto from "./assets/fichas-bodegas/ficha-bodega-y-viñedos-san-sebastian.jpeg";
-import fichaChacrasDeFigaroPhoto from "./assets/fichas-bodegas/ficha-chacras-del-figaro.jpeg";
-import fichaEnclaveSurPhoto from "./assets/fichas-bodegas/ficha-enclave-sur.jpeg";
-import fichaFamiliaDeBernardiPhoto from "./assets/fichas-bodegas/ficha-familia-de-bernardi.jpeg";
-import fichaFamiliaHerreroPhoto from "./assets/fichas-bodegas/ficha-familia-herrero.jpeg";
-import fichaFincaFraschettiBodegaPhoto from "./assets/fichas-bodegas/ficha-finca-fraschetti.jpeg";
-import fichaRiberaDelCuarzoBodegaPhoto from "./assets/fichas-bodegas/ficha-ribera-del-cuarzo.jpeg";
-import fichaBodegaVidelaDornaPhoto from "./assets/fichas-bodegas/ficha-videla-dorna.jpeg";
-import fichaVinasDeLuciaPhoto from "./assets/fichas-bodegas/ficha-viñas-de-lucia.jpeg";
-import fichaVinasDelLagoPhoto from "./assets/fichas-bodegas/ficha-viñas-del-lago.jpeg";
-import fichaWapisaBodegaPhoto from "./assets/fichas-bodegas/ficha-wapisa.jpeg";
 import vinopolitanPhoto from "./assets/fichas-eventos/vinopolitan.png";
 import piquillinPhoto from "./assets/fichas-eventos/piquillin.png";
 import rioTintoPhoto from "./assets/fichas-eventos/rio-tinto.png";
@@ -144,6 +33,20 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
+import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
+import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
+import bodegaHumbertoCanalePhoto from "./assets/bodega-fotos/bodega-humberto-canale.png";
+import bodegaVideladDornaPhoto from "./assets/bodega-fotos/bodega-videla-dorna.png";
+import bodegaWapisaPhoto from "./assets/bodega-fotos/bodega-wapisa.png";
+import fincaFraschettiPhoto from "./assets/bodega-fotos/finca-fraschetti.png";
+// Renombrado en disco desde boton-finca-fraschetti-pinot-noir.png: ese nombre
+// ya lo usaba el botón de Inicio (v7, sin borde) — este es la versión limpia
+// nueva, solo para esta Experiencia (ver nueva-experiencia-cordillera-estepa.txt).
+
+// Tarjetas "botón" + fichas de los 16 vinos destacados de Inicio
+// ("Vinos Cerca Tuyo" y "Vinos recomendados"). Ver HOME_NEARBY_CARDS /
+// HOME_RECOMMENDED_CARDS más abajo.
+
 
 import bodegaVinasDeLuciaPhoto from "./assets/bodega-fotos/bodega-vinas-de-lucia.jpg";
 import bodegaFamiliaHerreroPhoto from "./assets/bodega-fotos/bodega-familia-herrero.jpg";
@@ -154,8 +57,6 @@ import bodegaFamiliaDeBernardiPhoto from "./assets/bodega-fotos/bodega-familia-d
 import bodegaRiberaDelCuarzoPhoto from "./assets/bodega-fotos/bodega-ribera-del-cuarzo.jpg";
 import bodegaRivusPhoto from "./assets/bodega-fotos/bodega-rivus.png";
 import bodegaUnRefugioPhoto from "./assets/bodega-fotos/bodega-un-refugio.png";
-import fichaBodegaRivusPhoto from "./assets/fichas-bodegas/ficha-bodega-rivus.png";
-import fichaBodegaUnRefugioPhoto from "./assets/fichas-bodegas/ficha-bodega-un-refugio.png";
 import rivusMalbecReservaPhoto from "./assets/botellas/rivus-malbec-reserva.webp";
 import rivusCabernetSauvignonReservaPhoto from "./assets/botellas/rivus-cabernet-sauvignon-reserva.webp";
 import rivusPinotNoirPhoto from "./assets/botellas/rivus-pinot-noir.webp";
@@ -572,7 +473,7 @@ const theme = {
   bgTop: "#FBF8F3",
   bgBottom: "#FBF8F3",
   paper: "#FBF8F3",
-  card: "#FBF8F3",
+  card: "#f2e8da",
   text: "#141410",
   subtext: "#6b635b",
   line: "#E6DED5",
@@ -625,13 +526,6 @@ const REGION_META: Record<
   },
 };
 
-const REGION_LOGO: Record<RegionKey, string> = {
-  "alto-valle": logoRegionAltoValle,
-  "valle-medio": logoRegionValleMedio,
-  cordillera: logoRegionCordillera,
-  "linea-sur": logoRegionEstepa,
-  mar: logoRegionMar,
-};
 
 // Artículo correcto para el título "Bodegas ___ {región}" (RegionsScreen).
 const REGION_ARTICLE: Record<RegionKey, string> = {
@@ -1032,7 +926,7 @@ const WINERIES_DATA: Winery[] = [
   id: "w13",
   name: "Ribera del Cuarzo",
   city: "Valle Azul",
-  region: "alto-valle",
+  region: "linea-sur",
   description:
     "Viñedo único en Valle Azul, con suelos de ceniza y cuarzo de origen volcánico. Marca Araucana, boutique orientada a exportación, liderada por Felipe Menéndez desde 2018.",
   shortDescription:
@@ -1583,45 +1477,6 @@ const WINERIES = [...WINERIES_DATA].sort((a, b) => {
 });
 
 // Ficha nueva (imagen a ancho completo) de cada una de las 37 bodegas, por id.
-const WINERY_FICHA_BY_ID: Record<string, string> = {
-  w1: fichaBodegaMirasPhoto,
-  w2: fichaBodegaFincaAnielloPhoto,
-  w2a: fichaAntiguaBodegaPatagonicaPhoto,
-  w3: fichaHumbertoCanalePhoto,
-  w4: fichaBodegaVidelaDornaPhoto,
-  w5: fichaWapisaBodegaPhoto,
-  w6: fichaFincaFraschettiBodegaPhoto,
-  w7: fichaVinasDeLuciaPhoto,
-  w8: fichaFamiliaHerreroPhoto,
-  w9: fichaBodegaDonAmaroPhoto,
-  w10: fichaEnclaveSurPhoto,
-  w11: fichaBodegaTrinaPhoto,
-  w12: fichaFamiliaDeBernardiPhoto,
-  w13: fichaRiberaDelCuarzoBodegaPhoto,
-  w14: fichaBodegaCostaPhoto,
-  w15: fichaChacrasDeFigaroPhoto,
-  w16: fichaBodegaFamiliaDellanzoPhoto,
-  w17: fichaBodegaSanSebastianPhoto,
-  w18: fichaBodegaGennariPhoto,
-  w19: fichaBodegaAonikenkPhoto,
-  w20: fichaBodegaAgrestisPhoto,
-  w21: fichaBodegaTronelliPhoto,
-  w22: fichaBodegaWeinglasPhoto,
-  w23: fichaBodegaFabreMontmayouPhoto,
-  w24: fichaVinasDelLagoPhoto,
-  w25: fichaTierraDelVientoPhoto,
-  w26: fichaBodegaMoschiniPhoto,
-  w27: fichaBodegaChacraPhoto,
-  w28: fichaBodegaNoemiaPhoto,
-  w29: fichaBodegaFavrettoPhoto,
-  w30: fichaBodegaFlorDelPradoPhoto,
-  w31: fichaBodegaBonomiYBernalPhoto,
-  w32: fichaBodegaPujantePhoto,
-  w33: fichaDominioDeFerenezaPhoto,
-  w34: fichaBodegaGeromeMarteauPhoto,
-  w35: fichaBodegaRivusPhoto,
-  w36: fichaBodegaUnRefugioPhoto,
-};
 
 const WINES: Wine[] = [
   {
@@ -4714,23 +4569,41 @@ const addressForPlace = (place: string): string | null => {
 // bordó con texto y acción particulares. Cualquier evento fuera de este mapa
 // sigue usando la tarjeta y la pantalla de detalle genéricas.
 type FeaturedEventConfig = {
-  boton: string;
-  ficha: string;
+  tagline: string;
+  date?: string;
+  place: string;
+  type: string;
+  about: string[];
+  // Vinos que se prueban, por id: dan las botellas y el color del evento.
+  wines: string[];
   buttonLabel: string;
   onButtonClick: (event: EventItem) => void;
 };
 
 const FEATURED_EVENTS: Record<string, FeaturedEventConfig> = {
   e1: {
-    boton: botonBalc2026Photo,
-    ficha: fichaBalc2026Photo,
+    tagline: "Gastronomía, vinos y experiencias en la Patagonia",
+    date: "Del 5 al 12 de octubre de 2026",
+    place: "San Carlos de Bariloche",
+    type: "Festival gastronómico, para todo público",
+    about: [
+      "Bariloche a la Carta es un encuentro único que celebra la gastronomía patagónica, reuniendo a los mejores chefs, productores, bodegas y cervecerías de la región. Durante una semana, Bariloche se convierte en el escenario de sabores, experiencias y cultura gastronómica, con menús especiales, ferias, clases, catas y mucho más.",
+    ],
+    wines: [],
     buttonLabel: "Quiero más info",
     onButtonClick: () =>
       window.open("https://barilochealacarta.com/", "_blank", "noopener"),
   },
   e2: {
-    boton: botonOlivasSaboresEventoPhoto,
-    ficha: fichaOlivasSaboresEventoPhoto,
+    tagline: "Seis regiones, un mismo varietal, infinitas sensaciones",
+    date: "Sábado 24 de octubre · 20:30",
+    place: "Olivas y Sabores, Viedma",
+    type: "Cata y gastronomía, público general",
+    about: [
+      "Un viaje por Río Negro a través de seis Pinot Noir. Una selección que recorre nuestra Ruta del Vino, desde la Cordillera hasta el Mar, atravesando cinco regiones vitivinícolas únicas.",
+      "Cada paisaje imprime su identidad: distintos climas, suelos y terroirs dan origen a vinos con personalidad propia. En esta edición, la experiencia se completa con una propuesta gastronómica especialmente diseñada para realzar cada copa, con sabores regionales y productos locales.",
+    ],
+    wines: ["v39", "v175", "v16", "v5", "v44", "v6"],
     buttonLabel: "¡Quiero ir!",
     onButtonClick: (event) => {
       const address = addressForPlace(event.place);
@@ -4738,8 +4611,14 @@ const FEATURED_EVENTS: Record<string, FeaturedEventConfig> = {
     },
   },
   e3: {
-    boton: tarjetaCataMalbecVinopolitanPhoto,
-    ficha: fichaCataMalbecVinopolitanPhoto,
+    tagline: "Una noche para descubrir la esencia del Alto Valle",
+    place: "Vinopolitan, Viedma",
+    type: "Cata y gastronomía, público general",
+    about: [
+      "Te invitamos a una cata única donde el Malbec es protagonista, expresando toda la identidad del Alto Valle de Río Negro. Etiquetas seleccionadas que reflejan la diversidad de suelos, climas y estilos de una región que se consolida como uno de los grandes terruños del país.",
+      "Guiados por especialistas, recorreremos aromas, texturas y matices que hacen del Malbec patagónico una experiencia inigualable, acompañados por una propuesta gastronómica especialmente diseñada para realzar cada copa.",
+    ],
+    wines: ["v18", "v204", "v135", "v115", "v190"],
     buttonLabel: "Cómo llegar",
     onButtonClick: () =>
       window.open(
@@ -5418,6 +5297,393 @@ function grapeWord(wine: Wine): { lines: string[]; fontSize: number } {
   return { lines, fontSize: Math.min(124, Math.round(270 / (longest * 0.54))) };
 }
 
+// ---- Color de cada lugar y sección ----
+// La misma paleta en toda la app: las bodegas llevan el color de su región
+// (el del recorrido de Ruta del Vino), los vinos el de su uva.
+const BRAND_FONT = '"Bricolage Grotesque", "Inter", sans-serif';
+const VIOLET: WineColor = { bg: "#4a2a63", word: "#cdb0e6", ink: "#fff" };
+const YELLOW: WineColor = GRAPE_COLORS.Chardonnay;
+const PEACH: WineColor = { bg: "#ffd5ae", word: "#ffe9d3", ink: DARK_INK };
+
+const REGION_COLOR = Object.fromEntries(
+  JOURNEY.map((stop) => [stop.region, { bg: stop.color, word: stop.ink, ink: stop.ink }])
+) as Record<RegionKey, WineColor>;
+
+// Vinotecas: no tienen color propio, van alternando.
+const SHOP_COLORS: WineColor[] = [
+  GRAPE_COLORS["Pinot Noir"],
+  GRAPE_COLORS.Chardonnay,
+  GRAPE_COLORS.Trousseau,
+  GRAPE_COLORS["Sauvignon Blanc"],
+];
+function shopColor(shop: Shop): WineColor {
+  return SHOP_COLORS[SHOPS.indexOf(shop) % SHOP_COLORS.length] ?? YELLOW;
+}
+
+function winesById(ids: string[]): Wine[] {
+  return ids
+    .map((id) => WINES.find((w) => w.id === id))
+    .filter((w): w is Wine => Boolean(w));
+}
+
+// Franja de color de lado a lado, con la misma loma que Ruta del Vino.
+function Band({
+  color,
+  flip = false,
+  children,
+}: {
+  color: WineColor;
+  flip?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section style={{ ...styles.band, background: color.bg, color: color.ink }}>
+      <svg
+        viewBox="0 0 390 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        style={styles.bandHill}
+      >
+        <path
+          fill={color.bg}
+          d={
+            flip
+              ? "M0 18C80 -6 150 40 230 42S340 6 390 24V60H0z"
+              : "M0 40C70 2 140 6 210 28S330 48 390 14V60H0z"
+          }
+        />
+      </svg>
+      {children}
+    </section>
+  );
+}
+
+// Lámina de color con las botellas asomando al pie: eventos, cajas y cursos.
+function PosterCard({
+  color,
+  eyebrow,
+  title,
+  text,
+  pill,
+  wines,
+  onClick,
+  favorite,
+}: {
+  color: WineColor;
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  pill?: string;
+  wines: Wine[];
+  onClick?: () => void;
+  favorite?: { active: boolean; onToggle: () => void };
+}) {
+  return (
+    <div
+      style={{
+        ...styles.poster,
+        background: color.bg,
+        color: color.ink,
+        cursor: onClick ? "pointer" : undefined,
+      }}
+      {...pressable(onClick)}
+    >
+      {eyebrow && <div style={styles.posterEyebrow}>{eyebrow}</div>}
+      <div style={styles.posterTitle}>{title}</div>
+      {text && <div style={styles.posterText}>{text}</div>}
+      {pill && <div style={{ ...styles.posterPill, background: color.ink, color: color.bg }}>{pill}</div>}
+      {wines.length > 0 && (
+        <div aria-hidden="true" style={styles.posterBottles}>
+          {wines.slice(0, 6).map((w) => (
+            <img key={w.id} src={w.image} alt="" loading="lazy" style={styles.posterBottle} />
+          ))}
+        </div>
+      )}
+      {favorite && (
+        <button
+          style={{ ...styles.fichaIconButton, position: "absolute", top: 6, right: 6 }}
+          aria-label={favorite.active ? "Quitar de guardados" : "Guardar"}
+          onClick={(e) => {
+            e.stopPropagation();
+            favorite.onToggle();
+          }}
+        >
+          <HeartIcon active={favorite.active} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Renglón de color de las listas de bodegas, vinotecas y vinos de una caja.
+function ColorRow({
+  color,
+  image,
+  fit = "cover",
+  mark,
+  title,
+  subtitle,
+  text,
+  onClick,
+}: {
+  color: WineColor;
+  image: string | null;
+  // "logo": entero sobre blanco. "bottle": botella recortada sobre el color.
+  fit?: "cover" | "logo" | "bottle";
+  mark?: React.ReactNode;
+  title: string;
+  subtitle: string;
+  text?: string;
+  onClick: () => void;
+}) {
+  return (
+    <div
+      style={{ ...styles.colorRow, background: color.bg, color: color.ink }}
+      {...pressable(onClick)}
+    >
+      <div
+        style={{
+          ...styles.colorRowImage,
+          backgroundColor: fit === "logo" ? "#fff" : "transparent",
+          backgroundSize: fit === "cover" ? "cover" : "contain",
+          backgroundOrigin: "content-box",
+          padding: fit === "logo" ? 8 : 0,
+          ...(image ? { backgroundImage: `url('${image}')` } : {}),
+        }}
+      >
+        {!image && mark}
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={styles.colorRowTitle}>{title}</div>
+        <div style={{ marginTop: 4, fontSize: 14, lineHeight: 1.35 }}>{subtitle}</div>
+        {text && <div style={{ marginTop: 8, fontSize: 14, lineHeight: 1.4 }}>{text}</div>}
+      </div>
+      <ChevronRightIcon />
+    </div>
+  );
+}
+
+// Arriba de las fichas de bodega, vinoteca y evento: volver, guardar y el
+// nombre en grande sobre su color.
+function PlaceHero({
+  color,
+  title,
+  subtitle,
+  onBack,
+  favorite,
+  children,
+}: {
+  color: WineColor;
+  title: string;
+  subtitle: React.ReactNode;
+  onBack: () => void;
+  favorite: { active: boolean; onToggle: () => void };
+  children?: React.ReactNode;
+}) {
+  const longestWord = Math.max(...title.split(" ").map((w) => w.length));
+  return (
+    <div style={{ ...styles.placeHero, background: color.bg, color: color.ink }}>
+      <div style={{ display: "flex", justifyContent: "space-between", margin: "0 -8px" }}>
+        <button style={styles.fichaIconButton} onClick={onBack} aria-label="Volver">
+          <ArrowLeftIcon />
+        </button>
+        <button
+          style={styles.fichaIconButton}
+          aria-label={favorite.active ? "Quitar de guardados" : "Guardar"}
+          aria-pressed={favorite.active}
+          onClick={favorite.onToggle}
+        >
+          <HeartIcon active={favorite.active} />
+        </button>
+      </div>
+      <h1
+        style={{
+          ...styles.placeTitle,
+          fontSize: longestWord > 11 ? 36 : title.length > 26 ? 38 : 46,
+        }}
+      >
+        {title}
+      </h1>
+      <div style={{ marginTop: 10, fontSize: 16, lineHeight: 1.4 }}>{subtitle}</div>
+      {children}
+    </div>
+  );
+}
+
+function Facts({ items }: { items: Array<[string, string | undefined | false]> }) {
+  return (
+    <dl style={styles.fichaFacts}>
+      {items.map(([label, value]) =>
+        value ? (
+          <div key={label} style={label === "Dirección" ? { gridColumn: "1 / -1" } : undefined}>
+            <dt style={styles.fichaFactLabel}>{label}</dt>
+            <dd style={styles.fichaFactValue}>{value}</dd>
+          </div>
+        ) : null
+      )}
+    </dl>
+  );
+}
+
+// Descripción larga de cada bodega (antes estaba escrita dentro de una imagen).
+const WINERY_ABOUT: Record<string, string[]> = {
+  "w1": [
+    "Bodega patagónica enfocada en Pinot Noir, con visitas, degustaciones y una propuesta que refleja la identidad del Alto Valle. Un proyecto familiar que combina respeto por el terruño, trabajo artesanal y la búsqueda constante de vinos auténticos y de gran expresión."
+  ],
+  "w2": [
+    "Proyecto del Alto Valle con una fuerte identidad patagónica, donde la naturaleza, la familia y el trabajo en el viñedo se expresan en cada vino. Bodega Aniello elabora etiquetas auténticas y de gran carácter, que reflejan el terroir único de Mainqué y la esencia de Río Negro."
+  ],
+  "w2a": [
+    "Proyecto del Alto Valle con una amplia línea de vinos que combina tradición e innovación, desde la línea UN hasta Bellaco Malcriado. En Cervantes, Antigua Bodega Patagónica elabora vinos que expresan la identidad del territorio rionegrino, con uvas propias y un fuerte compromiso con la calidad."
+  ],
+  "w3": [
+    "Bodega histórica de Río Negro, pionera en la vitivinicultura patagónica desde 1909. Humberto Canale combina tradición, innovación y un profundo respeto por el terruño, elaborando vinos de gran expresión que reflejan la identidad del Alto Valle y la esencia de la Patagonia."
+  ],
+  "w4": [
+    "Bodega familiar del Valle Medio con fuerte raíz territorial, donde la tradición y el trabajo en el viñedo se reflejan en vinos de perfil rionegrino. Videla Dorna combina experiencia, dedicación y respeto por la tierra para elaborar etiquetas auténticas que expresan la identidad de la región."
+  ],
+  "w5": [
+    "Bodega con impronta atlántica, donde la brisa del mar y el carácter patagónico se expresan en vinos frescos y de gran identidad. Wapisa propone una mirada singular, vinculada al mar, que se refleja en cada una de sus etiquetas."
+  ],
+  "w6": [
+    "Bodega pionera en la Comarca de Los Andes, con viñedos a los pies del cerro Piltriquitrón. Elabora vinos de alta gama, 100% naturales, con prácticas orgánicas y trabajo artesanal, que reflejan la pureza y el carácter único de la región."
+  ],
+  "w7": [
+    "Emprendimiento familiar desde 2004, marca Savu, uno de los pocos proyectos del Valle Inferior de Río Negro, con influencia marítima atlántica."
+  ],
+  "w8": [
+    "Mini emprendimiento familiar en Guardia Mitre, sobre la costa del Río Negro. Producción a pequeña escala, sin visitas turísticas confirmadas."
+  ],
+  "w9": [
+    "Bodega y olivar de la familia Mañana en San Antonio Oeste, primer vino elaborado en la región, parte del circuito Caminos del Vino."
+  ],
+  "w10": [
+    "Proyecto del Grupo Trafen, con chacras en Choele Choel, Darwin, Luis Beltrán y Paso Piedra, en el Valle Medio. Venta directa y entrega a domicilio."
+  ],
+  "w11": [
+    "Proyecto familiar que revitalizó viñedos antiguos del Valle de Río Colorado desde 2021, con un blend de Malbec insignia de tres suelos distintos."
+  ],
+  "w12": [
+    "La bodega más austral de Río Negro (2011), con prácticas orgánicas y biodinámicas. Su Pinot Noir 2020 obtuvo 95 puntos del crítico Tim Atkin."
+  ],
+  "w13": [
+    "Viñedo único en Valle Azul, con suelos de ceniza y cuarzo de origen volcánico. Marca Araucana, boutique orientada a exportación, liderada por Felipe Menéndez desde 2018."
+  ],
+  "w14": [
+    "Vinos de autor. Viticultura de precisión, producción limitada y biológica. Proyecto familiar que busca expresar la identidad del Alto Valle en cada copa."
+  ],
+  "w15": [
+    "Pequeño emprendimiento familiar, impulsado por la pasión por el vino. Desde hace más de 15 años elaboran vinos en bodegas amigas de la región y hoy continúan el proyecto con sus propias uvas, dando origen a Primo Bacio, el primer vino de su viñedo."
+  ],
+  "w16": [
+    "Bodega familiar del Alto Valle, con producción en tres chacras propias y venta directa de sus vinos. Un proyecto que combina tradición, trabajo en familia y el carácter único de la región."
+  ],
+  "w17": [
+    "Bodega boutique familiar ubicada en Cervantes, sobre la barda del Alto Valle. Desde 2003 elaboran vinos de autor con uvas de su propio viñedo orgánico, donde el viento y la amplitud térmica dan origen a vinos de carácter patagónico y partidas limitadas."
+  ],
+  "w18": [
+    "Negocio familiar de Fernández Oro fundado en 1957, dedicado a la elaboración de vinos y frutos secos. Una tradición que combina experiencia, calidad y el carácter único del Alto Valle de Río Negro."
+  ],
+  "w19": [
+    "Bodega familiar de Fernández Oro (familia Rastrilla), con su línea Pincén, en el circuito Caminos del Vino. Elabora vinos que expresan el carácter del Alto Valle de Río Negro, combinando tradición, trabajo en el viñedo y una producción cuidada."
+  ],
+  "w20": [
+    "Bodega de General Roca especializada en espumantes elaborados por método champenoise y Pinot Noir. Una propuesta de producción cuidada que combina vinos de identidad patagónica con visitas y almuerzos con reserva previa."
+  ],
+  "w21": [
+    "Viñedos patagónicos donde los vientos constantes favorecen un entorno naturalmente saludable, reduciendo la necesidad de fumigaciones. El riego con aguas provenientes del río Neuquén acompaña el desarrollo de uvas de alta calidad."
+  ],
+  "w22": [
+    "Bodega de General Roca, en el Alto Valle de Río Negro. Elaboran vinos de calidad que reflejan el carácter de la región, en un entorno de tradición y trabajo constante en el viñedo."
+  ],
+  "w23": [
+    "Bodega con sede en General Roca, con viñedos propios en Allen. Elaboran vinos que expresan el carácter patagónico, combinando experiencia, innovación y un profundo respeto por el terroir del Alto Valle."
+  ],
+  "w24": [
+    "Viñedo ubicado a metros del Lago Pellegrini, en Contralmirante Cordero. Una propuesta enoturística que combina vinos, visitas guiadas, degustaciones y alojamiento tipo hostel, en un entorno natural único del Alto Valle."
+  ],
+  "w25": [
+    "Proyecto artesanal de vinificación y venta directa, ubicado cerca del Lago Pellegrini, a cargo del enólogo Nicolás Ginóbili. Vinos con identidad patagónica, elaborados en pequeña escala y con respeto por el terruño."
+  ],
+  "w26": [
+    "Descubrí una bodega familiar con impronta italiana, ubicada en Ingeniero Huergo, que elabora vinos de viñedo único y embotellados en origen.",
+    "Sus viñedos, de 6 hectáreas en la barda norte del Alto Valle, cuentan con certificación del INTA y fueron implantados en el año 2000. La propuesta incluye recorridos con almuerzo y la tradicional Fiesta del Vino Patero, una experiencia que combina vino, historia y tradición patagónica."
+  ],
+  "w27": [
+    "Reconocida internacionalmente por sus Pinot Noir y Chardonnay biodinámicos, Bodega Chacra es un proyecto pionero del Alto Valle, fundado en 2004 por Piero Incisa della Rocchetta.",
+    "Sus viñedos se ubican en Mainqué, en una zona única de suelos y clima, donde se expresan vinos de gran pureza, identidad y elegancia."
+  ],
+  "w28": [
+    "Desde el comienzo, la filosofía de Bodega Noemía fue tratar de trasladar el viñedo a la botella de la manera más sincera.",
+    "La bodega realiza cosecha manual, utiliza desgrane y racimos enteros, y emplea métodos tradicionales de extracción como el pigeage. Fermenta con levaduras espontáneas en cubas de roble abiertas, vasijas de cemento y tanques de acero inoxidable. La crianza se realiza en barricas de roble de 600 litros y 43 mm de espesor, de segundo uso, incorporando cada año un 15% de barricas nuevas."
+  ],
+  "w29": [
+    "Bodega familiar con más de 70 años de trayectoria, cuyos vinos expresan distintos terruños de Villa Regina y General Enrique Godoy.",
+    "Sus viñedos combinan suelos arenosos cercanos al Río Negro y suelos arcillosos próximos a la barda, en un clima de gran amplitud térmica, con más de 300 días de sol al año, escasas lluvias y vientos constantes que favorecen una viticultura natural y la concentración de aromas, sabores y color en las uvas."
+  ],
+  "w30": [
+    "Marca histórica cipoleña, nacida hace más de 70 años en la Cooperativa de Viñateros Unidos, que acompañó durante décadas las celebraciones y reuniones de la región.",
+    "Décadas después, la familia Fernández recupera su legado y elabora nuevamente Flor del Prado en su terruño familiar, a metros de la confluencia de los ríos Limay y Neuquén, donde tradición, naturaleza y tecnología se unen para dar vida a vinos con identidad propia.",
+    "Sus viñas en las chacras El Puente y La Morena se manejan con conducción de alta densidad y riego por goteo."
+  ],
+  "w31": [
+    "Cada botella encapsula un ecosistema. Bonomi y Bernal propone una interpretación del Malbec donde el paisaje, el viñedo y el trabajo en bodega se integran para expresar la identidad de su origen."
+  ],
+  "w32": [
+    "Elaboramos pequeñas producciones de vinos de alta calidad con uvas seleccionadas de nuestros viñedos del Alto Valle de Río Negro.",
+    "Cada vino busca expresar el carácter y la identidad de un territorio único, donde la naturaleza, el viñedo y el trabajo artesanal se unen en equilibrio."
+  ],
+  "w33": [
+    "Pequeño proyecto familiar de vinos de baja escala en la Patagonia, liderado por el enólogo Agustín Lombroni. Elaboramos vinos con una mirada artesanal y un fuerte respeto por la tierra, a partir de uvas de viñedos antiguos plantados en 1946 en Mainqué (Alto Valle de Río Negro) y San Patricio del Chañar (Neuquén).",
+    "Apostamos por una viticultura orgánica y un trabajo cuidadoso en bodega, buscando vinos auténticos que reflejen el carácter de nuestro territorio patagónico."
+  ],
+  "w34": [
+    "Bodega con orígenes en Fernández Oro, hoy con producción en General Roca y Allen, y el histórico espacio recuperado “La Falda” en Cipolletti."
+  ],
+  "w35": [
+    "Proyecto dedicado a la producción de vinos orgánicos en Darwin, sobre la Ruta Nacional 22.",
+    "Sus viñedos, conducidos a cordón unilateral, favorecen una maduración más pareja de los racimos y una mayor homogeneidad en la fruta. La selección comienza en la cosecha y continúa manualmente en bodega, cuidando cada racimo para elaborar vinos de alta calidad, auténticos del terruño de Río Negro."
+  ],
+  "w36": [
+    "El proyecto de Pablo Rodriguez en General Conesa se desarrolla a partir de un emprendimiento familiar que decidió implantar en el año 2012 un viñedo de aproximadamente una hectárea y media de Malbec con el fin de elaborar, en principio, un “vino artesanal” que represente las características del terruño."
+  ]
+};
+
+// Bodegas con visitas con reserva y horario de lunes a sábados confirmados.
+const WINERIES_WITH_RESERVATION = ["w1", "w2", "w2a", "w3", "w4", "w5", "w6"];
+
+// Donde `activity` no habla de visitas (o es un texto suelto), lo que decía la
+// ficha de la bodega. null: sin datos.
+const WINERY_VISITS: Record<string, string | null> = {
+  w7: "Con reserva. Degustaciones y recorridos",
+  w8: "Sin visitas públicas confirmadas",
+  w13: "Con reserva previa",
+  w14: "Con reserva previa",
+  w15: "Con reserva previa",
+  w16: "Venta directa. Visitas con reserva previa",
+  w18: "Local de venta. Visitas con reserva previa",
+  w22: null,
+  w25: "Venta directa, con reserva",
+  w27: "Sin sala de degustación pública",
+  w31: "Sin sala de degustación pública",
+  w33: "Sin visitas públicas por ahora",
+};
+
+function wineryVisits(winery: Winery): string | undefined {
+  if (WINERIES_WITH_RESERVATION.includes(winery.id)) {
+    return "Con reserva. Degustaciones y recorridos";
+  }
+  const visits = WINERY_VISITS[winery.id];
+  return visits === null ? undefined : visits ?? (winery.activity || undefined);
+}
+
+function wineryHours(winery: Winery): string | undefined {
+  if (isPlaceholderText(winery.hours)) return undefined;
+  return WINERIES_WITH_RESERVATION.includes(winery.id)
+    ? `${winery.hours}, lunes a sábados`
+    : winery.hours;
+}
+
 function GlobalStyles() {
   return (
     <style>{`
@@ -5479,6 +5745,7 @@ function GlobalStyles() {
         position: relative;
         overflow: hidden;
         background: ${theme.paper};
+        color: ${theme.text};
       }
       @media (min-width: 560px) {
         .app-page { padding: 24px; background: #efe8df; }
@@ -5513,6 +5780,16 @@ function GlobalStyles() {
         from { transform: translateY(70px) rotate(16deg); opacity: 0; }
         to { transform: rotate(9deg); opacity: 1; }
       }
+      /* Mapa de Inicio, con los colores de la app. */
+      .mapa .leaflet-tile-pane { filter: url(#mapa-color); }
+      .mapa .leaflet-container { font-family: "Inter", sans-serif; }
+      .mapa .leaflet-bar { border: 0; border-radius: 14px; overflow: hidden; }
+      .mapa .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; background: #fff; color: ${theme.text}; border: 0; }
+      .mapa .leaflet-control-attribution { background: rgba(255,255,255,0.75); font-size: 10px; }
+      .map-pin { cursor: pointer; }
+      @keyframes cardUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+      .map-card { animation: cardUp 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+
       .ficha-bottle { animation: bottleIn 520ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 
       @keyframes splashLogoEntrance {
@@ -5847,8 +6124,6 @@ export default function App() {
          tab in PHOTO_HEADER_CONFIG ? (
            <PhotoHeader
              {...PHOTO_HEADER_CONFIG[tab as keyof typeof PHOTO_HEADER_CONFIG]}
-             onMenuClick={toggleMenu}
-             onProfile={() => goToTab("profile")}
            />
          ) : undefined
        }
@@ -5931,20 +6206,6 @@ export default function App() {
           {detail && detailView && (
             <Screen
               ref={detailScrollRef}
-              header={
-                detail.kind === "event" &&
-                !FEATURED_EVENTS[(detailView as EventItem).id] ? (
-                  <PhotoHeader
-                    imageUrl={eventHeaderImage((detailView as EventItem).place)}
-                    title={(detailView as EventItem).title}
-                    subtitle={`${(detailView as EventItem).place} · ${
-                      (detailView as EventItem).city
-                    }`}
-                    onMenuClick={toggleMenu}
-                    onProfile={() => goToTab("profile")}
-                  />
-                ) : undefined
-              }
             >
               {detail.kind === "wine" ? (
                 <WineDetail
@@ -6025,8 +6286,6 @@ const SHOP_VARIETAL_BANNERS: Array<{
 type ExperienceWine = {
   id: string;
   name: string;
-  cardImage: string;
-  fichaImage: string;
   // Nombre exacto en WINERIES_DATA de la bodega real de este vino, para el
   // bloque "Bodega de origen" de su ficha.
   winery: string;
@@ -6039,48 +6298,36 @@ const PINOT_EXPERIENCE_WINES: ExperienceWine[] = [
   {
     id: "cordillera-debernardi",
     name: "Familia De Bernardi",
-    cardImage: botonDeBernardiPn,
-    fichaImage: fichaDeBernardiPn,
     winery: "Familia De Bernardi",
     wineId: "v39",
   },
   {
     id: "altovalle-chacrabarda",
     name: "Chacra Barda",
-    cardImage: botonBardaPn,
-    fichaImage: fichaBodegaChacraBardaPn,
     winery: "Bodega Chacra",
     wineId: "v175",
   },
   {
     id: "altovalle-bellacomalcriado",
     name: "Bellaco Malcriado",
-    cardImage: botonBellacoMalcriadoPn,
-    fichaImage: experienciaPinotAltovalleBellacomalcriadoFichaPhoto,
     winery: "Antigua Bodega Patagónica",
     wineId: "v16",
   },
   {
     id: "vallemedio-calfulen",
     name: "Calfulén",
-    cardImage: botonCalfulenPnReserva,
-    fichaImage: experienciaPinotVallemedioCalfulenFichaPhoto,
     winery: "Bodega Videla Dorna",
     wineId: "v5",
   },
   {
     id: "estepa-araucana",
     name: "Araucana",
-    cardImage: botonAraucanaPn,
-    fichaImage: experienciaPinotEstepaAraucanaFichaPhoto,
     winery: "Ribera del Cuarzo",
     wineId: "v44",
   },
   {
     id: "mar-wapisa",
     name: "Wapisa",
-    cardImage: botonWapisaPn,
-    fichaImage: fichaWapisaPn,
     winery: "Wapisa",
     wineId: "v6",
   },
@@ -6095,48 +6342,36 @@ const MALBEC_EXPERIENCE_WINES: ExperienceWine[] = [
   {
     id: "altovalle-agrestis",
     name: "Agrestis Malbec",
-    cardImage: botonAgrestisMalbec,
-    fichaImage: fichaAgrestisMalbec,
     winery: "Bodega Agrestis",
     wineId: "v135",
   },
   {
     id: "altovalle-verziere",
     name: "Verziere Malbec",
-    cardImage: botonVerziereMalbec,
-    fichaImage: fichaVerziereMalbec,
     winery: "Bodega Bonomi y Bernal",
     wineId: "v193",
   },
   {
     id: "vallemedio-enclavesur",
     name: "Enclave Sur Malbec",
-    cardImage: botonEnclaveSurMalbec,
-    fichaImage: fichaEnclaveSurMalbec,
     winery: "Enclave Sur",
     wineId: "v29",
   },
   {
     id: "vallemedio-trina",
     name: "Trina Reserva Malbec",
-    cardImage: botonTrinaReservaMalbec,
-    fichaImage: fichaTrinaMalbec,
     winery: "Bodega Trina",
     wineId: "v38",
   },
   {
     id: "mar-donamaro",
     name: "Don Amaro Malbec",
-    cardImage: botonDonAmaroMalbec,
-    fichaImage: fichaDonAmaroMalbec,
     winery: "Bodega Don Amaro",
     wineId: "v25",
   },
   {
     id: "estepa-riberadelcuarzo",
     name: "Clásico Malbec",
-    cardImage: botonRiberaDelCuarzoMalbec,
-    fichaImage: fichaRiberaDelCuarzoMalbec,
     winery: "Ribera del Cuarzo",
     wineId: "v50",
   },
@@ -6148,48 +6383,36 @@ const CORDILLERA_ESTEPA_EXPERIENCE_WINES: ExperienceWine[] = [
   {
     id: "cordillera-debernardigewurztraminer",
     name: "De Bernardi Gewürztraminer",
-    cardImage: botonDeBernardiGewurztraminerCe,
-    fichaImage: fichaDeBernardiGewurztraminerCe,
     winery: "Familia De Bernardi",
     wineId: "v40",
   },
   {
     id: "cordillera-debernardimerlot",
     name: "De Bernardi Merlot",
-    cardImage: botonDeBernardiMerlotCe,
-    fichaImage: fichaDeBernardiMerlotCe,
     winery: "Familia De Bernardi",
     wineId: "v41",
   },
   {
     id: "cordillera-fincafraschetti",
     name: "Finca Fraschetti Pinot Noir",
-    cardImage: botonFincaFraschettiPnCe,
-    fichaImage: fichaFincaFraschettiPnCe,
     winery: "Finca Fraschetti",
     wineId: "v7",
   },
   {
     id: "estepa-araucanaazul",
     name: "Araucana Azul",
-    cardImage: botonAraucanaAzulCe,
-    fichaImage: fichaAraucanaAzulCe,
     winery: "Ribera del Cuarzo",
     wineId: "v46",
   },
   {
     id: "estepa-araucanariodelosciervosmalbec",
     name: "Araucana Río de los Ciervos Malbec",
-    cardImage: botonAraucanaRioDeLosCiervosMalbecCe,
-    fichaImage: fichaAraucanaRioDeLosCiervosMalbecCe,
     winery: "Ribera del Cuarzo",
     wineId: "v45",
   },
   {
     id: "estepa-clasicomerlotrose",
     name: "Clásico Merlot Rosé",
-    cardImage: botonClasicoMerlotRoseCe,
-    fichaImage: fichaClasicoMerlotRoseCe,
     winery: "Ribera del Cuarzo",
     wineId: "v48",
   },
@@ -6198,64 +6421,48 @@ const CORDILLERA_ESTEPA_EXPERIENCE_WINES: ExperienceWine[] = [
 type ExperienceBox = {
   name: string;
   description: string;
-  // Solo el producto destacado lleva este campo; su presencia activa la imagen
-  // de tarjeta, el tap en toda la tarjeta, el header custom y el detalle con
-  // imagen. Los demás boxes caen en el comportamiento por defecto de siempre.
-  featured?: {
-    cardImage: string;
-    headerImage: string;
-    // Ya no se renderiza para Pinot (reemplazada por wineCards); se deja
-    // asignada ahí para no perder el import del asset original. Opcional
-    // porque las experiencias con wineCards no la necesitan.
-    detailImage?: string;
-    wineCards?: ExperienceWine[];
-    // Imagen de intro (fija, no clickeable) y aspect-ratio de las tarjetas
-    // de wineCards — cada experiencia puede traer botones con proporción
-    // distinta (ver Malbec vs Pinot), por eso no van hardcodeados.
-    introImage?: string;
-    cardAspectRatio?: string;
-  };
+  about: string[];
+  wines: ExperienceWine[];
 };
 
 const EXPERIENCE_BOXES: ExperienceBox[] = [
   {
     name: "Experiencia Ruta del Vino Pinot Noir",
-    description:
-      "6 Pinot Noir de toda la provincia, de la cordillera al mar.",
-    featured: {
-      cardImage: tarjetaExperienciaRvPinotPhoto,
-      headerImage: headExperienciaRvPinotPhoto,
-      detailImage: tarjetaDescripcionRvPinotPhoto,
-      wineCards: PINOT_EXPERIENCE_WINES,
-      introImage: experienciaPinotIntroPhoto,
-      cardAspectRatio: "1966 / 813",
-    },
+    description: "6 Pinot Noir de toda la provincia, de la cordillera al mar.",
+    about: [
+  "Un viaje por Río Negro a través de seis Pinot Noir. Una selección que recorre nuestra Ruta del Vino, desde la Cordillera hasta el Mar, atravesando cinco regiones vitivinícolas únicas.",
+  "Cada paisaje imprime su identidad: distintos climas, suelos y terroirs dan origen a vinos con personalidad propia. Seis vinos, cinco regiones y una misma provincia, para descubrir la diversidad del Pinot Noir rionegrino en una sola experiencia."
+],
+    wines: PINOT_EXPERIENCE_WINES,
   },
   {
     name: "Experiencia Ruta del Vino Malbec",
-    description:
-      "6 Malbec rionegrinos para descubrir el carácter patagónico.",
-    featured: {
-      cardImage: cajaExperienciaRvMalbecPhoto,
-      headerImage: headExperienciaRvMalbecPhoto,
-      wineCards: MALBEC_EXPERIENCE_WINES,
-      introImage: experienciaMalbecIntroPhoto,
-      cardAspectRatio: "2022 / 889",
-    },
+    description: "6 Malbec rionegrinos para descubrir el carácter patagónico.",
+    about: [
+  "El Malbec rionegrino nace en paisajes únicos, donde el río, la estepa, la montaña y el mar se encuentran. Esta diversidad de climas y suelos moldea una cepa con identidad propia, que expresa la esencia de la Patagonia en cada copa.",
+  "De intenso color violeta, con aromas a frutas negras, especias y sutiles notas florales, el Malbec rionegrino combina frescura, taninos sedosos y gran elegancia. Un vino que sorprende, nacido del equilibrio entre naturaleza, carácter y horizonte."
+],
+    wines: MALBEC_EXPERIENCE_WINES,
   },
   {
     name: "Experiencia Ruta del Vino Cordillera y Estepa",
-    description:
-      "3 vinos de Cordillera y 3 de Estepa, los extremos de la provincia en una sola caja.",
-    featured: {
-      cardImage: botonExperienciaCordilleraEstepa,
-      headerImage: headExperienciaCordilleraEstepa,
-      wineCards: CORDILLERA_ESTEPA_EXPERIENCE_WINES,
-      introImage: experienciaCordilleraEstepaIntro,
-      cardAspectRatio: "2022 / 889",
-    },
+    description: "3 vinos de Cordillera y 3 de Estepa, los extremos de la provincia en una sola caja.",
+    about: [
+  "Un recorrido por dos paisajes únicos de Río Negro, la Cordillera y la Estepa, a través de seis vinos que expresan la diversidad de nuestra provincia.",
+  "Merlot, Malbec, Pinot Noir, Blend, Merlot Rosé y Gewürztraminer muestran cómo el clima, los suelos y la identidad de cada región dan origen a vinos diferentes, auténticos y llenos de carácter."
+],
+    wines: CORDILLERA_ESTEPA_EXPERIENCE_WINES,
   },
 ];
+
+function boxWines(box: ExperienceBox): Wine[] {
+  return winesById(box.wines.map((w) => w.wineId));
+}
+function boxColor(box: ExperienceBox): WineColor {
+  const colors = boxWines(box).map(wineColor);
+  const main = colors.find((c) => colors.filter((x) => x === c).length > colors.length / 2);
+  return main ?? REGION_COLOR["linea-sur"];
+}
 
 const WINE_COURSES: Array<{ name: string; description: string }> = [
   {
@@ -6334,11 +6541,9 @@ function ShopScreen({
       <Screen
         header={
         <PhotoHeader
-          imageUrl={experienciaPinotPhoto}
+          color={YELLOW}
           title="Tu carrito"
           subtitle="Revisá los vinos que elegiste antes de confirmar."
-          onMenuClick={onMenuClick}
-          onProfile={onProfile}
         />
         }
       >
@@ -6356,11 +6561,9 @@ function ShopScreen({
       <Screen
         header={
         <PhotoHeader
-          imageUrl={experienciaPinotPhoto}
+          color={YELLOW}
           title="Finalizar compra"
           subtitle="Últimos pasos para completar tu pedido."
-          onMenuClick={onMenuClick}
-          onProfile={onProfile}
         />
         }
       >
@@ -6377,47 +6580,24 @@ function ShopScreen({
         header={
         openExperienceWine ? undefined : (
         <PhotoHeader
-          imageUrl={openProduct.featured?.headerImage ?? experienciaPinotPhoto}
-          title={openProduct.name}
-          subtitle="La Patagonia en una caja"
-          onMenuClick={onMenuClick}
-          onProfile={onProfile}
-          hideText={Boolean(openProduct.featured)}
-          gradient={
-            openProduct.featured
-              ? "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0))"
-              : undefined
-          }
-          aspectRatio={openProduct.featured ? "2010 / 783" : undefined}
+          color={boxColor(openProduct)}
+          wines={boxWines(openProduct).slice(0, 2).map((w) => w.id)}
+          title={openProduct.name.replace("Experiencia Ruta del Vino ", "")}
+          subtitle="Experiencia Ruta del Vino. 6 botellas, envío a todo el país."
         />
         )
         }
       >
-          {openProduct.featured?.wineCards ? (
-            openExperienceWine ? (
-              <WineExperienceFichaScreen
-                wine={openExperienceWine}
-                onBack={() => setOpenExperienceWine(null)}
-                onOpenWinery={onOpenWinery}
-              />
-            ) : (
-              <WineExperienceListScreen
-                wines={openProduct.featured.wineCards}
-                introImage={openProduct.featured.introImage!}
-                introAlt={openProduct.name}
-                cardAspectRatio={openProduct.featured.cardAspectRatio!}
-                onSelectWine={setOpenExperienceWine}
-                onBack={() => {
-                  setOpenProduct(null);
-                  setOpenExperienceWine(null);
-                }}
-              />
-            )
+          {openExperienceWine ? (
+            <WineExperienceFichaScreen
+              wine={openExperienceWine}
+              onBack={() => setOpenExperienceWine(null)}
+              onOpenWinery={onOpenWinery}
+            />
           ) : (
-            <ProductDetailScreen
-              name={openProduct.name}
-              description={openProduct.description}
-              detailImage={openProduct.featured?.detailImage}
+            <WineExperienceListScreen
+              box={openProduct}
+              onSelectWine={setOpenExperienceWine}
               onBack={() => setOpenProduct(null)}
             />
           )}
@@ -6521,10 +6701,8 @@ function ShopMainView({
       header={
       <PhotoHeader
         {...headerConfig}
-        imageUrl={tiendaHeaderPhoto}
-        aspectRatio="800 / 383"
-        onMenuClick={onMenuClick}
-        onProfile={onProfile}
+        color={GRAPE_COLORS["Cabernet Franc"]}
+        wines={["v75", "v2"]}
       />
       }
     >
@@ -6566,9 +6744,7 @@ function ShopMainView({
               <div
                 style={{
                   ...styles.gradientCard,
-                  background: `linear-gradient(rgba(20,20,16,0.55), rgba(20,20,16,0.55)), url('${experienciaPinotPhoto}')`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
+                  background: VIOLET.bg,
                 }}
               >
                 <div style={styles.locationGreeting}>
@@ -6627,28 +6803,26 @@ function ShopMainView({
           ) : activeShopTab === "Cajas Experiencia" ? (
             <div style={styles.stack12}>
               {EXPERIENCE_BOXES.map((box) => (
-                <ShopListCard
+                <PosterCard
                   key={box.name}
-                  image={box.featured?.cardImage ?? experienciaPinotPhoto}
-                  name={box.name}
-                  description={box.description}
-                  actionLabel="Ver →"
-                  onAction={() => setOpenProduct(box)}
-                  onCardClick={
-                    box.featured ? () => setOpenProduct(box) : undefined
-                  }
+                  color={boxColor(box)}
+                  eyebrow="6 botellas"
+                  title={box.name.replace("Experiencia Ruta del Vino ", "")}
+                  text={box.description}
+                  wines={boxWines(box)}
+                  onClick={() => setOpenProduct(box)}
                 />
               ))}
             </div>
           ) : (
             <div style={styles.stack12}>
-              {WINE_COURSES.map((course) => (
-                <ShopListCard
+              {WINE_COURSES.map((course, i) => (
+                <PosterCard
                   key={course.name}
-                  image={cursosPhoto}
-                  name={course.name}
-                  description={course.description}
-                  actionLabel="Ver curso →"
+                  color={[VIOLET, GRAPE_COLORS["Sauvignon Blanc"], GRAPE_COLORS.Malbec][i % 3]}
+                  title={course.name}
+                  text={course.description}
+                  wines={[]}
                 />
               ))}
             </div>
@@ -6672,7 +6846,10 @@ function ShopWineCard({
   isFavorite: (id: string) => boolean;
 }) {
   return (
-    <div style={styles.shopWineCard} onClick={onClick}>
+    <div
+      style={{ ...styles.shopWineCard, background: wineColor(wine).bg, color: wineColor(wine).ink }}
+      {...pressable(onClick)}
+    >
       <div
         style={{
           ...styles.shopWineThumb,
@@ -6687,7 +6864,8 @@ function ShopWineCard({
         }}
       >
         <button
-          style={styles.shopCardHeartButton}
+          style={{ ...styles.fichaIconButton, position: "absolute", top: -10, right: -10 }}
+          aria-label={isFavorite(wine.id) ? "Quitar de guardados" : "Guardar"}
           onClick={(e) => {
             e.stopPropagation();
             toggleFavorite({ id: wine.id, name: wine.name, kind: "wine" });
@@ -6701,7 +6879,8 @@ function ShopWineCard({
       <div style={styles.rowBetweenCenter}>
         <span style={styles.shopWinePrice}>$</span>
         <button
-          style={styles.addToCartButton}
+          style={{ ...styles.addToCartButton, background: wineColor(wine).ink, color: wineColor(wine).bg }}
+          aria-label={`Agregar ${wine.name} al carrito`}
           onClick={(e) => {
             e.stopPropagation();
             onAddToCart(wine);
@@ -6714,53 +6893,13 @@ function ShopWineCard({
   );
 }
 
-function ShopListCard({
-  image,
-  name,
-  description,
-  actionLabel,
-  onAction,
-  onCardClick,
-}: {
-  image: string;
-  name: string;
-  description: string;
-  actionLabel: string;
-  onAction?: () => void;
-  onCardClick?: () => void;
-}) {
-  return (
-    <div
-      style={onCardClick ? { ...styles.card, cursor: "pointer" } : styles.card}
-      onClick={onCardClick}
-    >
-      <div
-        style={{
-          ...styles.shopListCardImage,
-          backgroundImage: `url('${image}')`,
-        }}
-      />
-      <div style={styles.itemTitle}>{name}</div>
-      <div style={styles.placeText}>{description}</div>
-      <button style={styles.sectionAction} onClick={onAction}>
-        {actionLabel}
-      </button>
-    </div>
-  );
-}
 
 function WineExperienceListScreen({
-  wines,
-  introImage,
-  introAlt,
-  cardAspectRatio,
+  box,
   onSelectWine,
   onBack,
 }: {
-  wines: ExperienceWine[];
-  introImage: string;
-  introAlt: string;
-  cardAspectRatio: string;
+  box: ExperienceBox;
   onSelectWine: (wine: ExperienceWine) => void;
   onBack: () => void;
 }) {
@@ -6769,38 +6908,23 @@ function WineExperienceListScreen({
       <button style={styles.backButton} onClick={onBack}>
         <ArrowLeftIcon /> Volver
       </button>
-      {/* A sangre: -16 a cada lado cancela el padding de sheetSurface */}
-      <div style={{ marginLeft: -16, marginRight: -16, ...styles.stack12 }}>
-        <img
-          src={introImage}
-          alt={introAlt}
-          style={{ width: "100%", display: "block" }}
-        />
-        {wines.map((wine) => (
-          <button
-            key={wine.id}
-            onClick={() => onSelectWine(wine)}
-            style={{
-              display: "block",
-              width: "100%",
-              padding: 0,
-              border: "none",
-              background: "none",
-              cursor: "pointer",
-            }}
-          >
-            <img
-              src={wine.cardImage}
-              alt={wine.name}
-              style={{
-                width: "100%",
-                aspectRatio: cardAspectRatio,
-                display: "block",
-              }}
-            />
-          </button>
+      <div style={styles.stack12}>
+        {box.about.map((p) => (
+          <p key={p} style={styles.fichaText}>
+            {p}
+          </p>
         ))}
       </div>
+      <Block title="Lo que trae la caja">
+        <div style={styles.stack12}>
+          {box.wines.map((item) => {
+            const wine = WINES.find((w) => w.id === item.wineId);
+            return wine ? (
+              <ExperienceWineRow key={item.id} wine={wine} onClick={() => onSelectWine(item)} />
+            ) : null;
+          })}
+        </div>
+      </Block>
     </div>
   );
 }
@@ -6825,52 +6949,6 @@ function WineExperienceFichaScreen({
   );
 }
 
-function ProductDetailScreen({
-  name,
-  description,
-  detailImage,
-  onBack,
-}: {
-  name: string;
-  description: string;
-  detailImage?: string;
-  onBack: () => void;
-}) {
-  return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-
-      {detailImage ? (
-        <>
-          {/* A sangre: -16 a cada lado cancela el padding de sheetSurface */}
-          <div style={{ marginLeft: -16, marginRight: -16 }}>
-            <img
-              src={detailImage}
-              alt={name}
-              style={{ width: "100%", display: "block" }}
-            />
-          </div>
-          <button style={{ ...styles.primaryButton, width: "100%" }}>
-            Comprar — $
-          </button>
-        </>
-      ) : (
-        <div style={styles.card}>
-          <div style={styles.detailTitle}>{name}</div>
-          <div style={styles.placeText}>{description}</div>
-          <div style={{ ...styles.itemSub, marginTop: 12 }}>
-            6 botellas · Envío a todo el país · Selección curada
-          </div>
-          <button style={{ ...styles.primaryButton, width: "100%" }}>
-            Comprar — $
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function CartBar({
   totalQuantity,
@@ -7091,13 +7169,7 @@ function Header({
   );
   }
 
-const HOME_PHOTO_URL =
-  "https://images.unsplash.com/photo-1763786470689-5ff88c985885?fm=jpg&q=70&w=1400&auto=format&fit=crop";
 
-// Perfil tipo "Ruta del Vino": la foto se ve con sus colores reales en la mitad
-// superior y solo oscurece hacia abajo, donde va el título/subtítulo.
-const DEFAULT_HEADER_GRADIENT =
-  "linear-gradient(to bottom, rgba(10,10,8,0) 0%, rgba(10,10,8,0.06) 45%, rgba(10,10,8,0.55) 82%, rgba(10,10,8,0.85) 100%)";
 
 // Hace que una tarjeta (div) funcione como botón: foco, Enter/Espacio y lectores
 // de pantalla. Ignora teclas que vienen de un botón interno (ej. el corazón).
@@ -7138,51 +7210,43 @@ const Screen = React.forwardRef<
   );
 });
 
+// Encabezado de color de cada pantalla, con un par de botellas asomando.
 function PhotoHeader({
-  imageUrl,
   title,
   subtitle,
-  onMenuClick,
-  onProfile,
-  gradient,
-  height = 230,
-  aspectRatio,
-  hideText = false,
+  color,
+  wines = [],
 }: {
-  imageUrl: string;
   title: string;
   subtitle: string;
-  onMenuClick: () => void;
-  onProfile?: () => void;
-  gradient?: string;
-  height?: number;
-  // Ancho/alto de la imagen: la muestra entera a cualquier ancho de pantalla
-  // (reemplaza al alto fijo).
-  aspectRatio?: string;
-  hideText?: boolean;
+  color: WineColor;
+  wines?: string[];
 }) {
   return (
-    <div
-      style={{
-        ...styles.homePhoto,
-        ...(aspectRatio ? { aspectRatio } : { height }),
-        backgroundImage: `${gradient || DEFAULT_HEADER_GRADIENT}, url('${imageUrl}')`,
-      }}
-    >
-      {!hideText && (
-        <div style={styles.homePhotoTextWrap}>
-          <div style={styles.homePhotoTitle} translate="no">
-            {title}
-          </div>
-          <div style={styles.homePhotoSubtitle}>{subtitle}</div>
-        </div>
-      )}
+    <div style={{ ...styles.colorHeader, background: color.bg, color: color.ink }}>
+      <div aria-hidden="true" style={styles.colorHeaderBottles}>
+        {winesById(wines).map((w, i) => (
+          <img
+            key={w.id}
+            src={w.image}
+            alt=""
+            style={{
+              ...styles.colorHeaderBottle,
+              right: i === 0 ? 70 : -6,
+              top: i === 0 ? 34 : 62,
+              transform: `rotate(${i === 0 ? 8 : 15}deg)`,
+            }}
+          />
+        ))}
+      </div>
+      <h1 style={styles.colorHeaderTitle} translate="no">
+        {title}
+      </h1>
+      <p style={styles.colorHeaderSubtitle}>{subtitle}</p>
     </div>
   );
 }
 
-const RUTA_DEL_VINO_GRADIENT =
-  "linear-gradient(to bottom, rgba(10,10,8,0.02) 0%, rgba(10,10,8,0.05) 55%, rgba(10,10,8,0.72) 100%)";
 
 // "agenda" y "shop" NO están acá: esas pantallas tienen sub-navegación propia
 // (EventDetailScreen / tabs de Tienda + ProductDetailScreen) y necesitan un
@@ -7191,47 +7255,45 @@ const RUTA_DEL_VINO_GRADIENT =
 const PHOTO_HEADER_CONFIG: Record<
   "map" | "winelist" | "nearby" | "vinotecas" | "profile",
   {
-    imageUrl: string;
     title: string;
     subtitle: string;
-    gradient?: string;
-    height?: number;
-    aspectRatio?: string;
+    color: WineColor;
+    wines: string[];
   }
 > = {
   map: {
-    imageUrl: rioNegroRiverPhoto,
+    color: PEACH,
+    wines: ["v6"],
     title: "Mapa",
     subtitle: "Encontrá vinos, bodegas y experiencias cerca tuyo.",
   },
   winelist: {
-    imageUrl: HOME_PHOTO_URL,
+    color: GRAPE_COLORS.Malbec,
+    wines: ["v9", "v16"],
     title: "Buscá tu vino",
     subtitle: "Todos los vinos rionegrinos, en un solo lugar.",
   },
   nearby: {
-    imageUrl: rioNegroRiverPhoto,
+    color: GRAPE_COLORS["Cabernet Franc"],
+    wines: ["v6", "v43"],
     title: "Vinos cerca tuyo",
     subtitle: "Los vinos que tenemos cerca tuyo, en un solo lugar.",
   },
   vinotecas: {
-    imageUrl: mapaProvinciaPhoto,
+    color: YELLOW,
+    wines: ["v11", "v3"],
     title: "Vinotecas",
     subtitle: "Dónde encontrar vinos rionegrinos.",
-    gradient: RUTA_DEL_VINO_GRADIENT,
-    aspectRatio: "1220 / 691",
   },
   profile: {
-    imageUrl: headPerfilPhoto,
+    color: VIOLET,
+    wines: ["v39", "v28"],
     title: "Tu perfil",
-    subtitle: "Tus beneficios, guardados y actividad en Vinos de Río Negro.",
+    subtitle: "Tus beneficios y todo lo que guardaste.",
   },
 };
 
-// Tarjeta de un evento dentro de un carrusel horizontal: si el evento tiene
-// ficha propia en FEATURED_EVENTS, muestra su imagen "boton" con el corazón
-// de favorito superpuesto; si no, la tarjeta de texto genérica de siempre.
-// La usan "Actividades destacadas" (Inicio) y los carruseles de Agenda.
+// Lámina de un evento (Inicio, Agenda y guardados del Perfil).
 function EventCarouselCard({
   event,
   onOpen,
@@ -7245,106 +7307,132 @@ function EventCarouselCard({
   toggleFavorite: (item: FavoriteItem) => void;
   variant?: "compact" | "full";
 }) {
-  const featured = FEATURED_EVENTS[event.id];
-  // Chip "Finalizado" (solo llega acá un vencido desde los favoritos del Perfil).
+  // "Finalizado" solo llega acá desde los guardados del Perfil.
   const finished = isEventOver(event, new Date());
-  if (featured) {
-    return (
-      <div
-        style={
-          variant === "full"
-            ? styles.eventCardFull
-            : {
-                ...styles.horizontalCard,
-                width: 245,
-                flexShrink: 0,
-                position: "relative",
-                cursor: "pointer",
-              }
-        }
-        {...pressable(onOpen)}
-      >
-        <img
-          src={featured.boton}
-          alt={event.title}
-          style={{
-            width: "100%",
-            display: "block",
-            borderRadius: 16,
-          }}
-        />
-        {finished && (
-          <div style={{ position: "absolute", top: 10, left: 10 }}>
-            <Badge kind="closed">Finalizado</Badge>
-          </div>
-        )}
-        <button
-          style={styles.shopCardHeartButton}
-          aria-label={isFavorite(event.id) ? "Quitar de guardados" : "Guardar"}
-          onClick={(ev) => {
-            ev.stopPropagation();
-            toggleFavorite({ id: event.id, name: event.title, kind: "event" });
-          }}
-        >
-          <HeartIcon active={isFavorite(event.id)} />
-        </button>
-      </div>
-    );
-  }
+  const extra = FEATURED_EVENTS[event.id];
   return (
-    <div
-      style={
-        variant === "full"
-          ? { ...styles.card, ...styles.eventCardFull }
-          : { ...styles.card, ...styles.horizontalCard, cursor: "pointer" }
-      }
-      {...pressable(onOpen)}
-    >
-      <div style={styles.rowGap12}>
-        <div style={styles.iconBadgeWine}>
-          <SparklesIcon white />
-        </div>
-        <div style={{ flex: 1 }}>
-          <div style={styles.itemTitle}>{event.title}</div>
-          <div style={styles.itemSub}>
-            {event.place} · {event.city}
-          </div>
-          <div style={styles.itemMeta}>{event.when}</div>
-          <div style={{ marginTop: 10 }}>
-            <Badge kind="benefit">{event.benefit}</Badge>
-          </div>
-        </div>
-      </div>
+    <div style={variant === "full" ? styles.eventCardFull : styles.eventCardCompact}>
+      <PosterCard
+        color={eventColor(event)}
+        eyebrow={finished ? "Finalizado" : extra?.date ?? event.when}
+        title={event.title}
+        text={`${event.place}, ${event.city}`}
+        pill={isPlaceholderText(event.benefit) ? undefined : event.benefit}
+        wines={winesById(extra?.wines ?? [])}
+        onClick={onOpen}
+        favorite={{
+          active: isFavorite(event.id),
+          onToggle: () => toggleFavorite({ id: event.id, name: event.title, kind: "event" }),
+        }}
+      />
     </div>
   );
 }
 
-// Íconos de pin custom vía divIcon: evita el bug clásico de CRA/webpack con
-// los PNG default de Leaflet, y de paso nos da el color distinto que pide
-// el Cambio 1 para distinguir bodega / vinoteca / usuario de un vistazo.
-function pinIcon(color: string, size = 14) {
-  return L.divIcon({
-    className: "",
-    html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid white;box-shadow:0 0 3px rgba(0,0,0,0.45);"></div>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2],
-    popupAnchor: [0, -size / 2],
-  });
+// El color de un evento sale de los vinos que se sirven.
+function eventColor(event: EventItem): WineColor {
+  const first = winesById(FEATURED_EVENTS[event.id]?.wines ?? [])[0];
+  return first ? wineColor(first) : GRAPE_COLORS["Cabernet Franc"];
 }
 
-const WINERY_PIN_ICON = pinIcon(theme.wine);
-const SHOP_PIN_ICON = pinIcon(theme.gold);
-const USER_PIN_ICON = pinIcon(theme.river, 16);
+// Pines dibujados a mano (los PNG de Leaflet fallan con CRA): gota del color de
+// la región para bodegas, círculo para vinotecas, punto azul para el usuario.
+function wineryPin(color: string, active: boolean) {
+  const w = active ? 40 : 24;
+  const h = Math.round(w * 1.3);
+  return L.divIcon({
+    className: "map-pin",
+    html: `<svg width="${w}" height="${h}" viewBox="0 0 30 39"><path d="M15 38C15 38 28 24 28 14.5A13 13 0 0 0 2 14.5C2 24 15 38 15 38Z" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14.5" r="4.5" fill="#fff"/></svg>`,
+    iconSize: [w, h],
+    iconAnchor: [w / 2, h],
+  });
+}
+function dotPin(color: string, size: number) {
+  return L.divIcon({
+    className: "map-pin",
+    html: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:3px solid #fff"></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+  });
+}
+const shopPin = (active: boolean) => dotPin(theme.wine, active ? 30 : 18);
+const USER_PIN_ICON = dotPin("#1a6dff", 20);
 
 // Ajusta el zoom/centro inicial para que entren todos los pines (Cambio 1).
-function FitMapBounds({ bounds }: { bounds: L.LatLngBoundsExpression }) {
+function FitMapBounds({
+  bounds,
+  focus,
+}: {
+  bounds: L.LatLngBoundsExpression;
+  // Pin elegido: se corre el mapa lo justo para que la tarjeta no lo tape.
+  focus?: Coords;
+}) {
   const map = useMap();
+  const focusRef = useRef(focus);
+  focusRef.current = focus;
+
+  const showFocus = useCallback(() => {
+    if (!focusRef.current) return;
+    map.panInside(focusRef.current, {
+      paddingTopLeft: [40, 90],
+      paddingBottomRight: [40, 200],
+      animate: false,
+    });
+  }, [map]);
+
   useEffect(() => {
-    map.fitBounds(bounds, { padding: [20, 20] });
-  }, [map, bounds]);
+    const fit = () => {
+      map.invalidateSize();
+      map.fitBounds(bounds, {
+        paddingTopLeft: [30, 56],
+        paddingBottomRight: [30, 30],
+        maxZoom: 13,
+        animate: false,
+      });
+      showFocus();
+    };
+    fit();
+    // Si el mapa se armó con Inicio oculto (detrás de una ficha) mide cero:
+    // se encuadra de nuevo cuando vuelve a verse.
+    const el = map.getContainer();
+    let hidden = el.clientWidth === 0;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === 0) hidden = true;
+      else if (hidden) {
+        hidden = false;
+        fit();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [map, bounds, showFocus]);
+
+  useEffect(showFocus, [showFocus, focus]);
   return null;
 }
 
+// Pinta el mapa con la paleta de la app: tierra durazno, agua azul. Convierte
+// cada color de OpenStreetMap según qué tan azul es (ver .mapa en GlobalStyles).
+function MapPaint() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+      <filter id="mapa-color" colorInterpolationFilters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="2.75 0.62 -2.3 0 0
+                  0.55 0.56 -0.2 0 0
+                  -0.8 0.44 1.16 0 0
+                  0 0 0 1 0"
+        />
+      </filter>
+    </svg>
+  );
+}
+
+type MapFilter = "todo" | "vinotecas" | RegionKey;
+
+// El mapa de Inicio: pines del color de cada región, filtro por zona, y al
+// tocar un pin aparece la bodega o vinoteca. Se puede abrir a pantalla completa.
 function HomeMap({
   wineries,
   shops,
@@ -7358,66 +7446,262 @@ function HomeMap({
   onOpenWinery: (id: string) => void;
   onOpenShop: (id: string) => void;
 }) {
-  const wineryPins = wineries
-    .map((w) => ({ winery: w, coords: parseCoords(w.addressCoordinates) }))
-    .filter((p): p is { winery: Winery; coords: Coords } => p.coords !== null);
+  const [filter, setFilter] = useState<MapFilter>("todo");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [full, setFull] = useState(false);
 
-  const shopPins = shops
-    .map((s) => ({ shop: s, coords: parseCoords(s.coordinates) }))
-    .filter((p): p is { shop: Shop; coords: Coords } => p.coords !== null);
+  const wineryPins = useMemo(
+    () =>
+      wineries
+        .map((w) => ({ winery: w, coords: parseCoords(w.addressCoordinates) }))
+        .filter((p): p is { winery: Winery; coords: Coords } => p.coords !== null)
+        .filter((p) => filter === "todo" || filter === p.winery.region),
+    [wineries, filter]
+  );
+  const shopPins = useMemo(
+    () =>
+      shops
+        .map((s) => ({ shop: s, coords: parseCoords(s.coordinates) }))
+        .filter((p): p is { shop: Shop; coords: Coords } => p.coords !== null)
+        .filter(() => filter === "todo" || filter === "vinotecas"),
+    [shops, filter]
+  );
+  const bounds = useMemo(
+    () =>
+      L.latLngBounds([
+        ...wineryPins.map((p) => p.coords),
+        ...shopPins.map((p) => p.coords),
+        ...(filter === "todo" && userCoords ? [userCoords] : []),
+      ]),
+    [wineryPins, shopPins, filter, userCoords]
+  );
 
-  const allPoints: Coords[] = [
-    ...wineryPins.map((p) => p.coords),
-    ...shopPins.map((p) => p.coords),
-    ...(userCoords ? [userCoords] : []),
+  const winery = wineryPins.find((p) => p.winery.id === selectedId)?.winery;
+  const shop = shopPins.find((p) => p.shop.id === selectedId)?.shop;
+  const focus =
+    wineryPins.find((p) => p.winery.id === selectedId)?.coords ??
+    shopPins.find((p) => p.shop.id === selectedId)?.coords;
+  const pick = (next: MapFilter) => {
+    setFilter(next);
+    setSelectedId(null);
+  };
+
+  const filters: Array<{ key: MapFilter; label: string; color: WineColor }> = [
+    { key: "todo", label: "Todo", color: { bg: DARK_INK, word: "#fff", ink: "#fff" } },
+    ...JOURNEY.filter((stop) =>
+      wineries.some((w) => w.region === stop.region && parseCoords(w.addressCoordinates))
+    ).map((stop) => ({
+      key: stop.region as MapFilter,
+      label: stop.title,
+      color: REGION_COLOR[stop.region],
+    })),
+    { key: "vinotecas", label: "Vinotecas", color: { bg: theme.wine, word: "#fff", ink: "#fff" } },
   ];
-  if (allPoints.length === 0) return null;
-  const bounds = L.latLngBounds(allPoints);
 
-  return (
-    <div style={styles.decorativeMapImage}>
-      <MapContainer
-        bounds={bounds}
-        style={{ width: "100%", height: "100%" }}
-        scrollWheelZoom={false}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  const chips = (
+    <div className="no-scrollbar" style={styles.mapChips}>
+      {filters.map((f) => {
+        const active = filter === f.key;
+        return (
+          <button
+            key={f.key}
+            aria-pressed={active}
+            style={{
+              ...styles.mapChip,
+              ...(active ? { background: f.color.bg, color: f.color.ink } : {}),
+            }}
+            onClick={() => pick(f.key)}
+          >
+            {f.key !== "todo" && (
+              <span
+                aria-hidden="true"
+                style={{ ...styles.mapChipDot, background: active ? f.color.ink : f.color.bg }}
+              />
+            )}
+            {f.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const canvas = (
+    <div className="mapa" style={full ? styles.mapFullCanvas : styles.mapCanvas}>
+      <MapPaint />
+      {bounds.isValid() && (
+        <MapContainer
+          bounds={bounds}
+          style={{ width: "100%", height: "100%", background: PEACH.bg }}
+          scrollWheelZoom={false}
+          zoomControl={false}
+          zoomSnap={0.25}
+          // Dentro de Inicio, un dedo tiene que seguir bajando la pantalla: el
+          // mapa se mueve con dos dedos o a pantalla completa.
+          dragging={full || !L.Browser.mobile}
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <ZoomControl position="topright" zoomInTitle="Acercar" zoomOutTitle="Alejar" />
+          <FitMapBounds bounds={bounds} focus={focus} />
+          {shopPins.map(({ shop: s, coords }) => (
+            <Marker
+              key={s.id}
+              position={coords}
+              icon={shopPin(s.id === selectedId)}
+              title={s.name}
+              alt={s.name}
+              zIndexOffset={s.id === selectedId ? 2000 : 0}
+              eventHandlers={{ click: () => setSelectedId(s.id) }}
+            />
+          ))}
+          {wineryPins.map(({ winery: w, coords }) => (
+            <Marker
+              key={w.id}
+              position={coords}
+              icon={wineryPin(REGION_COLOR[w.region].bg, w.id === selectedId)}
+              title={w.name}
+              alt={w.name}
+              zIndexOffset={w.id === selectedId ? 2000 : 500}
+              eventHandlers={{ click: () => setSelectedId(w.id) }}
+            />
+          ))}
+          {userCoords && (
+            <Marker position={userCoords} icon={USER_PIN_ICON} title="Estás acá" alt="Estás acá" />
+          )}
+        </MapContainer>
+      )}
+      {!full && (
+        <button style={styles.mapExpand} onClick={() => setFull(true)}>
+          Agrandar mapa
+        </button>
+      )}
+      {winery && (
+        <MapCard
+          key={winery.id}
+          color={REGION_COLOR[winery.region]}
+          image={winery.image}
+          title={winery.name}
+          subtitle={`${winery.city}, ${REGION_META[winery.region].title}`}
+          action="Ver bodega"
+          onOpen={() => {
+            setFull(false);
+            onOpenWinery(winery.id);
+          }}
+          onDirections={() => openInMaps(winery.addressCoordinates ?? winery.name)}
+          onClose={() => setSelectedId(null)}
         />
-        <FitMapBounds bounds={bounds} />
-        {wineryPins.map(({ winery, coords }) => (
-          <Marker key={winery.id} position={coords} icon={WINERY_PIN_ICON}>
-            <Popup>
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>{winery.name}</div>
-              <button
-                style={styles.primaryButton}
-                onClick={() => onOpenWinery(winery.id)}
-              >
-                Ver ficha →
+      )}
+      {shop && (
+        <MapCard
+          key={shop.id}
+          color={{ bg: theme.wine, word: "#fff", ink: "#fff" }}
+          image={shopHeaderImage(shop.name)}
+          logo
+          title={shop.name}
+          subtitle={shop.city}
+          action="Ver vinoteca"
+          onOpen={() => {
+            setFull(false);
+            onOpenShop(shop.id);
+          }}
+          onDirections={() => openInMaps(shop.coordinates ?? `${shop.address}, ${shop.city}`)}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
+    </div>
+  );
+
+  const frame = document.querySelector(".app-frame");
+  if (full && frame) {
+    return (
+      <>
+        {chips}
+        <div style={styles.mapCanvas} />
+        {createPortal(
+          <div role="dialog" aria-label="Mapa del vino" style={styles.mapFull}>
+            <div style={styles.mapFullBar}>
+              <div style={styles.mapFullTitle}>El mapa del vino</div>
+              <button style={styles.mapClose} onClick={() => setFull(false)}>
+                Cerrar
               </button>
-            </Popup>
-          </Marker>
-        ))}
-        {shopPins.map(({ shop, coords }) => (
-          <Marker key={shop.id} position={coords} icon={SHOP_PIN_ICON}>
-            <Popup>
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>{shop.name}</div>
-              <button
-                style={styles.primaryButton}
-                onClick={() => onOpenShop(shop.id)}
-              >
-                Ver ficha →
-              </button>
-            </Popup>
-          </Marker>
-        ))}
-        {userCoords && (
-          <Marker position={userCoords} icon={USER_PIN_ICON}>
-            <Popup>Estás acá</Popup>
-          </Marker>
+            </div>
+            <div style={{ padding: "0 16px 14px" }}>{chips}</div>
+            {canvas}
+          </div>,
+          frame
         )}
-      </MapContainer>
+      </>
+    );
+  }
+  return (
+    <>
+      {chips}
+      {canvas}
+    </>
+  );
+}
+
+function MapCard({
+  color,
+  image,
+  logo = false,
+  title,
+  subtitle,
+  action,
+  onOpen,
+  onDirections,
+  onClose,
+}: {
+  color: WineColor;
+  image: string | null;
+  logo?: boolean;
+  title: string;
+  subtitle: string;
+  action: string;
+  onOpen: () => void;
+  onDirections: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="map-card" style={{ ...styles.mapCard, background: color.bg, color: color.ink }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        {image && (
+          <div
+            style={{
+              ...styles.mapCardImage,
+              backgroundImage: `url('${image}')`,
+              backgroundSize: logo ? "contain" : "cover",
+            }}
+          />
+        )}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={styles.colorRowTitle}>{title}</div>
+          <div style={{ marginTop: 3, fontSize: 14 }}>{subtitle}</div>
+        </div>
+        <button
+          style={{ ...styles.fichaIconButton, margin: "-10px -8px 0 0", alignSelf: "flex-start", fontSize: 24 }}
+          aria-label="Cerrar"
+          onClick={onClose}
+        >
+          ×
+        </button>
+      </div>
+      <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+        <button
+          style={{ ...styles.mapCardButton, background: color.ink, color: color.bg }}
+          onClick={onOpen}
+        >
+          {action}
+        </button>
+        <button
+          style={{ ...styles.mapCardButton, background: "transparent", color: color.ink, boxShadow: "inset 0 0 0 2px currentColor" }}
+          onClick={onDirections}
+        >
+          Cómo llegar
+        </button>
+      </div>
     </div>
   );
 }
@@ -7450,7 +7734,9 @@ function HomeHero({
   return (
     <div style={{ ...styles.hero, background: color.bg, color: color.ink }}>
       <div style={styles.heroTop}>
-        <h1 style={styles.heroTitle}>¿Qué abrimos hoy?</h1>
+        <h1 style={styles.heroTitle}>
+          Todo el vino rionegrino en un solo lugar
+        </h1>
         <div style={{ ...styles.searchBar, marginTop: 16, padding: "13px 16px", border: 0, boxShadow: "none" }}>
           <button
             type="button"
@@ -7471,6 +7757,7 @@ function HomeHero({
             style={styles.searchBarInput}
           />
         </div>
+        <h2 style={styles.heroQuestion}>¿Qué abrimos hoy?</h2>
       </div>
 
       <div
@@ -7714,7 +8001,7 @@ function HomeScreen({
         onOpenWine={onOpenWine}
       />
 
-      <div style={{ ...styles.sheetSurface, ...styles.stack22, marginTop: -28 }}>
+      <div style={{ ...styles.sheetSurface, ...styles.stack22, marginTop: -28, paddingBottom: 60 }}>
       <SectionTitle
         title="Elegí por uva"
         action={`Ver los ${WINES.length} vinos`}
@@ -7740,29 +8027,35 @@ function HomeScreen({
         ))}
       </div>
 
-      <SectionTitle
-        title={homeGreeting(userCoords)}
-        action="Vinos cerca tuyo"
-        onAction={() => onSetTabFromHome("nearby")}
-      />
-      <HomeMap
-        wineries={WINERIES}
-        shops={SHOPS}
-        userCoords={userCoords}
-        onOpenWinery={onOpenWinery}
-        onOpenShop={onOpenShop}
-      />
+      </div>
 
-      {/* Solo eventos vigentes; sin ninguno, la sección no se muestra. */}
+      <Band color={PEACH}>
+        <SectionTitle
+          title="El mapa del vino"
+          action="Vinos cerca tuyo"
+          onAction={() => onSetTabFromHome("nearby")}
+        />
+        <p style={styles.bandText}>
+          {homeGreeting(userCoords)} Tocá un pin y mirá quién está ahí.
+        </p>
+        <HomeMap
+          wineries={WINERIES}
+          shops={SHOPS}
+          userCoords={userCoords}
+          onOpenWinery={onOpenWinery}
+          onOpenShop={onOpenShop}
+        />
+      </Band>
+
+      {/* Solo eventos vigentes; sin ninguno, la franja no se muestra. */}
       {homeEvents.length > 0 && (
-        <>
+        <Band color={VIOLET} flip>
           <SectionTitle
             title="Eventos destacados"
             action="Ver todos"
             onAction={() => onSetTabFromHome("agenda")}
           />
-
-          <div className="no-scrollbar" style={styles.horizontalScroller}>
+          <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
             {homeEvents.map((e) => (
               <EventCarouselCard
                 key={e.id}
@@ -7770,99 +8063,77 @@ function HomeScreen({
                 onOpen={() => onOpenEvent(e.id)}
                 isFavorite={(id) => favorites.some((f) => f.id === id)}
                 toggleFavorite={toggleFavorite}
+                variant={homeEvents.length === 1 ? "full" : "compact"}
               />
             ))}
           </div>
-        </>
+        </Band>
       )}
 
-      <SectionTitle
-        title="Bodegas recomendadas"
-        action="Ver todas"
-        onAction={() => onSetTabFromHome("bodegas")}
-      />
-
-      <div className="no-scrollbar" style={styles.horizontalScroller}>
-        {sortWineriesByDistance(HOME_RECOMMENDED_WINERIES, userCoords).map((w) => {
-          const distanceText = distanceLabelFromCoords(w.addressCoordinates, userCoords, "");
-          const open = wineryOpenNow(w, new Date());
-          return (
-          <div key={w.id} style={styles.horizontalImageCard}>
-            <ImageCard
-              title={w.name}
-              subtitle={[w.city, REGION_META[w.region].title, distanceText]
-                .filter(Boolean)
-                .join(" · ")}
-              description={w.description}
-              feature={w.activity}
-              image={w.image}
-              badge={
-                open === null ? null : (
-                  <Badge kind={open ? "open" : "closed"} compact>
-                    {open ? "Abierta" : "Cerrada"}
-                  </Badge>
-                )
-              }
-              onFavorite={(e) => {
-                e.stopPropagation();
-                toggleFavorite({
-                  id: w.id,
-                  name: w.name,
-                  city: w.city,
-                  kind: "winery",
-                });
-              }}
-              favoriteActive={favorites.some((f) => f.id === w.id)}
-              onClick={() => onOpenWinery(w.id)}
-            />
-          </div>
-          );
-        })}
-      </div>
-
-      <SectionTitle
-        title="Vinotecas recomendadas"
-        action="Ver todas"
-        onAction={() => onSetTabFromHome("vinotecas")}
-      />
-
-      <div className="no-scrollbar" style={styles.horizontalScroller}>
-        {homeRecommendedShops(userCoords).map((s) => {
-          const open = shopOpenNow(s, new Date());
-          return (
-            <div key={s.id} style={styles.horizontalImageCard}>
+      <Band color={{ bg: theme.paper, word: theme.line, ink: theme.text }}>
+        <SectionTitle
+          title="Bodegas recomendadas"
+          action="Ver todas"
+          onAction={() => onSetTabFromHome("bodegas")}
+        />
+        <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
+          {sortWineriesByDistance(HOME_RECOMMENDED_WINERIES, userCoords).map((w) => {
+            const open = wineryOpenNow(w, new Date());
+            return (
               <ImageCard
+                key={w.id}
+                color={REGION_COLOR[w.region]}
+                title={w.name}
+                subtitle={[
+                  `${w.city}, ${REGION_META[w.region].title}`,
+                  distanceLabelFromCoords(w.addressCoordinates, userCoords, ""),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+                description={w.shortDescription}
+                status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
+                image={w.image}
+                onFavorite={() =>
+                  toggleFavorite({ id: w.id, name: w.name, city: w.city, kind: "winery" })
+                }
+                favoriteActive={favorites.some((f) => f.id === w.id)}
+                onClick={() => onOpenWinery(w.id)}
+              />
+            );
+          })}
+        </div>
+      </Band>
+
+      <Band color={GRAPE_COLORS["Cabernet Sauvignon"]} flip>
+        <SectionTitle
+          title="Vinotecas recomendadas"
+          action="Ver todas"
+          onAction={() => onSetTabFromHome("vinotecas")}
+        />
+        <div className="no-scrollbar" style={{ ...styles.horizontalScroller, marginTop: 18 }}>
+          {homeRecommendedShops(userCoords).map((s) => {
+            const open = shopOpenNow(s, new Date());
+            return (
+              <ImageCard
+                key={s.id}
+                color={shopColor(s)}
                 title={s.name}
                 subtitle={shopCitySubtitle(s, userCoords)}
                 description={SHOP_CARD_DESCRIPTIONS[s.name] ?? ""}
-                feature=""
+                status={open === null ? null : open ? "Abierta ahora" : "Cerrada ahora"}
                 image={shopHeaderImage(s.name)}
-                imageFit="contain"
+                logo
                 imageMark={<ShopNameMark name={s.name} fontSize={30} />}
-                badge={
-                  open === null ? null : (
-                    <Badge kind={open ? "open" : "closed"} compact>
-                      {open ? "Abierta" : "Cerrada"}
-                    </Badge>
-                  )
+                onFavorite={() =>
+                  toggleFavorite({ id: s.id, name: s.name, city: s.city, kind: "shop" })
                 }
-                onFavorite={(e) => {
-                  e.stopPropagation();
-                  toggleFavorite({
-                    id: s.id,
-                    name: s.name,
-                    city: s.city,
-                    kind: "shop",
-                  });
-                }}
                 favoriteActive={favorites.some((f) => f.id === s.id)}
                 onClick={() => onOpenShop(s.id)}
               />
-            </div>
-          );
-        })}
-      </div>
-      </div>
+            );
+          })}
+        </div>
+      </Band>
     </div>
   );
 }
@@ -7942,7 +8213,7 @@ function WineListScreen({
         {shownWines.map((wine) => (
           <WineGridCard
             key={wine.id}
-            color={wineColor(wine).bg}
+            color={wineColor(wine)}
               image={wine.image}
             title={wine.name}
             subtitle={varietalOrDefault(wine.varietal, "Vino")}
@@ -8022,7 +8293,7 @@ function SearchScreen({
                 {results.wines.map((wine) => (
                   <WineGridCard
                     key={wine.id}
-                    color={wineColor(wine).bg}
+                    color={wineColor(wine)}
               image={wine.image}
                     title={wine.name}
                     subtitle={varietalOrDefault(wine.varietal, "Vino")}
@@ -8040,6 +8311,7 @@ function SearchScreen({
                 {results.wineries.map((item) => (
                   <ResultRow
                     key={item.id}
+                    color={REGION_COLOR[item.region]}
                     title={item.name}
                     subtitle={`${item.city} · ${REGION_META[item.region].title}`}
                     onClick={() => onOpenWinery(item.id)}
@@ -8074,98 +8346,65 @@ function SearchScreen({
 }
 
 function ImageCard({
+  color,
   title,
   subtitle,
   description,
-  feature,
+  status,
   image,
-  badge,
+  logo = false,
+  imageMark,
   onFavorite,
   favoriteActive,
   onClick,
-  imageFit = "cover",
-  imageMark,
 }: {
+  color: WineColor;
   title: string;
   subtitle: string;
   description: string;
-  feature: string;
+  status: string | null;
   image: string | null;
-  badge: React.ReactNode;
-  onFavorite: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  favoriteActive: boolean;
-  onClick: () => void;
-  // "contain": logo entero sobre crema (vinotecas), sin la sombra de foto.
-  imageFit?: "cover" | "contain";
+  // Logo entero sobre blanco (vinotecas) en vez de foto a sangre.
+  logo?: boolean;
   // Sin imagen: se muestra centrado en el recuadro (p. ej. ShopNameMark).
   imageMark?: React.ReactNode;
+  onFavorite: () => void;
+  favoriteActive: boolean;
+  onClick: () => void;
 }) {
   return (
-    <div style={styles.imageCard} {...pressable(onClick)}>
+    <div
+      style={{ ...styles.imageCard, background: color.bg, color: color.ink }}
+      {...pressable(onClick)}
+    >
       <div
-        style={
-          imageFit === "contain"
-            ? {
-                ...styles.imageCardTop,
-                position: "relative",
-                ...(image ? { backgroundImage: `url('${image}')` } : {}),
-                backgroundSize: "contain",
-                backgroundOrigin: "content-box",
-                backgroundColor: theme.cream,
-                borderBottom: `1px solid ${theme.line}`,
-              }
-            : {
-                ...styles.imageCardTop,
-                // Sombra sutil solo arriba, para que el chip y el corazón se lean
-                // sobre fotos claras; el resto de la foto queda sin tapar.
-                backgroundImage: `linear-gradient(180deg, rgba(16,10,9,0.28) 0%, rgba(16,10,9,0) 45%), url('${image}')`,
-              }
-        }
+        style={{
+          ...styles.imageCardTop,
+          backgroundColor: "#fff",
+          backgroundSize: logo ? "contain" : "cover",
+          backgroundOrigin: logo ? "content-box" : "padding-box",
+          ...(image ? { backgroundImage: `url('${image}')` } : {}),
+        }}
       >
-        {!image && imageMark && (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 16,
-            }}
-          >
-            {imageMark}
-          </div>
-        )}
-        <div style={{ ...styles.rowBetweenTop, position: "relative" }}>
-          <div style={styles.rowGap8}>{badge}</div>
+        {!image && imageMark}
+      </div>
+      <div style={styles.imageCardBody}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+          <div style={{ ...styles.imageCardTitle, flex: 1 }}>{title}</div>
           <button
-            style={
-              imageFit === "contain"
-                ? {
-                    ...styles.iconGlassButton,
-                    // Sobre crema el corazón blanco no se ve: va oscuro.
-                    color: theme.text,
-                    border: `1px solid ${theme.line}`,
-                    background: "rgba(255,255,255,0.7)",
-                  }
-                : styles.iconGlassButton
-            }
+            style={{ ...styles.fichaIconButton, margin: "-12px -12px -8px 0", flexShrink: 0 }}
             aria-label={favoriteActive ? "Quitar de guardados" : "Guardar"}
-            onClick={onFavorite}
+            onClick={(e) => {
+              e.stopPropagation();
+              onFavorite();
+            }}
           >
             <HeartIcon active={favoriteActive} />
           </button>
         </div>
-      </div>
-
-      <div style={styles.imageCardBody}>
-        <div style={styles.imageCardTitle}>{title}</div>
-        <div style={styles.imageCardSub}>{subtitle}</div>
-        <div style={styles.placeText}>{description}</div>
-        <div style={styles.rowBetweenCenter}>
-          <div style={styles.featureText}>{feature}</div>
-          <ChevronRightIcon />
-        </div>
+        <div style={{ marginTop: 6, fontSize: 14 }}>{subtitle}</div>
+        <div style={{ marginTop: 10, fontSize: 15, lineHeight: 1.45 }}>{description}</div>
+        {status && <div style={{ marginTop: "auto", paddingTop: 14, fontSize: 14, fontWeight: 700 }}>{status}</div>}
       </div>
     </div>
   );
@@ -8189,6 +8428,14 @@ function RegionsScreen({
   useEffect(() => {
     if (showBackToHome) listRef.current?.scrollIntoView({ block: "start" });
   }, []);
+
+  // La región elegida, siempre a la vista en la fila de botones.
+  const chipsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = chipsRef.current;
+    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && chip) row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.clientWidth) / 2;
+  }, [activeRegion]);
 
   const openRegion = (region: RegionKey) => {
     setActiveRegion(region);
@@ -8227,8 +8474,9 @@ function RegionsScreen({
 
       <SectionTitle title={title} />
 
-      <div className="no-scrollbar" style={{ ...styles.chipsRow, margin: "0 -16px", padding: "0 16px" }}>
+      <div ref={chipsRef} className="no-scrollbar" style={{ ...styles.chipsRow, position: "relative", margin: "0 -16px", padding: "0 16px" }}>
         <button
+          aria-pressed={activeRegion === "todas"}
           style={activeRegion === "todas" ? styles.chipActive : styles.chip}
           onClick={() => setActiveRegion("todas")}
         >
@@ -8237,13 +8485,13 @@ function RegionsScreen({
         {JOURNEY.map((stop) => (
           <button
             key={stop.region}
+            aria-pressed={activeRegion === stop.region}
             style={
               activeRegion === stop.region
                 ? {
                     ...styles.chipActive,
                     background: stop.color,
                     color: stop.ink,
-                    border: `1px solid ${stop.color}`,
                   }
                 : styles.chip
             }
@@ -8263,33 +8511,14 @@ function RegionsScreen({
           </div>
         )}
         {wineries.map((w) => (
-          <div
+          <ColorRow
             key={w.id}
-            style={styles.resultRow}
-            {...pressable(() => onOpenWinery(w.id))}
-          >
-            <div
-              style={{
-                width: 92,
-                height: 78,
-                borderRadius: 18,
-                backgroundImage: `url('${w.image}')`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                flexShrink: 0,
-              }}
-            />
-
-            <div style={{ flex: 1 }}>
-              <div style={styles.itemTitle}>{w.name}</div>
-              <div style={styles.itemSub}>
-                {w.city} · {REGION_META[w.region].title}
-              </div>
-              <div style={styles.placeText}>{w.shortDescription}</div>
-            </div>
-
-            <ChevronRightIcon />
-          </div>
+            color={REGION_COLOR[w.region]}
+            image={w.image}
+            title={w.name}
+            subtitle={`${w.city}, ${REGION_META[w.region].title}`}
+            onClick={() => onOpenWinery(w.id)}
+          />
         ))}
       </div>
       </div>
@@ -8434,35 +8663,36 @@ function WineGridCard({
   title,
   subtitle,
   tag,
+  photo = false,
   onClick,
 }: {
   image: string;
-  // Fondo de la foto: el color de la uva (vinos, botella recortada).
-  color?: string;
+  color?: WineColor;
   title: string;
   subtitle: string;
   tag?: string;
+  // Foto a sangre (bodegas guardadas) en vez de botella recortada.
+  photo?: boolean;
   onClick?: () => void;
 }) {
   return (
-    <div style={styles.wineGridCard} {...pressable(onClick)}>
+    <div
+      style={{
+        ...styles.wineGridCard,
+        ...(color ? { background: color.bg, color: color.ink } : {}),
+      }}
+      {...pressable(onClick)}
+    >
       <div
         style={{
           ...styles.wineGridCardPhoto,
-          ...(color
-            ? { height: 168, padding: "14px 0 10px", backgroundOrigin: "content-box", backgroundColor: color }
-            : {}),
+          ...(photo ? { padding: 0, backgroundSize: "cover" } : {}),
           backgroundImage: `url('${image}')`,
         }}
       />
       <div style={styles.wineGridCardBody}>
         <div style={styles.wineGridCardTitle}>{title}</div>
-        <div style={styles.wineGridCardSubtitle}>{subtitle}</div>
-        {tag && (
-          <div style={{ marginTop: "auto", paddingTop: 6 }}>
-            <Badge kind="neutral">{tag}</Badge>
-          </div>
-        )}
+        <div style={styles.wineGridCardSubtitle}>{[subtitle, tag].filter(Boolean).join(" · ")}</div>
       </div>
     </div>
   );
@@ -8488,15 +8718,6 @@ function MapWineRow({ wine, onClick }: { wine: Wine; onClick: () => void }) {
   );
 }
 
-const GENERIC_VINOTECA_PHOTO =
-  "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?fm=jpg&q=70&w=1400&auto=format&fit=crop";
-
-function eventHeaderImage(place: string): string {
-  if (place.includes("Olivas y Sabores")) return oliviasYSaboresPhoto;
-  const winery = WINERIES.find((w) => w.name === place);
-  if (winery) return winery.image;
-  return GENERIC_VINOTECA_PHOTO;
-}
 
 const SHOP_HEADER_IMAGES: Record<string, string> = {
   "Vinoteca Olivas y Sabores": oliviasYSaboresPhoto,
@@ -8745,44 +8966,18 @@ function ShopListScreen({
       <SectionTitle title="Vinotecas de Río Negro" />
 
       <div style={styles.stack12}>
-        {shops.map((s) => {
-          const logo = shopHeaderImage(s.name);
-          return (
-            <div
-              key={s.id}
-              style={styles.resultRow}
-              onClick={() => onOpenShop(s.id)}
-            >
-              <div
-                style={{
-                  width: 92,
-                  height: 78,
-                  borderRadius: 18,
-                  ...(logo ? { backgroundImage: `url('${logo}')` } : {}),
-                  backgroundSize: "contain",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                  backgroundColor: theme.cream,
-                  border: `1px solid ${theme.line}`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
-              >
-                {!logo && <ShopNameMark name={s.name} fontSize={19} />}
-              </div>
-
-              <div style={{ flex: 1 }}>
-                <div style={styles.itemTitle}>{s.name}</div>
-                <div style={styles.itemSub}>{shopCitySubtitle(s, userCoords)}</div>
-                <div style={styles.placeText}>{SHOP_CARD_DESCRIPTIONS[s.name] ?? ""}</div>
-              </div>
-
-              <ChevronRightIcon />
-            </div>
-          );
-        })}
+        {shops.map((s) => (
+          <ColorRow
+            key={s.id}
+            color={shopColor(s)}
+            image={shopHeaderImage(s.name)}
+            fit="logo"
+            mark={<ShopNameMark name={s.name} fontSize={19} />}
+            title={s.name}
+            subtitle={shopCitySubtitle(s, userCoords)}
+            onClick={() => onOpenShop(s.id)}
+          />
+        ))}
       </div>
     </div>
   );
@@ -8839,22 +9034,8 @@ function AgendaScreen({
   }, [openEvent]);
 
   if (openEvent) {
-    const isFeaturedEvent = Boolean(FEATURED_EVENTS[openEvent.id]);
     return (
-      <Screen
-        ref={agendaScrollRef}
-        header={
-          !isFeaturedEvent ? (
-          <PhotoHeader
-            imageUrl={eventHeaderImage(openEvent.place)}
-            title={openEvent.title}
-            subtitle={`${openEvent.place} · ${openEvent.city}`}
-            onMenuClick={onMenuClick}
-            onProfile={onProfile}
-          />
-          ) : undefined
-        }
-      >
+      <Screen ref={agendaScrollRef}>
           <EventDetailScreen
             event={openEvent}
             onBack={() => setOpenEvent(null)}
@@ -8870,11 +9051,10 @@ function AgendaScreen({
       ref={agendaScrollRef}
       header={
       <PhotoHeader
-        imageUrl={agendaBrindisPhoto}
+        color={VIOLET}
+        wines={["v18", "v5"]}
         title="Agenda"
         subtitle="Eventos y degustaciones para vivir el vino en tu ciudad."
-        onMenuClick={onMenuClick}
-        onProfile={onProfile}
       />
       }
     >
@@ -8955,85 +9135,97 @@ function EventDetailScreen({
   toggleFavorite: (item: FavoriteItem) => void;
   isFavorite: (id: string) => boolean;
 }) {
-  const featured = FEATURED_EVENTS[event.id];
-
-  if (featured) {
-    return (
-      <div style={styles.stack22}>
-        <button style={styles.backButton} onClick={onBack}>
-          <ArrowLeftIcon /> Volver
-        </button>
-
-        <div
-          style={{ marginLeft: -16, marginRight: -16, position: "relative" }}
-        >
-          <img
-            src={featured.ficha}
-            alt={`Ficha de ${event.title}`}
-            style={{ width: "100%", display: "block" }}
-          />
-          <button
-            style={styles.shopCardHeartButton}
-            onClick={() =>
-              toggleFavorite({
-                id: event.id,
-                name: event.title,
-                kind: "event",
-              })
-            }
-          >
-            <HeartIcon active={isFavorite(event.id)} />
-          </button>
-        </div>
-
-        <button
-          style={{ ...styles.primaryButton, width: "100%" }}
-          onClick={() => featured.onButtonClick(event)}
-        >
-          {featured.buttonLabel}
-        </button>
-      </div>
-    );
-  }
-
-  const eventAddress = addressForPlace(event.place);
+  const extra = FEATURED_EVENTS[event.id];
+  const wines = winesById(extra?.wines ?? []);
+  const address = addressForPlace(event.place);
+  const action =
+    extra ??
+    (address ? { buttonLabel: "Cómo llegar", onButtonClick: () => openInMaps(address) } : null);
 
   return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-
-      <div style={styles.card}>
-        <div style={styles.detailTitle}>{event.title}</div>
-        {event.organizer && (
-          <div style={{ ...styles.itemSub, marginTop: 6 }}>
-            Organiza: {event.organizer}
+    <div style={styles.ficha}>
+      <PlaceHero
+        color={eventColor(event)}
+        title={event.title}
+        subtitle={extra?.tagline ?? `${event.place}, ${event.city}`}
+        onBack={onBack}
+        favorite={{
+          active: isFavorite(event.id),
+          onToggle: () => toggleFavorite({ id: event.id, name: event.title, kind: "event" }),
+        }}
+      >
+        {wines.length > 0 && (
+          <div aria-hidden="true" style={{ ...styles.posterBottles, height: 210 }}>
+            {wines.map((w) => (
+              <img key={w.id} src={w.image} alt="" style={styles.posterBottle} />
+            ))}
           </div>
         )}
-        <div style={styles.itemSub}>
-          {event.place} · {event.city}
-        </div>
+      </PlaceHero>
 
-        <div style={styles.grid2}>
-          <InfoBox label="Horario" value={event.when} />
-          <InfoBox label="Beneficio" value={event.benefit} />
-        </div>
-
-        <div style={styles.placeText}>
-          Una experiencia única para descubrir los mejores vinos de Río Negro.
-        </div>
-
-        {eventAddress && (
-          <button
-            style={{ ...styles.primaryButton, width: "100%" }}
-            onClick={() => openInMaps(eventAddress)}
-          >
-            Quiero ir →
+      <div style={{ ...styles.fichaSheet, gap: 28 }}>
+        <Facts
+          items={[
+            ["Fecha", extra?.date ?? event.when],
+            ["Lugar", extra?.place ?? `${event.place}, ${event.city}`],
+            ["Tipo de evento", extra?.type],
+            ["Beneficio", !isPlaceholderText(event.benefit) && event.benefit],
+            ["Organiza", event.organizer],
+          ]}
+        />
+        {action && (
+          <button style={{ ...styles.primaryButton, width: "100%", marginTop: 0 }} onClick={() => action.onButtonClick(event)}>
+            {action.buttonLabel}
           </button>
+        )}
+        {extra && (
+          <div style={styles.stack12}>
+            {extra.about.map((p) => (
+              <p key={p} style={styles.fichaText}>
+                {p}
+              </p>
+            ))}
+          </div>
+        )}
+        {wines.length > 0 && (
+          <Block title="Qué vas a probar">
+            <div style={styles.stack12}>
+              {wines.map((w) => (
+                <ExperienceWineRow key={w.id} wine={w} />
+              ))}
+            </div>
+          </Block>
         )}
       </div>
     </div>
+  );
+}
+
+// Un vino dentro de una caja o un evento, con el color de su región.
+function ExperienceWineRow({ wine, onClick }: { wine: Wine; onClick?: () => void }) {
+  const winery = WINERIES.find((w) => w.name === wine.winery);
+  const region = winery ? REGION_META[winery.region].title : "";
+  const color = winery ? REGION_COLOR[winery.region] : wineColor(wine);
+  if (!onClick) {
+    return (
+      <div style={{ ...styles.colorRow, cursor: "default", background: color.bg, color: color.ink }}>
+        <img src={wine.image} alt="" loading="lazy" style={styles.rowBottle} />
+        <div>
+          <div style={styles.colorRowTitle}>{wine.name}</div>
+          <div style={{ marginTop: 4, fontSize: 14 }}>{[wine.winery, region].filter(Boolean).join(", ")}</div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <ColorRow
+      color={color}
+      image={wine.image}
+      fit="bottle"
+      title={wine.name}
+      subtitle={[wine.winery, region].filter(Boolean).join(", ")}
+      onClick={onClick}
+    />
   );
 }
 
@@ -9103,7 +9295,7 @@ function ProfileScreen({
                 style={{ ...styles.horizontalCard, width: 245, flexShrink: 0 }}
               >
                 <WineGridCard
-                  color={wineColor(wine).bg}
+                  color={wineColor(wine)}
               image={wine.image}
                   title={wine.name}
                   subtitle={varietalOrDefault(wine.varietal, "Vino")}
@@ -9125,6 +9317,8 @@ function ProfileScreen({
                 style={{ ...styles.horizontalCard, width: 245, flexShrink: 0 }}
               >
                 <WineGridCard
+                  photo
+                  color={REGION_COLOR[winery.region]}
                   image={winery.image}
                   title={winery.name}
                   subtitle={`${winery.city} · ${REGION_META[winery.region].title}`}
@@ -9397,7 +9591,7 @@ function WineDetail({
           {similar.map((w) => (
             <WineGridCard
               key={w.id}
-              color={wineColor(w).bg}
+              color={wineColor(w)}
               image={w.image}
               title={w.name}
               subtitle={varietalOrDefault(w.varietal, "Vino")}
@@ -9434,23 +9628,6 @@ function WineryOriginBlock({
   );
 }
 
-function IconStat({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div style={styles.iconStat}>
-      <div style={styles.iconStatIcon}>{icon}</div>
-      <div style={styles.iconStatLabel}>{label}</div>
-      <div style={styles.iconStatValue}>{value}</div>
-    </div>
-  );
-}
 
 function WineryDetail({
   winery,
@@ -9476,100 +9653,110 @@ function WineryDetail({
     : winery.address
     ? `${winery.address}, ${winery.city}`
     : `${winery.name}, ${winery.city}, Río Negro`;
-
-  const ficha = WINERY_FICHA_BY_ID[winery.id];
+  const about = WINERY_ABOUT[winery.id] ?? [winery.description];
+  const grapes = Array.from(
+    new Set(
+      winery.wines
+        .map((name) => WINES.find((w) => w.name === name))
+        .map((w) => (w ? varietalChip(w) : null))
+        .filter((g): g is string => g !== null)
+    )
+  );
+  const visits = wineryVisits(winery);
+  const hours = wineryHours(winery);
 
   return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-
-      {ficha && (
-        <div
-          style={{ marginLeft: -16, marginRight: -16, position: "relative" }}
-        >
-          <img
-            src={ficha}
-            alt={`Ficha de ${winery.name}`}
-            style={{ width: "100%", display: "block" }}
-          />
-          <button
-            style={styles.shopCardHeartButton}
-            onClick={() =>
-              toggleFavorite({
-                id: winery.id,
-                name: winery.name,
-                city: winery.city,
-                kind: "winery",
-              })
-            }
-          >
-            <HeartIcon active={isFavorite(winery.id)} />
-          </button>
-        </div>
-      )}
-
-      <button
-        style={{ ...styles.primaryButton, width: "100%" }}
-        onClick={() => openInMaps(directionsQuery)}
+    <div style={styles.ficha}>
+      <PlaceHero
+        color={REGION_COLOR[winery.region]}
+        title={winery.name}
+        subtitle={`${winery.city}, ${REGION_META[winery.region].title}`}
+        onBack={onBack}
+        favorite={{
+          active: isFavorite(winery.id),
+          onToggle: () =>
+            toggleFavorite({ id: winery.id, name: winery.name, city: winery.city, kind: "winery" }),
+        }}
       >
-        Cómo llegar
-      </button>
+        <div style={{ ...styles.placePhoto, backgroundImage: `url('${winery.image}')` }} />
+      </PlaceHero>
 
-      <div>
-        <SectionTitle title="Sus vinos" />
-        <div style={styles.wineCardGrid}>
-          {winery.wines.map((w) => {
-            const wineData = WINES.find((x) => x.name === w);
-            return (
-              <WineGridCard
-                key={w}
-                color={wineData ? wineColor(wineData).bg : undefined}
-                image={wineData?.image || ""}
-                title={w}
-                subtitle={varietalOrDefault(wineData?.varietal, "Vino")}
-                onClick={() => onOpenWine(w)}
-              />
-            );
-          })}
+      <div style={{ ...styles.fichaSheet, gap: 28 }}>
+        <div style={styles.stack12}>
+          {about.map((p) => (
+            <p key={p} style={styles.fichaText}>
+              {p}
+            </p>
+          ))}
         </div>
-      </div>
+        <Facts
+          items={[
+            ["Visitas", visits],
+            ["Horario", hours !== visits && hours],
+            ["Uvas", grapes.length > 5 ? `${grapes.slice(0, 5).join(", ")} y más` : grapes.join(", ")],
+            ["Dirección", winery.address ?? `${winery.city}, Río Negro`],
+          ]}
+        />
+        <button style={{ ...styles.primaryButton, width: "100%", marginTop: 0 }} onClick={() => openInMaps(directionsQuery)}>
+          Cómo llegar
+        </button>
 
-      <Block title="Dónde conseguir sus vinos">
-        {winery.shops.length > 0 ? (
+        {winery.wines.length > 0 && (
           <div style={styles.stack12}>
-            {sortByUserDistance(
-              winery.shops.map((name) => ({
-                name,
-                shop: SHOPS.find((x) => x.name === name),
-              })),
-              (x) => x.shop?.coordinates,
-              userCoords
-            ).map(({ name, shop }) => {
-              const distanceText = shop
-                ? distanceLabelFromCoords(shop.coordinates, userCoords, "")
-                : "";
-              return (
-                <ResultRow
-                  key={name}
-                  title={name}
-                  subtitle={
-                    shop
-                      ? `${
-                          isPlaceholderText(shop.address) ? "" : `${shop.address}, `
-                        }${shop.city}${distanceText ? ` · ${distanceText}` : ""}`
-                      : ""
-                  }
-                  onClick={() => onOpenShop(name)}
-                />
-              );
-            })}
+            <SectionTitle title="Sus vinos" />
+            <div style={styles.wineCardGrid}>
+              {winery.wines.map((w) => {
+                const wineData = WINES.find((x) => x.name === w);
+                return (
+                  <WineGridCard
+                    key={w}
+                    color={wineData ? wineColor(wineData) : undefined}
+                    image={wineData?.image || ""}
+                    title={w}
+                    subtitle={varietalOrDefault(wineData?.varietal, "Vino")}
+                    onClick={() => onOpenWine(w)}
+                  />
+                );
+              })}
+            </div>
           </div>
-        ) : (
-          <div style={styles.placeText}>Sin distribución confirmada</div>
         )}
-      </Block>
+
+        <Block title="Dónde conseguir sus vinos">
+          {winery.shops.length > 0 ? (
+            <div style={styles.stack12}>
+              {sortByUserDistance(
+                winery.shops.map((name) => ({
+                  name,
+                  shop: SHOPS.find((x) => x.name === name),
+                })),
+                (x) => x.shop?.coordinates,
+                userCoords
+              ).map(({ name, shop }) => {
+                const distanceText = shop
+                  ? distanceLabelFromCoords(shop.coordinates, userCoords, "")
+                  : "";
+                return (
+                  <ResultRow
+                    key={name}
+                    title={name}
+                    subtitle={
+                      shop
+                        ? `${
+                            isPlaceholderText(shop.address) ? "" : `${shop.address}, `
+                          }${shop.city}${distanceText ? ` · ${distanceText}` : ""}`
+                        : ""
+                    }
+                    onClick={() => onOpenShop(name)}
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            <div style={styles.placeText}>Sin distribución confirmada</div>
+          )}
+        </Block>
+      </div>
     </div>
   );
 }
@@ -9590,125 +9777,69 @@ function ShopDetail({
   userCoords: Coords | null;
 }) {
   // Los campos con texto de relleno ("a confirmar", "pendiente…") no se
-  // muestran; el chip Abierta/Cerrada sale del horario real (null = no se sabe).
+  // muestran; Abierta/Cerrada sale del horario real (null = no se sabe).
   const open = shopOpenNow(shop, new Date());
-  const hasBenefit = !isPlaceholderText(shop.benefit);
   const description = isPlaceholderText(shop.description)
     ? SHOP_CARD_DESCRIPTIONS[shop.name] ?? ""
     : shop.description;
-  const infoBoxes = [
-    !isPlaceholderText(shop.hours) && { label: "Horario", value: shop.hours },
-    hasBenefit && { label: "Beneficio", value: shop.benefit },
-  ].filter((b): b is { label: string; value: string } => Boolean(b));
-  const shopLogo = shopHeaderImage(shop.name);
+  const logo = shopHeaderImage(shop.name);
+  const distanceText = distanceLabelFromCoords(shop.coordinates, userCoords, "");
 
   return (
-    <div style={styles.stack22}>
-      <div style={styles.rowBetweenCenter}>
-        <button style={styles.backButton} onClick={onBack}>
-          <ArrowLeftIcon /> Volver
-        </button>
+    <div style={styles.ficha}>
+      <PlaceHero
+        color={shopColor(shop)}
+        title={shop.name}
+        subtitle={distanceText ? `${shop.city} · ${distanceText}` : shop.city}
+        onBack={onBack}
+        favorite={{
+          active: isFavorite(shop.id),
+          onToggle: () =>
+            toggleFavorite({ id: shop.id, name: shop.name, city: shop.city, kind: "shop" }),
+        }}
+      >
+        {logo && (
+          <div style={{ ...styles.placePhoto, ...styles.placeLogo, backgroundImage: `url('${logo}')` }} />
+        )}
+      </PlaceHero>
+
+      <div style={{ ...styles.fichaSheet, gap: 28 }}>
+        {description && <p style={styles.fichaText}>{description}</p>}
+        <Facts
+          items={[
+            ["Ahora", open !== null && (open ? "Abierta" : "Cerrada")],
+            ["Horario", !isPlaceholderText(shop.hours) && shop.hours],
+            ["Dirección", !isPlaceholderText(shop.address) && shop.address],
+            ["Beneficio", !isPlaceholderText(shop.benefit) && shop.benefit],
+          ]}
+        />
         <button
-          style={{ ...styles.secondaryButton, marginTop: 0 }}
+          style={{ ...styles.primaryButton, width: "100%", marginTop: 0 }}
           onClick={() =>
-            toggleFavorite({
-              id: shop.id,
-              name: shop.name,
-              city: shop.city,
-              kind: "shop",
-            })
+            openInMaps(shop.coordinates ? shop.coordinates : `${shop.address}, ${shop.city}`)
           }
         >
-          <HeartIcon active={isFavorite(shop.id)} />{" "}
-          {isFavorite(shop.id) ? "Guardado" : "Guardar"}
+          Cómo llegar
         </button>
-      </div>
 
-      <div style={styles.detailImageCard}>
-        <div
-          style={{
-            ...styles.shopLogoPanel,
-            ...(shopLogo ? { backgroundImage: `url('${shopLogo}')` } : {}),
-          }}
-        >
-          {!shopLogo && <ShopNameMark name={shop.name} fontSize={36} />}
-        </div>
-
-        <div style={styles.imageCardBody}>
-          <div style={styles.sectionTitle}>{shop.name}</div>
-          <div style={styles.itemSub}>
-            {(() => {
-              const distanceText = distanceLabelFromCoords(shop.coordinates, userCoords, "");
-              return distanceText ? `${shop.city} · ${distanceText}` : shop.city;
-            })()}
+        <Block title="Vinos disponibles">
+          <div style={styles.wineCardGrid}>
+            {shop.wines.map((w) => {
+              const wineData = WINES.find((x) => x.name === w);
+              return (
+                <WineGridCard
+                  key={w}
+                  color={wineData ? wineColor(wineData) : undefined}
+                  image={wineData?.image || ""}
+                  title={w}
+                  subtitle={wineData?.varietal || ""}
+                  onClick={() => onOpenWine(w)}
+                />
+              );
+            })}
           </div>
-
-          {(open !== null || hasBenefit) && (
-            <div style={{ ...styles.rowGap8, marginTop: 10 }}>
-              {open !== null && (
-                <Badge kind={open ? "open" : "closed"}>
-                  {open ? "Abierta ahora" : "Cerrada ahora"}
-                </Badge>
-              )}
-              {hasBenefit && <Badge kind="benefit">{shop.benefit}</Badge>}
-            </div>
-          )}
-
-          {description && <div style={styles.placeText}>{description}</div>}
-
-          {infoBoxes.length > 0 && (
-            <div
-              style={
-                infoBoxes.length === 1
-                  ? { ...styles.grid2, gridTemplateColumns: "1fr" }
-                  : styles.grid2
-              }
-            >
-              {infoBoxes.map((b) => (
-                <InfoBox key={b.label} label={b.label} value={b.value} />
-              ))}
-            </div>
-          )}
-
-          <div style={styles.rowGap10Wrap}>
-            <button
-              style={{ ...styles.primaryButton, flex: 1 }}
-              onClick={() =>
-                openInMaps(
-                  shop.coordinates
-                    ? shop.coordinates
-                    : `${shop.address}, ${shop.city}`
-                )
-              }
-            >
-              Cómo llegar
-            </button>
-            {hasBenefit && (
-              <button style={{ ...styles.secondaryButton, flex: 1 }}>
-                Usar beneficio
-              </button>
-            )}
-          </div>
-        </div>
+        </Block>
       </div>
-
-      <Block title="Vinos disponibles">
-        <div style={styles.wineCardGrid}>
-          {shop.wines.map((w) => {
-            const wineData = WINES.find((x) => x.name === w);
-            return (
-              <WineGridCard
-                key={w}
-                color={wineData ? wineColor(wineData).bg : undefined}
-                image={wineData?.image || ""}
-                title={w}
-                subtitle={wineData?.varietal || ""}
-                onClick={() => onOpenWine(w)}
-              />
-            );
-          })}
-        </div>
-      </Block>
     </div>
   );
 }
@@ -9791,73 +9922,30 @@ function SectionTitle({
 function ResultRow({
   title,
   subtitle,
-  tag,
+  color,
   onClick,
 }: {
   title: string;
   subtitle: string;
-  tag?: string;
+  color?: WineColor;
   onClick?: () => void;
 }) {
   return (
-    <div style={styles.resultRow} {...pressable(onClick)}>
+    <div
+      style={{ ...styles.resultRow, ...(color ? { background: color.bg, color: color.ink } : {}) }}
+      {...pressable(onClick)}
+    >
       <div style={{ flex: 1 }}>
-        <div style={styles.itemTitle}>{title}</div>
-        <div style={styles.itemSub}>{subtitle}</div>
-        {tag ? (
-          <div style={{ marginTop: 8 }}>
-            <Badge kind="neutral">{tag}</Badge>
-          </div>
-        ) : null}
+        <div style={{ ...styles.itemTitle, color: "inherit" }}>{title}</div>
+        <div style={{ marginTop: 4, fontSize: 14 }}>{subtitle}</div>
       </div>
       <ChevronRightIcon />
     </div>
   );
 }
 
-function Badge({
-  children,
-  kind,
-  compact = false,
-}: {
-  children: React.ReactNode;
-  kind: "neutral" | "open" | "closed" | "benefit";
-  // Versión más chica (ej. sobre la foto de "Bodegas recomendadas").
-  compact?: boolean;
-}) {
-  const style =
-    kind === "open"
-      ? styles.badgeOpen
-      : kind === "closed"
-      ? styles.badgeClosed
-      : kind === "benefit"
-      ? styles.badgeBenefit
-      : styles.badgeNeutral;
 
-  return (
-    <span style={compact ? { ...style, ...styles.badgeCompact } : style}>
-      {children}
-    </span>
-  );
-}
 
-function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <div style={styles.metricBox}>
-      <div style={styles.metricLabel}>{label}</div>
-      <div style={styles.metricValue}>{value}</div>
-    </div>
-  );
-}
-
-function InfoBox({ label, value }: { label: string; value: string }) {
-  return (
-    <div style={styles.infoBox}>
-      <div style={styles.infoLabel}>{label}</div>
-      <div style={styles.infoValue}>{value}</div>
-    </div>
-  );
-}
 
 function svgBase(path: React.ReactNode, props?: React.SVGProps<SVGSVGElement>) {
   return (
@@ -9877,15 +9965,6 @@ function svgBase(path: React.ReactNode, props?: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-function MenuIcon() {
-  return svgBase(
-    <>
-      <path d="M4 7h16" />
-      <path d="M4 12h16" />
-      <path d="M4 17h16" />
-    </>
-  );
-}
 
 function PersonIcon() {
   return svgBase(
@@ -9905,15 +9984,6 @@ function HomeIcon() {
   );
 }
 
-function MapIcon() {
-  return svgBase(
-    <>
-      <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
-      <path d="M9 4v14" />
-      <path d="M15 6v14" />
-    </>
-  );
-}
 
 function SearchIcon() {
   return svgBase(
@@ -9958,17 +10028,6 @@ function WineIcon({
   );
 }
 
-function SparklesIcon({ white = false }: { white?: boolean }) {
-  return (
-    <span style={{ color: white ? "#fff" : "currentColor" }}>
-      {svgBase(
-        <>
-          <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z" />
-        </>
-      )}
-    </span>
-  );
-}
 
 function CheckIcon({
   white = false,
@@ -10070,58 +10129,50 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
   );
 }
 
-function AgingIcon() {
-  return svgBase(
-    <>
-      <path d="M12 3c-3 2.5-4.5 5.7-4.5 9s1.5 6.5 4.5 9c3-2.5 4.5-5.7 4.5-9s-1.5-6.5-4.5-9z" />
-      <path d="M7.5 9h9" />
-      <path d="M7.5 15h9" />
-    </>,
-    { width: 26, height: 26 }
-  );
-}
 
-function ServingTempIcon() {
-  return svgBase(
-    <>
-      <path d="M12 3a2 2 0 0 0-2 2v9.5a4 4 0 1 0 4 0V5a2 2 0 0 0-2-2z" />
-      <path d="M12 14V7" />
-    </>,
-    { width: 26, height: 26 }
-  );
-}
 
-function TastingEyeIcon() {
-  return svgBase(
-    <>
-      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" />
-      <circle cx="12" cy="12" r="2.6" />
-    </>,
-    { width: 26, height: 26 }
-  );
-}
 
-function TastingNoseIcon() {
-  return svgBase(
-    <>
-      <path d="M12 3v10a3 3 0 0 0 3 3" />
-      <path d="M7 16a5 5 0 0 0 10 0" />
-    </>,
-    { width: 26, height: 26 }
-  );
-}
 
-function TastingMouthIcon() {
-  return svgBase(
-    <>
-      <path d="M4 12c3-2 6-2.6 8-2.6s5 0.6 8 2.6" />
-      <path d="M4 12c3 2 6 2.6 8 2.6s5-0.6 8-2.6" />
-    </>,
-    { width: 26, height: 26 }
-  );
-}
 
 const styles: Record<string, React.CSSProperties> = {
+  heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
+  band: { position: "relative", zIndex: 6, padding: "24px 16px 68px" },
+  bandHill: { position: "absolute", left: 0, bottom: "100%", marginBottom: -1, width: "100%", height: 44, display: "block" },
+  bandText: { textWrap: "balance", margin: "8px 0 18px", fontSize: 16, lineHeight: 1.4 },
+  poster: { position: "relative", overflow: "hidden", borderRadius: 24, padding: "20px 20px 0", minHeight: 170, display: "flex", flexDirection: "column", alignItems: "flex-start" },
+  posterEyebrow: { fontSize: 15, fontWeight: 600, paddingRight: 44 },
+  posterTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 32, lineHeight: 1, letterSpacing: "-0.035em", marginTop: 8, paddingRight: 32 },
+  posterText: { marginTop: 10, fontSize: 15, lineHeight: 1.45, maxWidth: 300 },
+  posterPill: { marginTop: 14, borderRadius: 999, padding: "8px 14px", fontSize: 14, fontWeight: 700 },
+  posterBottles: { alignSelf: "stretch", display: "flex", justifyContent: "center", gap: 6, height: 176, marginTop: 20, overflow: "hidden" },
+  posterBottle: { height: 250, flex: "0 1 auto", minWidth: 0, objectFit: "contain", objectPosition: "top", filter: "drop-shadow(0 10px 8px rgba(0,0,0,0.25))" },
+  eventCardCompact: { flex: "0 0 300px", scrollSnapAlign: "start", display: "grid" },
+  colorRow: { borderRadius: 22, padding: 12, display: "flex", alignItems: "center", gap: 14, cursor: "pointer" },
+  colorRowImage: { width: 104, height: 96, borderRadius: 14, flexShrink: 0, backgroundPosition: "center", backgroundRepeat: "no-repeat", display: "grid", placeItems: "center" },
+  colorRowTitle: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 20, lineHeight: 1.08, letterSpacing: "-0.02em" },
+  rowBottle: { width: 60, height: 104, objectFit: "contain", flexShrink: 0 },
+  placeHero: { position: "relative", overflow: "hidden", padding: "calc(8px + env(safe-area-inset-top)) 16px 52px" },
+  placeTitle: { fontFamily: BRAND_FONT, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 0.98, margin: "10px 0 0", overflowWrap: "break-word", textWrap: "balance" },
+  placePhoto: { marginTop: 22, aspectRatio: "2 / 1", borderRadius: 20, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#fff" },
+  placeLogo: { backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundOrigin: "content-box", padding: 20 },
+  colorHeader: { position: "relative", flexShrink: 0, overflow: "hidden", minHeight: 210, padding: "calc(26px + env(safe-area-inset-top)) 16px 52px" },
+  colorHeaderTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 42, lineHeight: 0.98, letterSpacing: "-0.04em", margin: 0, maxWidth: "62%" },
+  colorHeaderSubtitle: { position: "relative", margin: "12px 0 0", fontSize: 16, lineHeight: 1.4, maxWidth: "56%" },
+  colorHeaderBottles: { position: "absolute", inset: 0 },
+  colorHeaderBottle: { position: "absolute", height: 330, filter: "drop-shadow(0 14px 12px rgba(0,0,0,0.28))" },
+  mapChips: { display: "flex", gap: 8, overflowX: "auto", margin: "0 -16px 14px", padding: "0 16px" },
+  mapChip: { flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 8, height: 44, borderRadius: 999, border: 0, padding: "0 16px", background: "#fff", color: theme.text, fontSize: 15, fontWeight: 600, cursor: "pointer" },
+  mapChipDot: { width: 12, height: 12, borderRadius: "50%" },
+  mapCanvas: { position: "relative", height: 400, borderRadius: 24, overflow: "hidden", isolation: "isolate", background: PEACH.bg },
+  mapFull: { position: "absolute", inset: 0, zIndex: 50, background: PEACH.bg, color: PEACH.ink, display: "flex", flexDirection: "column" },
+  mapFullBar: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "calc(14px + env(safe-area-inset-top)) 16px 14px" },
+  mapFullTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 26, letterSpacing: "-0.03em" },
+  mapFullCanvas: { position: "relative", flex: 1, minHeight: 0, overflow: "hidden", isolation: "isolate" },
+  mapClose: { height: 44, borderRadius: 999, border: 0, padding: "0 18px", background: DARK_INK, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" },
+  mapExpand: { position: "absolute", top: 10, left: 10, zIndex: 1000, height: 44, borderRadius: 999, border: 0, padding: "0 16px", background: DARK_INK, color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" },
+  mapCard: { position: "absolute", left: 10, right: 10, bottom: 24, zIndex: 1000, borderRadius: 20, padding: 12 },
+  mapCardImage: { width: 76, height: 76, borderRadius: 14, flexShrink: 0, backgroundColor: "#fff", backgroundPosition: "center", backgroundRepeat: "no-repeat" },
+  mapCardButton: { flex: 1, height: 48, border: 0, borderRadius: 999, fontSize: 15, fontWeight: 700, cursor: "pointer" },
   header: {
     padding: "24px 16px 0 16px",
     position: "relative",
@@ -10220,7 +10271,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 10,
     padding: 16,
     borderRadius: 20,
-    border: `1px solid ${theme.line}`,
+    border: 0,
     background: "#fff",
     boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
     cursor: "pointer",
@@ -10297,24 +10348,13 @@ const styles: Record<string, React.CSSProperties> = {
     scrollPaddingLeft: 16,
     scrollSnapType: "x proximity",
   },
-  eventCardFull: {
-    flex: "0 0 100%",
-    scrollSnapAlign: "start",
-    position: "relative",
-    cursor: "pointer",
-  },
+  eventCardFull: { flex: "0 0 100%", scrollSnapAlign: "start", display: "grid" },
   shopWineGrid: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
     gap: 12,
   },
-  shopWineCard: {
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 20,
-    padding: 12,
-    cursor: "pointer",
-  },
+  shopWineCard: { borderRadius: 20, padding: 14, cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "space-between" },
   shopWineThumb: {
     position: "relative",
     height: 110,
@@ -10340,37 +10380,10 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
     boxShadow: "0 4px 10px rgba(0,0,0,0.12)",
   },
-  shopWineName: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    fontWeight: 700,
-    fontSize: 15,
-    color: theme.text,
-    lineHeight: 1.2,
-  },
-  shopWineWinery: {
-    marginTop: 4,
-    fontSize: 13,
-    color: theme.subtext,
-  },
-  shopWinePrice: {
-    marginTop: 10,
-    fontWeight: 800,
-    fontSize: 14,
-    color: theme.text,
-  },
-  addToCartButton: {
-    width: 32,
-    height: 32,
-    borderRadius: "50%",
-    border: 0,
-    background: theme.wine,
-    color: "#fff",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    cursor: "pointer",
-    marginTop: 10,
-  },
+  shopWineName: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 16, lineHeight: 1.15, marginTop: 6 },
+  shopWineWinery: { marginTop: 4, fontSize: 13, marginBottom: "auto" },
+  shopWinePrice: { marginTop: 10, fontWeight: 800, fontSize: 16 },
+  addToCartButton: { width: 44, height: 44, borderRadius: "50%", border: 0, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", marginTop: 10 },
   cartBar: {
     margin: "0 14px 10px 14px",
     background: theme.text,
@@ -10412,15 +10425,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 800,
     fontSize: 15,
   },
-  cartItemRow: {
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 22,
-    padding: 14,
-    display: "flex",
-    alignItems: "center",
-    gap: 12,
-  },
+  cartItemRow: { background: theme.card, borderRadius: 20, padding: 14, display: "flex", alignItems: "center", gap: 12 },
   cartQuantityRow: {
     marginTop: 8,
     display: "flex",
@@ -10545,34 +10550,9 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     gap: 12,
   },
-  chipsRow: {
-    display: "flex",
-    gap: 8,
-    overflowX: "auto",
-    paddingBottom: 2,
-  },
-  chip: {
-    borderRadius: 999,
-    padding: "12px 16px",
-    fontSize: 13,
-    fontWeight: 700,
-    border: `1px solid ${theme.line}`,
-    background: theme.paper,
-    color: theme.subtext,
-    cursor: "pointer",
-    whiteSpace: "nowrap",
-  },
-  chipActive: {
-    borderRadius: 999,
-    padding: "12px 16px",
-    fontSize: 13,
-    fontWeight: 700,
-    border: `1px solid ${theme.wine}`,
-    background: theme.wine,
-    color: "#fff",
-    cursor: "pointer",
-    whiteSpace: "nowrap",
-  },
+  chipsRow: { display: "flex", gap: 8, overflowX: "auto", margin: "0 -16px", padding: "0 16px 2px" },
+  chip: { borderRadius: 999, padding: "13px 17px", fontSize: 14, fontWeight: 700, border: 0, background: theme.card, color: theme.text, cursor: "pointer", whiteSpace: "nowrap" },
+  chipActive: { borderRadius: 999, padding: "13px 17px", fontSize: 14, fontWeight: 700, border: 0, background: theme.wine, color: "#fff", cursor: "pointer", whiteSpace: "nowrap" },
   homePhoto: {
     position: "relative",
     width: "100%",
@@ -10658,13 +10638,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     flexDirection: "column",
   },
-  gradientCard: {
-    borderRadius: 16,
-    padding: 20,
-    color: "#fff",
-    background: `linear-gradient(135deg, ${theme.text} 0%, #17303f 55%, ${theme.river} 100%)`,
-    boxShadow: "0 20px 40px rgba(10, 20, 30, 0.18)",
-  },
+  gradientCard: { borderRadius: 24, padding: 22, color: "#fff", background: VIOLET.bg },
   locationStatusRow: {
     display: "flex",
     alignItems: "center",
@@ -10730,16 +10704,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 13,
     color: theme.subtext,
   },
-  primaryButton: {
-    marginTop: 14,
-    borderRadius: 999,
-    padding: "12px 18px",
-    border: `1px solid ${theme.wineDark}`,
-    background: theme.wineDark,
-    color: "#fff",
-    fontWeight: 700,
-    cursor: "pointer",
-  },
+  primaryButton: { marginTop: 14, borderRadius: 999, padding: "16px 20px", border: 0, background: DARK_INK, color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer" },
   secondaryButton: {
     marginTop: 14,
     borderRadius: 999,
@@ -10764,19 +10729,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     cursor: "pointer",
   },
-  backButton: {
-    borderRadius: 999,
-    padding: "12px 18px",
-    border: `1px solid ${theme.line}`,
-    background: theme.paper,
-    color: theme.text,
-    fontWeight: 700,
-    cursor: "pointer",
-    display: "inline-flex",
-    justifySelf: "start",
-    alignItems: "center",
-    gap: 8,
-  },
+  backButton: { borderRadius: 999, padding: "13px 18px", border: 0, background: theme.card, color: theme.text, fontWeight: 700, cursor: "pointer", display: "inline-flex", justifySelf: "start", alignItems: "center", gap: 8 },
   grid2: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
@@ -10787,32 +10740,9 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: "1fr 1fr 1fr",
     gap: 10,
   },
-  card: {
-    background: `linear-gradient(135deg, ${theme.card}, #f9f3ee)`,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 16,
-    padding: 16,
-  },
-  sectionTitle: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    fontSize: 21,
-    lineHeight: 1.2,
-    fontWeight: 700,
-    color: theme.text,
-    letterSpacing: -0.4,
-  },
-  sectionAction: {
-    border: 0,
-    background: "transparent",
-    color: theme.river,
-    fontWeight: 600,
-    fontSize: 14,
-    whiteSpace: "nowrap",
-    flexShrink: 0,
-    minHeight: 44,
-    margin: "-12px -6px -12px 0",
-    cursor: "pointer",
-  },
+  card: { background: theme.card, borderRadius: 20, padding: 18 },
+  sectionTitle: { fontFamily: BRAND_FONT, fontSize: 26, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.03em" },
+  sectionAction: { border: 0, background: "transparent", color: "inherit", fontWeight: 600, fontSize: 15, textDecoration: "underline", textUnderlineOffset: 4, whiteSpace: "nowrap", flexShrink: 0, minHeight: 44, margin: "-12px -6px -12px 0", cursor: "pointer" },
   wineryLinkButton: {
     border: 0,
     background: "transparent",
@@ -10900,23 +10830,8 @@ const styles: Record<string, React.CSSProperties> = {
     color: theme.text,
     border: "1px solid #E6DED5",
   },
-  imageCard: {
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 16,
-    overflow: "hidden",
-    cursor: "pointer",
-  },
-  imageCardTop: {
-    height: 120,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "space-between",
-    padding: 16,
-  },
+  imageCard: { flex: "0 0 280px", borderRadius: 24, overflow: "hidden", cursor: "pointer", scrollSnapAlign: "start", display: "flex", flexDirection: "column" },
+  imageCardTop: { height: 150, flexShrink: 0, backgroundPosition: "center", backgroundRepeat: "no-repeat", display: "grid", placeItems: "center", padding: 16 },
   regionCardTop: {
     height: 196,
     backgroundSize: "cover",
@@ -10936,17 +10851,8 @@ const styles: Record<string, React.CSSProperties> = {
     opacity: 0.16,
     pointerEvents: "none",
   },
-  imageCardBody: {
-    padding: 16,
-  },
-  imageCardTitle: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    fontSize: 20,
-    fontWeight: 700,
-    color: theme.text,
-    letterSpacing: -0.5,
-    lineHeight: 1.15,
-  },
+  imageCardBody: { padding: 18, flex: 1, display: "flex", flexDirection: "column" },
+  imageCardTitle: { fontFamily: BRAND_FONT, fontSize: 24, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05 },
   imageCardSub: {
     marginTop: 4,
     color: theme.subtext,
@@ -11223,17 +11129,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     justifyContent: "center",
   },
-  profileHeroCard: {
-    background: `linear-gradient(135deg, ${theme.wineDark}, ${theme.wine})`,
-    border: "1px solid rgba(108,21,39,0.35)",
-    borderRadius: 16,
-    padding: 14,
-    color: "#fff",
-    display: "grid",
-    gap: 12,
-    position: "relative",
-    overflow: "hidden",
-  },
+  profileHeroCard: { background: GRAPE_COLORS.Malbec.bg, borderRadius: 24, padding: 20, color: "#fff", display: "grid", gap: 16, position: "relative", overflow: "hidden" },
   profileArtImage: {
     display: "none",
     position: "absolute",
@@ -11256,34 +11152,11 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.55,
     color: "rgba(255,255,255,0.86)",
   },
-  savingsBigCard: {
-    background: "rgba(255,255,255,0.12)",
-    border: "1px solid rgba(255,255,255,0.15)",
-    borderRadius: 16,
-    padding: 18,
-  },
-  savingsBigLabel: {
-    fontSize: 12,
-    color: "rgba(255,255,255,0.72)",
-    fontWeight: 700,
-  },
-  savingsBigValue: {
-    marginTop: 8,
-    fontSize: 34,
-    fontWeight: 800,
-    lineHeight: 1,
-  },
-  savingsBigSub: {
-    marginTop: 8,
-    fontSize: 14,
-    color: "rgba(255,255,255,0.8)",
-  },
-  infoBox: {
-    background: "#FAF8F5",
-    border: `1px solid ${theme.line}`,
-    borderRadius: 18,
-    padding: 14,
-  },
+  savingsBigCard: { background: "#fff", color: DARK_INK, borderRadius: 18, padding: 18 },
+  savingsBigLabel: { fontSize: 14, fontWeight: 600 },
+  savingsBigValue: { marginTop: 6, fontFamily: BRAND_FONT, fontSize: 44, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.03em" },
+  savingsBigSub: { marginTop: 8, fontSize: 14 },
+  infoBox: { background: theme.card, borderRadius: 18, padding: 14 },
   infoLabel: {
     fontSize: 12,
     color: theme.subtext,
@@ -11295,17 +11168,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 800,
     fontSize: 14,
   },
-  resultRow: {
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 16,
-    padding: 14,
-    cursor: "pointer",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-  },
+  resultRow: { background: theme.card, color: theme.text, borderRadius: 18, padding: "16px 16px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 },
   wineThumbSmall: {
     width: 56,
     height: 56,
@@ -11321,43 +11184,12 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: "1fr 1fr",
     gap: 10,
   },
-  wineGridCard: {
-    background: theme.paper,
-    border: `1px solid ${theme.line}`,
-    borderRadius: 16,
-    overflow: "hidden",
-    cursor: "pointer",
-    // Columna: el body ocupa el alto sobrante y la etiqueta queda al pie,
-    // alineada con la de la otra tarjeta de la fila.
-    display: "flex",
-    flexDirection: "column",
-  },
-  wineGridCardPhoto: {
-    height: 136,
-    background: theme.cream,
-    backgroundSize: "contain",
-    backgroundRepeat: "no-repeat",
-    backgroundPosition: "center",
-  },
-  wineGridCardBody: {
-    padding: 10,
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-  },
+  wineGridCard: { background: theme.card, borderRadius: 20, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" },
+  wineGridCardPhoto: { height: 190, padding: "16px 0 4px", backgroundOrigin: "content-box", backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" },
+  wineGridCardBody: { padding: "8px 14px 16px" },
   // Sin límite de líneas: el nombre del vino se lee completo.
-  wineGridCardTitle: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    fontWeight: 700,
-    color: theme.text,
-    fontSize: 13,
-    lineHeight: 1.3,
-  },
-  wineGridCardSubtitle: {
-    marginTop: 4,
-    color: theme.subtext,
-    fontSize: 11,
-  },
+  wineGridCardTitle: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 16, lineHeight: 1.15, letterSpacing: "-0.01em" },
+  wineGridCardSubtitle: { marginTop: 5, fontSize: 13 },
   bottomNavWrap: {
     flexShrink: 0,
     borderTop: `1px solid ${theme.line}`,
@@ -11405,14 +11237,7 @@ const styles: Record<string, React.CSSProperties> = {
   homeBleed: { margin: "-18px -16px -16px" },
   hero: { overflow: "hidden", transition: "background-color 320ms ease, color 320ms ease" },
   heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
-  heroTitle: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    fontWeight: 800,
-    fontSize: 36,
-    lineHeight: 1,
-    letterSpacing: "-0.035em",
-    margin: 0,
-  },
+  heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 34, lineHeight: 1, letterSpacing: "-0.04em", margin: 0, maxWidth: 340, textWrap: "balance" },
   heroTrack: {
     display: "flex",
     overflowX: "auto",
