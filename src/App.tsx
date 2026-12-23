@@ -33,7 +33,8 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
-import storePhoto from "./assets/otros/tienda-header.jpg";
+// Carrito armado con botellas de la app sobre una góndola libre (Pexels 1005638).
+import storePhoto from "./assets/otros/tienda-carrito.webp";
 import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
 import bodegaAnielloPhoto from "./assets/bodega-fotos/bodega-aniello.png";
@@ -435,6 +436,8 @@ type EventItem = {
   timeframe: EventTimeframe;
   // Solo en Agenda, no en "Eventos destacados" de Inicio.
   onlyAgenda?: boolean;
+  // Evento inventado para mostrar la app: se avisa en la tarjeta y en la ficha.
+  example?: boolean;
   // Fechas reales "AAAA-MM-DD" (solo las confirmadas). Sin endDate el evento
   // no vence; sin startDate se toma endDate como único día.
   startDate?: string;
@@ -4502,8 +4505,7 @@ const EVENTS: EventItem[] = [
     benefit: "1 copa de regalo",
     timeframe: "hoy",
   },
-  // EJEMPLOS para mostrar la app: reemplazar por eventos confirmados antes de
-  // publicar. Tienen fecha real, así que desaparecen solos cuando pasan.
+  // EJEMPLOS para mostrar la app: al confirmar uno, sacarle "example". Tienen fecha real, así que desaparecen solos cuando pasan.
   {
     id: "e4",
     title: "Sauvignon Blanc frente al río",
@@ -4514,6 +4516,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2027-01-08",
     endDate: "2027-01-08",
+    example: true,
   },
   {
     id: "e5",
@@ -4525,6 +4528,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2027-01-16",
     endDate: "2027-01-16",
+    example: true,
   },
   {
     id: "e6",
@@ -4536,6 +4540,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2027-01-22",
     endDate: "2027-01-22",
+    example: true,
   },
   {
     id: "e7",
@@ -4547,6 +4552,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2026-12-26",
     endDate: "2026-12-26",
+    example: true,
     onlyAgenda: true,
   },
   {
@@ -4559,6 +4565,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2027-01-14",
     endDate: "2027-01-14",
+    example: true,
     onlyAgenda: true,
   },
   {
@@ -4571,6 +4578,7 @@ const EVENTS: EventItem[] = [
     timeframe: "finde",
     startDate: "2027-01-30",
     endDate: "2027-01-30",
+    example: true,
     onlyAgenda: true,
   },
 ];
@@ -6802,7 +6810,7 @@ function ShopMainView({
   return (
     <Screen
       header={
-      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "86% 0", color: DARK_INK }}>
+      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "75% 0", color: DARK_INK }}>
         <div style={styles.storeShade} />
         <h1 style={styles.agendaTitle}>Tienda</h1>
         <p style={styles.agendaSubtitle}>{headerSubtitle}</p>
@@ -7419,7 +7427,7 @@ function EventCarouselCard({
         color={eventColor(event)}
         eyebrow={finished ? "Finalizado" : extra?.date ?? event.when}
         title={event.title}
-        text={`${event.place}, ${event.city}`}
+        text={`${event.place}, ${event.city}${event.example ? ". Evento de ejemplo." : ""}`}
         pill={isPlaceholderText(event.benefit) ? undefined : event.benefit}
         wines={winesById(extra?.wines ?? [])}
         onClick={onOpen}
@@ -9399,6 +9407,11 @@ function EventDetailScreen({
             ["Organiza", event.organizer],
           ]}
         />
+        {event.example && (
+          <p style={{ ...styles.fichaText, fontWeight: 700 }}>
+            Este es un evento de ejemplo: la fecha y el beneficio no son reales.
+          </p>
+        )}
         {action && (
           <button style={{ ...styles.primaryButton, width: "100%", marginTop: 0 }} onClick={() => action.onButtonClick(event)}>
             {action.buttonLabel}
