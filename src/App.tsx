@@ -144,11 +144,6 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
-import zonaCordilleraPhoto from "./assets/zona-region/zona-cordillera.jpg";
-import zonaAltoVallePhoto from "./assets/zona-region/zona-alto-valle.jpg";
-import zonaValleMedioPhoto from "./assets/zona-region/zona-valle-medio.jpg";
-import zonaMarPhoto from "./assets/zona-region/zona-mar.jpg";
-import zonaLineaSurPhoto from "./assets/zona-region/zona-linea-sur.jpg";
 
 import bodegaVinasDeLuciaPhoto from "./assets/bodega-fotos/bodega-vinas-de-lucia.jpg";
 import bodegaFamiliaHerreroPhoto from "./assets/bodega-fotos/bodega-familia-herrero.jpg";
@@ -5306,8 +5301,8 @@ const HOME_NEARBY_WINES: Wine[] = (() => {
   return [...antiguaWines, ...picked];
 })();
 
-// ---- Recorrido de Inicio ----
-// Vinos elegidos a mano, en orden. Encabezan el recorrido de su región; el resto
+// ---- Recorrido de Ruta del Vino ----
+// Vinos elegidos a mano, en orden: salen en Inicio (HOME_HERO_WINES) y encabezan el recorrido de su región; el resto
 // se completa con un vino por bodega (ver JOURNEY).
 const HOME_PICKS = [
   "v16", "v9", "v2", "v1", "v39", "v28", "v6", "v44",
@@ -5403,7 +5398,7 @@ function wineColor(wine: Wine): WineColor {
 const GRAPE_WORD_LINES: Record<string, string[]> = {
   Malbec: ["Mal", "bec"],
   Merlot: ["Mer", "lot"],
-  Chardonnay: ["Char", "don", "nay"],
+  Chardonnay: ["Chardon", "nay"],
   Trousseau: ["Trous", "seau"],
   Torrontés: ["Torron", "tés"],
   Semillón: ["Semi", "llón"],
@@ -5637,12 +5632,10 @@ export default function App() {
   // se deja este no-op para no tocar las firmas de onMenuClick que todavía
   // se pasan por Header/PhotoHeader y las pantallas intermedias.
   const toggleMenu = () => {};
-  const [routeRegion, setRouteRegion] = useState<RegionKey | "todas">("todas");
 
   const goToTab = (nextTab: TabKey) => {
     setDetailStack([]);
     setCameFromHomeShortcut(false);
-    setRouteRegion("todas");
     setTab(nextTab);
   };
 
@@ -5655,11 +5648,6 @@ export default function App() {
     setCameFromHomeShortcut(true);
     setDetailStack([]);
     setTab(nextTab);
-  };
-
-  const openRegion = (region: RegionKey) => {
-    goHomeShortcut("bodegas");
-    setRouteRegion(region);
   };
 
   const backToHome = () => {
@@ -5811,7 +5799,7 @@ export default function App() {
       <GlobalStyles />
       <div className="app-page">
         <div className="app-frame">
-         {!detail && tab !== "agenda" && tab !== "shop" && !(tab in PHOTO_HEADER_CONFIG) && (
+         {!detail && tab === "search" && (
   <Header
     currentTab={tab}
     onMenuClick={toggleMenu}
@@ -5856,7 +5844,7 @@ export default function App() {
      <Screen
        ref={scrollRef}
        header={
-         tab !== "home" && tab in PHOTO_HEADER_CONFIG ? (
+         tab in PHOTO_HEADER_CONFIG ? (
            <PhotoHeader
              {...PHOTO_HEADER_CONFIG[tab as keyof typeof PHOTO_HEADER_CONFIG]}
              onMenuClick={toggleMenu}
@@ -5871,7 +5859,6 @@ export default function App() {
                 onOpenShop={openShop}
                 onOpenEvent={openEvent}
                 onOpenWine={openWine}
-                onOpenRegion={openRegion}
                 onSetTab={goToTab}
                 onSetTabFromHome={goHomeShortcut}
                 favorites={favorites}
@@ -5897,7 +5884,7 @@ export default function App() {
               />
             ) : tab === "bodegas" ? (
               <RegionsScreen
-                initialRegion={routeRegion}
+                onOpenWine={openWine}
                 onOpenWinery={openWinery}
                 showBackToHome={cameFromHomeShortcut}
                 onBackToHome={backToHome}
@@ -7202,7 +7189,7 @@ const RUTA_DEL_VINO_GRADIENT =
 // PhotoHeader distinto según su estado interno, así que cada una renderiza
 // el suyo (ver AgendaScreen y ShopScreen).
 const PHOTO_HEADER_CONFIG: Record<
-  "home" | "map" | "bodegas" | "winelist" | "nearby" | "vinotecas" | "profile",
+  "map" | "winelist" | "nearby" | "vinotecas" | "profile",
   {
     imageUrl: string;
     title: string;
@@ -7212,22 +7199,10 @@ const PHOTO_HEADER_CONFIG: Record<
     aspectRatio?: string;
   }
 > = {
-  home: {
-    imageUrl: HOME_PHOTO_URL,
-    title: "Viví el vino rionegrino",
-    subtitle: "Descubrí bodegas, vinos y experiencias, de la cordillera al mar.",
-  },
   map: {
     imageUrl: rioNegroRiverPhoto,
     title: "Mapa",
     subtitle: "Encontrá vinos, bodegas y experiencias cerca tuyo.",
-  },
-  bodegas: {
-    imageUrl: mapaProvinciaPhoto,
-    title: "Ruta del Vino",
-    subtitle: "Recorré las bodegas de Río Negro, de la cordillera al mar.",
-    gradient: RUTA_DEL_VINO_GRADIENT,
-    aspectRatio: "1220 / 691",
   },
   winelist: {
     imageUrl: HOME_PHOTO_URL,
@@ -7239,7 +7214,6 @@ const PHOTO_HEADER_CONFIG: Record<
     title: "Vinos cerca tuyo",
     subtitle: "Los vinos que tenemos cerca tuyo, en un solo lugar.",
   },
-  // Mismo encabezado que Ruta del Vino ("bodegas").
   vinotecas: {
     imageUrl: mapaProvinciaPhoto,
     title: "Vinotecas",
@@ -7448,49 +7422,39 @@ function HomeMap({
   );
 }
 
-// Accesos por uva de Inicio, con una botella de muestra de cada una.
-const GRAPE_TILES = [
-  "Malbec",
-  "Pinot Noir",
-  "Chardonnay",
-  "Merlot",
-  "Sauvignon Blanc",
-  "Cabernet Franc",
-  "Torrontés",
-]
-  .map((grape) => ({ grape, wine: WINES.find((w) => w.varietal === grape) }))
-  .filter((t): t is { grape: string; wine: Wine } => Boolean(t.wine));
+// Vinos de la portada de Inicio: uno por uva, para que cada paso cambie de
+// color. Empieza por Antigua (regla de negocio "Antigua siempre primera").
+const HOME_HERO_WINES: Wine[] = ["v11", ...HOME_PICKS].reduce<Wine[]>((acc, id) => {
+  const wine = WINES.find((w) => w.id === id);
+  if (wine && !acc.some((w) => wineColor(w).bg === wineColor(wine).bg)) acc.push(wine);
+  return acc;
+}, []);
 
-// Inicio: el recorrido "de la cordillera al mar". Cada región es una loma de
-// color (los del logo), con sus botellas paradas encima y el río que las une.
-function HomeJourney({
+// Portada de Inicio: un vino por pantalla, a todo color. Al deslizar, el fondo
+// de toda la portada pasa al color del vino siguiente.
+function HomeHero({
   search,
   setSearch,
   onSearch,
   onOpenWine,
-  onOpenRegion,
 }: {
   search: string;
   setSearch: (value: string) => void;
   onSearch: () => void;
   onOpenWine: (id: string) => void;
-  onOpenRegion: (region: RegionKey) => void;
 }) {
+  const [index, setIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const color = wineColor(HOME_HERO_WINES[index]);
+
   return (
-    <div style={styles.journey}>
-      <div style={styles.journeySky}>
-        <div style={styles.journeyBrand} translate="no">
-          Vinos de Río Negro
-        </div>
-        <h1 style={styles.journeyTitle}>
-          De la cordillera
-          <br />
-          al mar
-        </h1>
-        <div style={{ ...styles.searchBar, marginTop: 18, border: 0, boxShadow: "none" }}>
+    <div style={{ ...styles.hero, background: color.bg, color: color.ink }}>
+      <div style={styles.heroTop}>
+        <h1 style={styles.heroTitle}>¿Qué abrimos hoy?</h1>
+        <div style={{ ...styles.searchBar, marginTop: 16, padding: "13px 16px", border: 0, boxShadow: "none" }}>
           <button
             type="button"
-            style={styles.searchBarIconButton}
+            style={{ ...styles.searchBarIconButton, color: theme.text }}
             onClick={onSearch}
             aria-label="Buscar"
           >
@@ -7507,6 +7471,122 @@ function HomeJourney({
             style={styles.searchBarInput}
           />
         </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="no-scrollbar"
+        style={styles.heroTrack}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const next = Math.round(el.scrollLeft / el.clientWidth);
+          if (next !== index && HOME_HERO_WINES[next]) setIndex(next);
+        }}
+      >
+        {HOME_HERO_WINES.map((wine, i) => {
+          const word = grapeWord(wine);
+          const winery = WINERIES.find((w) => w.name === wine.winery);
+          return (
+            <button
+              key={wine.id}
+              style={styles.heroSlide}
+              onClick={() => onOpenWine(wine.id)}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  ...styles.fichaWord,
+                  top: 6,
+                  color: wineColor(wine).word,
+                  fontSize: word.fontSize,
+                }}
+              >
+                {word.lines.map((line) => (
+                  <span key={line} style={{ display: "block" }}>
+                    {line}
+                  </span>
+                ))}
+              </span>
+              <img
+                src={wine.image}
+                alt=""
+                loading={i < 2 ? "eager" : "lazy"}
+                style={styles.heroBottle}
+              />
+              <span style={styles.heroCaption}>
+                <span style={styles.heroWineName}>{wine.name}</span>
+                <span style={{ display: "block", marginTop: 8, fontSize: 15, lineHeight: 1.35 }}>
+                  {wine.winery}
+                  {winery && (
+                    <>
+                      <br />
+                      {REGION_META[winery.region].title}
+                    </>
+                  )}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={styles.heroDots}>
+        {HOME_HERO_WINES.map((wine, i) => (
+          <button
+            key={wine.id}
+            style={styles.heroDot}
+            aria-label={`Ver ${wine.name}`}
+            aria-current={i === index ? "true" : undefined}
+            onClick={() => {
+              const el = trackRef.current;
+              el?.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+            }}
+          >
+            <span
+              style={{
+                ...styles.heroDotMark,
+                transform: i === index ? "scale(1)" : "scale(0.6)",
+                opacity: i === index ? 1 : 0.5,
+              }}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Accesos por uva de Inicio, con una botella de muestra de cada una.
+const GRAPE_TILES = [
+  "Malbec",
+  "Pinot Noir",
+  "Chardonnay",
+  "Merlot",
+  "Sauvignon Blanc",
+  "Cabernet Franc",
+  "Torrontés",
+]
+  .map((grape) => ({ grape, wine: WINES.find((w) => w.varietal === grape) }))
+  .filter((t): t is { grape: string; wine: Wine } => Boolean(t.wine));
+
+// Ruta del Vino: el recorrido "de la cordillera al mar". Cada región es una loma de
+// color (los del logo), con sus botellas paradas encima y el río que las une.
+function RouteJourney({
+  onOpenWine,
+  onOpenRegion,
+}: {
+  onOpenWine: (id: string) => void;
+  onOpenRegion: (region: RegionKey) => void;
+}) {
+  return (
+    <div style={styles.journey}>
+      <div style={styles.journeySky}>
+        <h1 style={styles.journeyTitle} translate="no">
+          Ruta del Vino
+        </h1>
+        <p style={styles.journeyIntro}>
+          Recorré Río Negro de la cordillera al mar y conocé los vinos de cada región.
+        </p>
         <svg
           viewBox="0 0 390 130"
           preserveAspectRatio="none"
@@ -7603,7 +7683,6 @@ function HomeScreen({
   onOpenShop,
   onOpenEvent,
   onOpenWine,
-  onOpenRegion,
   onSetTab,
   onSetTabFromHome,
   favorites,
@@ -7616,7 +7695,6 @@ function HomeScreen({
   onOpenShop: (id: string) => void;
   onOpenEvent: (id: string) => void;
   onOpenWine: (id: string) => void;
-  onOpenRegion: (region: RegionKey) => void;
   onSetTab: (tab: TabKey) => void;
   onSetTabFromHome: (tab: TabKey) => void;
   favorites: FavoriteItem[];
@@ -7629,18 +7707,17 @@ function HomeScreen({
 
   return (
     <div style={styles.homeBleed}>
-      <HomeJourney
+      <HomeHero
         search={search}
         setSearch={setSearch}
         onSearch={() => onSetTab("search")}
         onOpenWine={onOpenWine}
-        onOpenRegion={onOpenRegion}
       />
 
       <div style={{ ...styles.sheetSurface, ...styles.stack22, marginTop: -28 }}>
       <SectionTitle
-        title="¿Qué abrimos hoy?"
-        action={`Ver los ${WINES.length}`}
+        title="Elegí por uva"
+        action={`Ver los ${WINES.length} vinos`}
         onAction={() => onSetTabFromHome("winelist")}
       />
       <div className="no-scrollbar" style={styles.horizontalScroller}>
@@ -8093,56 +8170,30 @@ function ImageCard({
     </div>
   );
 }
-const RUTA_ZONES: Array<{
-  label: string;
-  region: RegionKey;
-  image: string;
-  aspectRatio: string;
-}> = [
-  {
-    label: "Cordillera",
-    region: "cordillera",
-    image: zonaCordilleraPhoto,
-    aspectRatio: "5.58 / 1",
-  },
-  {
-    label: "Alto Valle",
-    region: "alto-valle",
-    image: zonaAltoVallePhoto,
-    aspectRatio: "6.64 / 1",
-  },
-  {
-    label: "Valle Medio",
-    region: "valle-medio",
-    image: zonaValleMedioPhoto,
-    aspectRatio: "6.78 / 1",
-  },
-  {
-    label: "Mar",
-    region: "mar",
-    image: zonaMarPhoto,
-    aspectRatio: "6.47 / 1",
-  },
-  {
-    label: "Estepa",
-    region: "linea-sur",
-    image: zonaLineaSurPhoto,
-    aspectRatio: "6.61 / 1",
-  },
-];
-
 function RegionsScreen({
-  initialRegion,
+  onOpenWine,
   onOpenWinery,
   showBackToHome,
   onBackToHome,
 }: {
-  initialRegion: RegionKey | "todas";
+  onOpenWine: (id: string) => void;
   onOpenWinery: (id: string) => void;
   showBackToHome?: boolean;
   onBackToHome?: () => void;
 }) {
-  const [activeRegion, setActiveRegion] = useState<RegionKey | "todas">(initialRegion);
+  const [activeRegion, setActiveRegion] = useState<RegionKey | "todas">("todas");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // "Ver todas" las bodegas desde Inicio: directo a la lista, sin pasar por
+  // todo el recorrido.
+  useEffect(() => {
+    if (showBackToHome) listRef.current?.scrollIntoView({ block: "start" });
+  }, []);
+
+  const openRegion = (region: RegionKey) => {
+    setActiveRegion(region);
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const wineries =
     activeRegion === "todas"
@@ -8155,41 +8206,53 @@ function RegionsScreen({
       : `Bodegas ${REGION_ARTICLE[activeRegion]} ${REGION_META[activeRegion].title}`;
 
   return (
-    <div style={styles.stack22}>
+    <div style={styles.homeBleed}>
+      <RouteJourney onOpenWine={onOpenWine} onOpenRegion={openRegion} />
+
+      <div
+        ref={listRef}
+        style={{
+          ...styles.sheetSurface,
+          ...styles.stack22,
+          marginTop: -28,
+          alignContent: "start",
+          minHeight: "calc(100dvh - 66px)",
+        }}
+      >
       {showBackToHome && (
         <button style={styles.backButton} onClick={onBackToHome}>
           <ArrowLeftIcon /> Volver
         </button>
       )}
 
-      <SectionTitle title="Explorá por región" />
-      <div style={styles.zoneHint}>Tocá una zona para filtrar sus bodegas</div>
+      <SectionTitle title={title} />
 
-      <div style={styles.zoneGrid}>
-        {RUTA_ZONES.map((zone) => (
-          <div
-            key={zone.label}
-            style={{
-              ...styles.zoneTile,
-              aspectRatio: zone.aspectRatio,
-              backgroundImage: `linear-gradient(135deg, rgba(20,20,16,0.5) 0%, rgba(23,48,63,0.4) 55%, rgba(10,58,92,0.65) 100%), url('${zone.image}')`,
-              outline:
-                activeRegion === zone.region
-                  ? `3px solid ${theme.text}`
-                  : "3px solid transparent",
-            }}
-            onClick={() => setActiveRegion(zone.region)}
+      <div className="no-scrollbar" style={{ ...styles.chipsRow, margin: "0 -16px", padding: "0 16px" }}>
+        <button
+          style={activeRegion === "todas" ? styles.chipActive : styles.chip}
+          onClick={() => setActiveRegion("todas")}
+        >
+          Todas
+        </button>
+        {JOURNEY.map((stop) => (
+          <button
+            key={stop.region}
+            style={
+              activeRegion === stop.region
+                ? {
+                    ...styles.chipActive,
+                    background: stop.color,
+                    color: stop.ink,
+                    border: `1px solid ${stop.color}`,
+                  }
+                : styles.chip
+            }
+            onClick={() => setActiveRegion(stop.region)}
           >
-            <span style={styles.zoneTileLabel}>{zone.label}</span>
-          </div>
+            {stop.title}
+          </button>
         ))}
       </div>
-
-      <SectionTitle
-        title={title}
-        action="Ver todas"
-        onAction={() => setActiveRegion("todas")}
-      />
 
       <div style={styles.stack12}>
         {wineries.length === 0 && (
@@ -8203,7 +8266,7 @@ function RegionsScreen({
           <div
             key={w.id}
             style={styles.resultRow}
-            onClick={() => onOpenWinery(w.id)}
+            {...pressable(() => onOpenWinery(w.id))}
           >
             <div
               style={{
@@ -8228,6 +8291,7 @@ function RegionsScreen({
             <ChevronRightIcon />
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
@@ -10509,34 +10573,6 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
     whiteSpace: "nowrap",
   },
-  zoneGrid: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 10,
-  },
-  zoneTile: {
-    width: "100%",
-    borderRadius: 16,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    display: "flex",
-    alignItems: "flex-end",
-    justifyContent: "flex-start",
-    padding: "0 0 6px 10px",
-    cursor: "pointer",
-  },
-  zoneTileLabel: {
-    color: "#fff",
-    fontFamily: '"Inter", sans-serif',
-    fontWeight: 600,
-    fontSize: 13,
-    textShadow: "0 1px 4px rgba(0,0,0,0.5)",
-  },
-  zoneHint: {
-    fontSize: 13,
-    color: theme.subtext,
-    textAlign: "center",
-  },
   homePhoto: {
     position: "relative",
     width: "100%",
@@ -11367,6 +11403,80 @@ const styles: Record<string, React.CSSProperties> = {
     whiteSpace: "nowrap",
   },
   homeBleed: { margin: "-18px -16px -16px" },
+  hero: { overflow: "hidden", transition: "background-color 320ms ease, color 320ms ease" },
+  heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
+  heroTitle: {
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 800,
+    fontSize: 36,
+    lineHeight: 1,
+    letterSpacing: "-0.035em",
+    margin: 0,
+  },
+  heroTrack: {
+    display: "flex",
+    overflowX: "auto",
+    overflowY: "hidden",
+    scrollSnapType: "x mandatory",
+    marginTop: 18,
+  },
+  heroSlide: {
+    position: "relative",
+    flex: "0 0 100%",
+    height: 440,
+    overflow: "hidden",
+    border: 0,
+    padding: 0,
+    background: "transparent",
+    color: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    scrollSnapAlign: "start",
+    scrollSnapStop: "always",
+  },
+  heroBottle: {
+    position: "absolute",
+    left: "max(52%, 184px)",
+    top: 8,
+    height: 540,
+    transform: "rotate(9deg)",
+    filter: "drop-shadow(0 18px 16px rgba(0,0,0,0.28))",
+  },
+  heroCaption: { position: "absolute", left: 16, bottom: 64, width: "44%" },
+  heroWineName: {
+    display: "block",
+    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
+    fontWeight: 700,
+    fontSize: 23,
+    lineHeight: 1.05,
+    letterSpacing: "-0.025em",
+  },
+  heroDots: {
+    position: "relative",
+    display: "flex",
+    width: "fit-content",
+    marginTop: -50,
+    marginBottom: 30,
+    paddingLeft: 8,
+  },
+  heroDot: {
+    width: 20,
+    height: 32,
+    border: 0,
+    padding: 0,
+    background: "transparent",
+    color: "inherit",
+    display: "grid",
+    placeItems: "center",
+    cursor: "pointer",
+  },
+  heroDotMark: {
+    width: 9,
+    height: 9,
+    borderRadius: "50%",
+    background: "currentColor",
+    transition: "transform 200ms ease, opacity 200ms ease",
+  },
   journey: { overflow: "hidden" },
   journeySky: {
     position: "relative",
@@ -11374,15 +11484,15 @@ const styles: Record<string, React.CSSProperties> = {
     background: "linear-gradient(#f9d9c0, #f3b9a8)",
     color: "#241b35",
   },
-  journeyBrand: { fontWeight: 600, fontSize: 15 },
   journeyTitle: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 800,
     fontSize: 44,
     lineHeight: 0.95,
     letterSpacing: "-0.04em",
-    margin: "18px 0 0",
+    margin: 0,
   },
+  journeyIntro: { margin: "12px 0 0", maxWidth: 300, fontSize: 16, lineHeight: 1.4 },
   journeyPeaks: {
     position: "absolute",
     left: 0,
