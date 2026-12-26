@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, ZoomControl, useMap } from "react-leaflet";
-import logoAppPhoto from "./assets/otros/logo-app.jpeg";
+import { BrandLogo, LOGO_ANIMATION_MS } from "./BrandLogo";
 import oliviasYSaboresPhoto from "./assets/fichas-eventos/olivas-y-sabores.png";
 import vinopolitanPhoto from "./assets/fichas-eventos/vinopolitan.png";
 import piquillinPhoto from "./assets/fichas-eventos/piquillin.png";
@@ -5910,15 +5910,14 @@ function GlobalStyles() {
 
       .ficha-bottle { animation: bottleIn 520ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 
-      @keyframes splashLogoEntrance {
-        0% { opacity: 0; transform: scale(0.88); }
-        100% { opacity: 1; transform: scale(1); }
-      }
-
-      @keyframes splashShimmer {
-        0% { background-position: -120% 0; }
-        100% { background-position: 220% 0; }
-      }
+      /* El logo se arma al abrir la app: colores, copa y nombre (BrandLogo). */
+      .logo-color, .logo-glass, .logo-name { transform-box: fill-box; }
+      .logo-color { transform-origin: 50% 100%; animation: logoColor 480ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+      .logo-glass { transform-origin: 50% 100%; animation: logoGlass 560ms cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+      .logo-name { animation: logoName 420ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+      @keyframes logoColor { from { opacity: 0; transform: translateY(24%) scale(0.7); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+      @keyframes logoGlass { from { opacity: 0; transform: translateY(-22%) rotate(-10deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+      @keyframes logoName { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
 
       ::-webkit-scrollbar {
         width: 8px;
@@ -5974,8 +5973,11 @@ export default function App() {
   const [cameFromHomeShortcut, setCameFromHomeShortcut] = useState(false);
 
   useEffect(() => {
-    const fadeTimer = setTimeout(() => setSplashFading(true), 1500);
-    const hideTimer = setTimeout(() => setShowSplash(false), 1800);
+    // Sin animaciones (preferencia del celular) no hace falta esperar tanto.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = still ? 1200 : LOGO_ANIMATION_MS + 500;
+    const fadeTimer = setTimeout(() => setSplashFading(true), wait);
+    const hideTimer = setTimeout(() => setShowSplash(false), wait + 300);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
@@ -6137,19 +6139,12 @@ export default function App() {
           style={{
             ...styles.splashPage,
             opacity: splashFading ? 0 : 1,
-            transition: "opacity 0.4s ease",
+            transition: "opacity 0.3s ease",
           }}
+          // Un toque saltea la animación.
+          onClick={() => setShowSplash(false)}
         >
-          <div style={styles.splashLogoEntranceWrap}>
-            <div style={styles.splashLogoWrap}>
-              <img
-                src={logoAppPhoto}
-                alt="Vinos Río Negro — De la Cordillera al Mar"
-                style={styles.splashLogo}
-              />
-              <div style={styles.splashShimmerOverlay} />
-            </div>
-          </div>
+          <BrandLogo animated style={styles.splashLogo} />
         </div>
       </>
     );
@@ -6161,11 +6156,7 @@ export default function App() {
         <div style={styles.ageGatePage}>
           {ageGate === "ask" && (
             <div style={styles.ageGateCard}>
-              <img
-                src={logoAppPhoto}
-                alt="Vinos Río Negro — De la Cordillera al Mar"
-                style={styles.ageGateLogo}
-              />
+              <BrandLogo style={styles.ageGateLogo} />
               <p style={styles.ageGateQuestion}>¿Sos mayor de 18 años?</p>
               <button style={styles.ageGateYes} onClick={confirmAge}>
                 Sí, soy mayor
@@ -7262,19 +7253,6 @@ function Header({
         >
           {title}
         </div>
-
-        <img
-          src="/logo-vinos-rn.png"
-          alt="Vinos de Río Negro"
-          style={{
-            ...styles.headerBrandArt,
-            width: 285,
-            height: 285,
-            top: -112,
-            right: -84,
-            opacity: 0.94,
-          }}
-        />
       </div>
     </div>
   );
@@ -7842,7 +7820,7 @@ function HomeHero({
     <div>
       <div style={styles.heroTop}>
         <div style={styles.heroBrand}>
-          <img src="/icon-192.png" alt="" style={styles.heroLogo} />
+          <img src="/logo-marca.svg" alt="" style={styles.heroLogo} />
           <h1 style={styles.heroTitle}>
             Todo el vino de Río Negro
             <br />
@@ -8346,7 +8324,6 @@ function SearchScreen({
   return (
     <div style={styles.stack22}>
       <div style={styles.searchHeroCard}>
-        <img src="/logo-vinos-rn.png" alt="Vinos de Río Negro" style={styles.searchHeroArt} />
         <div style={styles.searchInputWrapBig}>
           <SearchIcon />
           <input
@@ -9509,7 +9486,6 @@ function ProfileScreen({
     <div style={styles.stack22}>
       <Block title="Membresía activa">
         <div style={styles.profileHeroCard}>
-          <img src="/logo-vinos-rn.png" alt="Vinos de Río Negro" style={styles.profileArtImage} />
           <div>
             <div style={styles.membershipTitle}>Tus beneficios</div>
             <div style={styles.membershipText}>
@@ -10489,14 +10465,6 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: 0,
     overflow: "visible",
   },
-  headerBrandArt: {
-    display: "none",
-    position: "absolute",
-    objectFit: "contain",
-    pointerEvents: "none",
-    transform: "rotate(4deg)",
-    zIndex: 1,
-  },
   headerTitle: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 700,
@@ -11137,15 +11105,6 @@ const styles: Record<string, React.CSSProperties> = {
   searchHeroCard: {
     position: "relative",
   },
-  searchHeroArt: {
-    display: "none",
-    position: "absolute",
-    top: -8,
-    right: -10,
-    width: 170,
-    opacity: 0.14,
-    pointerEvents: "none",
-  },
   searchInputWrapBig: {
     display: "flex",
     alignItems: "center",
@@ -11371,14 +11330,6 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "center",
   },
   profileHeroCard: { background: GRAPE_COLORS.Malbec.bg, borderRadius: 24, padding: 20, color: "#fff", display: "grid", gap: 16, position: "relative", overflow: "hidden" },
-  profileArtImage: {
-    display: "none",
-    position: "absolute",
-    right: -6,
-    width: 170,
-    opacity: 0.12,
-    pointerEvents: "none",
-  },
   membershipTitle: {
     marginTop: 0,
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
@@ -11477,7 +11428,7 @@ const styles: Record<string, React.CSSProperties> = {
   homeBleed: { margin: "-18px -16px -6px" },
   heroTop: { padding: "calc(22px + env(safe-area-inset-top)) 16px 0" },
   heroBrand: { display: "flex", alignItems: "center", gap: 12 },
-  heroLogo: { width: 56, height: 56, borderRadius: 16, flexShrink: 0 },
+  heroLogo: { width: 64, height: 64, flexShrink: 0 },
   heroTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 21, lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 },
   heroTrack: { display: "flex", gap: 10, overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", padding: "0 16px", scrollPadding: "0 16px", marginTop: 14 },
   heroSlide: {
@@ -11724,31 +11675,7 @@ const styles: Record<string, React.CSSProperties> = {
     position: "relative",
     overflow: "hidden",
   },
-  splashLogoEntranceWrap: {
-    animation: "splashLogoEntrance 900ms cubic-bezier(0.23, 1, 0.32, 1) both",
-    // El logo es un JPEG con fondo blanco: así se funde con el crema.
-    mixBlendMode: "multiply",
-  },
-  splashLogoWrap: {
-    position: "relative",
-    width: "min(72vw, 300px)",
-  },
-  splashShimmerOverlay: {
-    position: "absolute",
-    inset: 0,
-    background:
-      "linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.65) 50%, transparent 58%)",
-    backgroundSize: "300% 100%",
-    backgroundPosition: "-120% 0",
-    backgroundRepeat: "no-repeat",
-    animation: "splashShimmer 700ms ease-in-out 700ms 1",
-    pointerEvents: "none",
-  },
-  splashLogo: {
-    width: "100%",
-    height: "auto",
-    display: "block",
-  },
+  splashLogo: { width: "min(78vw, 330px)", height: "auto", display: "block", overflow: "visible" },
   ageGatePage: {
     height: "100vh",
     width: "100%",
@@ -11766,12 +11693,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: "min(84vw, 320px)",
     textAlign: "center",
   },
-  ageGateLogo: {
-    width: 200,
-    height: "auto",
-    marginBottom: 28,
-    mixBlendMode: "multiply",
-  },
+  ageGateLogo: { width: 220, height: "auto", display: "block", marginBottom: 28 },
   ageGateYes: {
     width: "100%",
     minHeight: 52,
