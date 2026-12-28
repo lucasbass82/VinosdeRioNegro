@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, ZoomControl, useMap } from "react-leaflet";
-import { BrandLogo, LOGO_ANIMATION_MS } from "./BrandLogo";
+import { BrandLogo, LOGO_ANIMATION_MS, LOGO_FROM_ICON_MS } from "./BrandLogo";
 import oliviasYSaboresPhoto from "./assets/fichas-eventos/olivas-y-sabores.png";
 import vinopolitanPhoto from "./assets/fichas-eventos/vinopolitan.png";
 import piquillinPhoto from "./assets/fichas-eventos/piquillin.png";
@@ -5187,6 +5187,9 @@ function nearestKnownCity(coords: Coords): {
   return { city, distanceKm };
 }
 
+// App instalada: antes de la nuestra, el celular muestra su propia pantalla con el ícono.
+const OPENED_FROM_ICON = window.matchMedia("(display-mode: standalone)").matches;
+
 type UserLocationState =
   | { status: "idle" }
   | { status: "unavailable" }
@@ -5196,10 +5199,11 @@ type UserLocationState =
 // Nunca bloquea: sin soporte, sin permiso o mientras no responde, el estado
 // se queda en algo distinto de "granted" y todo lo que dependa de esto usa
 // su fallback normal (ver distanceLabelFromCoords / sortWineriesByDistance).
-function useUserLocation(): UserLocationState {
+function useUserLocation(enabled: boolean): UserLocationState {
   const [state, setState] = useState<UserLocationState>({ status: "idle" });
 
   useEffect(() => {
+    if (!enabled) return;
     if (!("geolocation" in navigator)) {
       setState({ status: "unavailable" });
       return;
@@ -5254,7 +5258,7 @@ function useUserLocation(): UserLocationState {
       clearTimeout(retryTimer);
       permissionStatus?.removeEventListener("change", onPermissionChange);
     };
-  }, []);
+  }, [enabled]);
 
   return state;
 }
@@ -5957,6 +5961,8 @@ function GlobalStyles() {
 
       /* El logo se arma al abrir la app: colores, copa y nombre (BrandLogo). */
       .logo-color, .logo-glass, .logo-name { transform-box: fill-box; }
+      .logo-icon { transform-box: fill-box; transform-origin: 50% 50%; animation: logoIcon 520ms cubic-bezier(0.45, 0, 0.2, 1) both; }
+      @keyframes logoIcon { from { opacity: 1; transform: translateY(16%) scale(0.62); } to { opacity: 0.14; transform: none; } }
       .logo-color { transform-origin: 50% 100%; animation: logoColor 480ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
       .logo-glass { transform-origin: 50% 100%; animation: logoGlass 560ms cubic-bezier(0.34, 1.5, 0.64, 1) both; }
       .logo-name { animation: logoName 420ms cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -6001,7 +6007,8 @@ export default function App() {
     "checking"
   );
   const [cart, setCart] = useState<CartItem[]>(loadCart);
-  const userLocation = useUserLocation();
+  // La ubicación se pide recién al entrar, después de la pregunta de edad.
+  const userLocation = useUserLocation(!showSplash && ageGate === "ok");
   const userCoords = userLocation.status === "granted" ? userLocation.coords : null;
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -6020,7 +6027,7 @@ export default function App() {
   useEffect(() => {
     // Sin animaciones (preferencia del celular) no hace falta esperar tanto.
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = still ? 1200 : LOGO_ANIMATION_MS + 500;
+    const wait = still ? 1200 : LOGO_ANIMATION_MS + (OPENED_FROM_ICON ? LOGO_FROM_ICON_MS : 0) + 500;
     const fadeTimer = setTimeout(() => setSplashFading(true), wait);
     const hideTimer = setTimeout(() => setShowSplash(false), wait + 300);
     return () => {
@@ -6175,7 +6182,7 @@ export default function App() {
           // Un toque saltea la animación.
           onClick={() => setShowSplash(false)}
         >
-          <BrandLogo animated style={styles.splashLogo} />
+          <BrandLogo animated fromIcon={OPENED_FROM_ICON} style={styles.splashLogo} />
         </div>
       </>
     );
