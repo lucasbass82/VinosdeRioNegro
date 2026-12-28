@@ -494,8 +494,8 @@ const theme = {
   text: "#141410",
   subtext: "#6b635b",
   line: "#E6DED5",
-  wine: "#c2243f",
-  wineDark: "#c2243f",
+  wine: "#a83248",
+  wineDark: "#a83248",
   gold: "#9c7a3c",
   cream: "#FBF8F3",
   river: "#0a3a5c",
@@ -5336,6 +5336,25 @@ const HOME_PICKS = [
   "v11", "v10", "v75", "v3", "v7", "v5", "v19", "v43",
 ];
 
+// Etiquetas modernas: abren Inicio y la Tienda. Antigua va primera (regla de
+// negocio); las demás rotan día a día para que no salgan siempre las mismas.
+const FRESH_LABELS = [
+  "v10", "v74", "v37", "v108", "v110", "v148", "v169", "v193", "v181", "v36",
+  "v173", "v99", "v125", "v200", "v192", "v116",
+];
+// Etiquetas clásicas, con la misma regla.
+const CLASSIC_LABELS = [
+  "v12", "v39", "v2", "v6", "v75", "v44", "v7", "v3", "v175", "v19", "v28", "v43",
+];
+
+function rotateDaily(ids: string[]): Wine[] {
+  const [first, ...rest] = ids;
+  const day = Math.floor(Date.now() / 86400000);
+  // De a cuatro: cada día aparece otro grupo adelante.
+  const from = (day * 4) % rest.length;
+  return winesById([first, ...rest.slice(from), ...rest.slice(0, from)]);
+}
+
 type JourneyStop = {
   region: RegionKey;
   title: string;
@@ -5348,11 +5367,11 @@ type JourneyStop = {
 
 const JOURNEY: JourneyStop[] = (
   [
-    { region: "cordillera", color: "#7a4a80", ink: "#fff" },
-    { region: "alto-valle", color: "#3f7029", ink: "#fff" },
-    { region: "valle-medio", color: "#9dbb55", ink: "#1f2a0c" },
-    { region: "linea-sur", color: "#e8ab48", ink: "#2e1c02" },
-    { region: "mar", color: "#17678a", ink: "#fff" },
+    { region: "cordillera", color: "#705675", ink: "#fff" },
+    { region: "alto-valle", color: "#52694a", ink: "#fff" },
+    { region: "valle-medio", color: "#a9b57f", ink: "#1f2a0c" },
+    { region: "linea-sur", color: "#dab273", ink: "#2e1c02" },
+    { region: "mar", color: "#3d6b80", ink: "#fff" },
   ] as Array<Pick<JourneyStop, "region" | "color" | "ink">>
 ).map((stop) => {
   const wineries = WINERIES.filter((w) => w.region === stop.region);
@@ -5389,24 +5408,24 @@ const JOURNEY: JourneyStop[] = (
 type WineColor = { bg: string; word: string; ink: string };
 const DARK_INK = "#1c1013";
 const GRAPE_COLORS: Record<string, WineColor> = {
-  Malbec: { bg: "#d42845", word: "#ffb3b3", ink: "#fff" },
-  "Pinot Noir": { bg: "#74bfe0", word: "#d9f1fb", ink: DARK_INK },
-  Merlot: { bg: "#7a4a9c", word: "#d6b6ea", ink: "#fff" },
-  "Cabernet Sauvignon": { bg: "#1d6b52", word: "#93d3b8", ink: "#fff" },
-  "Cabernet Franc": { bg: "#f08a45", word: "#ffd9b5", ink: DARK_INK },
-  Syrah: { bg: "#3f45a3", word: "#b9bdf7", ink: "#fff" },
-  Trousseau: { bg: "#f29bb0", word: "#ffdbe3", ink: DARK_INK },
-  "Petit Verdot": { bg: "#2c5d8f", word: "#a9cdf0", ink: "#fff" },
-  Blend: { bg: "#e2a23c", word: "#ffe3a8", ink: DARK_INK },
-  Rosé: { bg: "#ffc7ba", word: "#ff927f", ink: DARK_INK },
-  Naranjo: { bg: "#f7a24b", word: "#ffdcae", ink: DARK_INK },
-  Chardonnay: { bg: "#f2d04e", word: "#fff1b0", ink: DARK_INK },
-  "Sauvignon Blanc": { bg: "#b9d65a", word: "#e9f5bd", ink: DARK_INK },
-  "Sauvignon Gris": { bg: "#a9c3b0", word: "#dbeade", ink: DARK_INK },
-  Torrontés: { bg: "#f6bd55", word: "#ffe7b5", ink: DARK_INK },
-  Semillón: { bg: "#8fd6c2", word: "#d5f4ea", ink: DARK_INK },
-  Riesling: { bg: "#8cc9d9", word: "#d6f0f6", ink: DARK_INK },
-  Gewürztraminer: { bg: "#d9a5e0", word: "#f3dcf6", ink: DARK_INK },
+  Malbec: { bg: "#a83c47", word: "#e3a9a9", ink: "#fff" },
+  "Pinot Noir": { bg: "#a3c3cd", word: "#dbe9ec", ink: DARK_INK },
+  Merlot: { bg: "#6f5682", word: "#bfa9cf", ink: "#fff" },
+  "Cabernet Sauvignon": { bg: "#3f6857", word: "#a3c4b4", ink: "#fff" },
+  "Cabernet Franc": { bg: "#dc9a73", word: "#f3d2bb", ink: DARK_INK },
+  Syrah: { bg: "#50578a", word: "#b6bbdc", ink: "#fff" },
+  Trousseau: { bg: "#dcabb1", word: "#f2d9dc", ink: DARK_INK },
+  "Petit Verdot": { bg: "#48667f", word: "#aec4d6", ink: "#fff" },
+  Blend: { bg: "#d1a868", word: "#efd9b0", ink: DARK_INK },
+  Rosé: { bg: "#eccbbe", word: "#d99a88", ink: DARK_INK },
+  Naranjo: { bg: "#e2ae7b", word: "#f5dcbf", ink: DARK_INK },
+  Chardonnay: { bg: "#e8d08a", word: "#f7eac3", ink: DARK_INK },
+  "Sauvignon Blanc": { bg: "#bcc890", word: "#e2e9c8", ink: DARK_INK },
+  "Sauvignon Gris": { bg: "#b0c1b2", word: "#dbe5da", ink: DARK_INK },
+  Torrontés: { bg: "#e3c380", word: "#f5e4bf", ink: DARK_INK },
+  Semillón: { bg: "#abcdbf", word: "#daebe3", ink: DARK_INK },
+  Riesling: { bg: "#acc9cd", word: "#dceaec", ink: DARK_INK },
+  Gewürztraminer: { bg: "#cbaece", word: "#eadcec", ink: DARK_INK },
 };
 
 function wineColor(wine: Wine): WineColor {
@@ -5447,9 +5466,9 @@ function grapeWord(wine: Wine): { lines: string[]; fontSize: number } {
 // La misma paleta en toda la app: las bodegas llevan el color de su región
 // (el del recorrido de Ruta del Vino), los vinos el de su uva.
 const BRAND_FONT = '"Bricolage Grotesque", "Inter", sans-serif';
-const VIOLET: WineColor = { bg: "#4a2a63", word: "#cdb0e6", ink: "#fff" };
+const VIOLET: WineColor = { bg: "#4a3853", word: "#c5b1d0", ink: "#fff" };
 const YELLOW: WineColor = GRAPE_COLORS.Chardonnay;
-const PEACH: WineColor = { bg: "#ffd5ae", word: "#ffe9d3", ink: DARK_INK };
+const PEACH: WineColor = { bg: "#f1dcc4", word: "#f9ecdd", ink: DARK_INK };
 
 const REGION_COLOR = Object.fromEntries(
   JOURNEY.map((stop) => [stop.region, { bg: stop.color, word: stop.ink, ink: stop.ink }])
@@ -6694,10 +6713,10 @@ function ShippingBanner() {
       <div style={styles.shipText}>a todo el país</div>
       <div style={styles.shipRoad} />
       <svg className="truck" viewBox="0 0 158 84" aria-hidden="true" style={styles.shipTruck}>
-        <rect x="2" y="8" width="104" height="58" rx="8" fill="#7a4a80" />
-        <path fill="#a56fa8" d="M2 48 34 22l18 15 14-9 40 28v10H10a8 8 0 0 1-8-8z" />
+        <rect x="2" y="8" width="104" height="58" rx="8" fill="#705675" />
+        <path fill="#94799a" d="M2 48 34 22l18 15 14-9 40 28v10H10a8 8 0 0 1-8-8z" />
         <path fill="#fff" d="M34 22 23 31l7-2 5 5 5-5 4 1z" />
-        <path fill="#d42845" d="M110 24h22c4 0 7 2 9 5l12 18c1 2 2 4 2 6v13h-45z" />
+        <path fill="#a83c47" d="M110 24h22c4 0 7 2 9 5l12 18c1 2 2 4 2 6v13h-45z" />
         <path fill="#fff6ea" d="M118 31h13c2 0 3 1 4 2l8 13h-25z" />
         <g fill="#1d1012" stroke="#fff6ea" strokeWidth="5">
           <circle cx="32" cy="67" r="12" />
@@ -7018,6 +7037,9 @@ function ShopBoxes({
 }) {
   return (
     <>
+      <SectionTitle title="Etiquetas con onda" action="Ver todos" onAction={onAllWines} />
+      <SuggestedWines wines={rotateDaily(FRESH_LABELS)} cart={cart} setQuantity={setQuantity} onOpenWine={onOpenWine} />
+      <SectionTitle title="Cajas Experiencia" />
       <div style={styles.stack12}>
         {EXPERIENCE_BOXES.map((box) => {
           const product = boxProduct(box);
@@ -7041,13 +7063,53 @@ function ShopBoxes({
           );
         })}
       </div>
-      <SectionTitle title="También por botella" action="Ver todos" onAction={onAllWines} />
-      <SuggestedWines wines={winesById(HOME_PICKS)} cart={cart} setQuantity={setQuantity} onOpenWine={onOpenWine} />
+      <SectionTitle title="Los clásicos de siempre" action="Ver todos" onAction={onAllWines} />
+      <SuggestedWines wines={rotateDaily(CLASSIC_LABELS)} cart={cart} setQuantity={setQuantity} onOpenWine={onOpenWine} />
     </>
   );
 }
 
-// Botellas en fila para sumar con un toque.
+// La botella de los hombros para abajo: la etiqueta se lee y se sigue viendo que
+// es una botella. `height` es lo que se ve; el cuello queda cortado arriba.
+function BottleShot({ src, height }: { src: string; height: number }) {
+  return (
+    <div aria-hidden="true" style={{ ...styles.bottleShot, height }}>
+      <img src={src} alt="" loading="lazy" style={{ ...styles.bottleShotImage, height: height * 1.42 }} />
+    </div>
+  );
+}
+
+// Botellas en fila; en la Tienda, para sumar con un toque.
+function WineShelf({
+  wines,
+  onOpenWine,
+  footer,
+}: {
+  wines: Wine[];
+  onOpenWine?: (id: string) => void;
+  footer?: (wine: Wine) => React.ReactNode;
+}) {
+  return (
+    <div className="no-scrollbar" style={styles.horizontalScroller}>
+      {wines.map((wine) => {
+        const color = wineColor(wine);
+        return (
+          <div
+            key={wine.id}
+            style={{ ...styles.suggestCard, background: color.bg, color: color.ink }}
+            {...pressable(onOpenWine && (() => onOpenWine(wine.id)))}
+          >
+            <BottleShot src={wine.image} height={186} />
+            <div style={{ ...styles.shopWineName, marginTop: 12 }}>{wine.name}</div>
+            <div style={styles.shopWineWinery}>{wine.winery}</div>
+            {footer?.(wine)}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function SuggestedWines({
   wines,
   cart,
@@ -7060,30 +7122,24 @@ function SuggestedWines({
   onOpenWine?: (id: string) => void;
 }) {
   return (
-    <div className="no-scrollbar" style={styles.horizontalScroller}>
-      {wines.map((wine) => {
-        const product = wineProduct(wine);
+    <WineShelf
+      wines={wines}
+      onOpenWine={onOpenWine}
+      footer={(wine) => {
+        const color = wineColor(wine);
         return (
-          <div
-            key={wine.id}
-            style={{ ...styles.suggestCard, background: product.color.bg, color: product.color.ink }}
-            {...pressable(onOpenWine && (() => onOpenWine(wine.id)))}
-          >
-            <img src={wine.image} alt="" loading="lazy" style={styles.suggestImage} />
-            <div style={{ ...styles.shopWineName, marginBottom: "auto" }}>{wine.name}</div>
-            <div style={{ ...styles.rowBetweenCenter, marginTop: 10 }}>
-              <span style={styles.shopPrice}>{PRICE_PENDING}</span>
-              <QuantityControl
-                product={product}
-                quantity={cartQuantity(cart, wine.id)}
-                setQuantity={setQuantity}
-                color={{ bg: product.color.ink, ink: product.color.bg }}
-              />
-            </div>
+          <div style={{ ...styles.rowBetweenCenter, marginTop: 10 }}>
+            <span style={styles.shopPrice}>{PRICE_PENDING}</span>
+            <QuantityControl
+              product={wineProduct(wine)}
+              quantity={cartQuantity(cart, wine.id)}
+              setQuantity={setQuantity}
+              color={{ bg: color.ink, ink: color.bg }}
+            />
           </div>
         );
-      })}
-    </div>
+      }}
+    />
   );
 }
 
@@ -7246,22 +7302,11 @@ function ShopWineCard({
   const color = wineColor(wine);
   return (
     <div style={{ ...styles.shopWineCard, background: color.bg, color: color.ink }} {...pressable(onClick)}>
-      <div
-        style={{
-          ...styles.shopWineThumb,
-          height: 150,
-          padding: "12px 0 8px",
-          backgroundOrigin: "content-box",
-          backgroundColor: color.bg,
-          backgroundImage: `url('${wine.image}')`,
-          backgroundSize: "contain",
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "center",
-        }}
-      >
+      <div style={{ position: "relative", margin: "-14px -14px 0" }}>
+        <BottleShot src={wine.image} height={214} />
         <button
           type="button"
-          style={{ ...styles.fichaIconButton, position: "absolute", top: -10, right: -10 }}
+          style={{ ...styles.fichaIconButton, position: "absolute", top: 2, right: 0 }}
           aria-label={isFavorite(wine.id) ? "Quitar de guardados" : "Guardar"}
           onClick={(e) => {
             e.stopPropagation();
@@ -7405,7 +7450,7 @@ function CartSheet({
 }) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const [suggested] = useState(() =>
-    winesById(HOME_PICKS)
+    rotateDaily(FRESH_LABELS)
       .filter((w) => cartQuantity(cart, w.id) === 0)
       .slice(0, 8)
   );
@@ -8326,7 +8371,10 @@ function MapCard({
 
 // Vinos de la portada de Inicio: uno por uva, para que cada paso cambie de
 // color. Empieza por Antigua (regla de negocio "Antigua siempre primera").
-const HOME_HERO_WINES: Wine[] = ["v11", ...HOME_PICKS].reduce<Wine[]>((acc, id) => {
+const HOME_HERO_WINES: Wine[] = [
+  "v10", "v74", "v108", "v37", "v169", "v16", "v173", "v181", "v194", "v99",
+  ...HOME_PICKS,
+].reduce<Wine[]>((acc, id) => {
   const wine = WINES.find((w) => w.id === id);
   if (wine && !acc.some((w) => wineColor(w).bg === wineColor(wine).bg)) acc.push(wine);
   return acc;
@@ -8433,17 +8481,17 @@ function HomeHero({
 // Una ola que rompe, de 130 de ancho; se repite para cubrir el tramo.
 const WAVE_CREST = "c42 0 62 -46 98 -46c26 0 36 24 21 34c-1 -14 -17 -17 -24 -5c-6 11 10 17 35 17";
 const WAVES = [
-  { y: 58, shift: -190, color: "#3f9dbd", duration: 16 },
-  { y: 92, shift: -130, color: "#2a80a6", duration: 12 },
-  { y: 126, shift: -170, color: "#0f4a66", duration: 9 },
+  { y: 58, shift: -190, color: "#78a7b4", duration: 16 },
+  { y: 92, shift: -130, color: "#4f8598", duration: 12 },
+  { y: 126, shift: -170, color: "#274f60", duration: 9 },
 ];
 
 // Un tramo de cordillera de 260 de ancho; se repite para cubrir el paisaje.
 const PEAKS = "l58 -52l34 28l52 -64l46 48l30 -22l40 62";
 const PEAKS_SNOW = "m58 -52l-19 17l15 -4l10 8l10 -7zm86 -36l-23 28l15 -5l12 11l11 -11l14 4z";
 const RANGES = [
-  { y: 92, shift: -330, color: "#dda5ae", duration: 60 },
-  { y: 122, shift: -430, color: "#b98bb0", duration: 42 },
+  { y: 92, shift: -330, color: "#d3b0b0", duration: 60 },
+  { y: 122, shift: -430, color: "#ab8fa6", duration: 42 },
 ];
 
 // El principio del recorrido: la cordillera pasa despacio, como desde la ruta.
@@ -8528,7 +8576,7 @@ function RouteJourney({
         <path
           d="M334 -14C330 60 236 60 238 125S368 200 364 262 232 330 236 395 366 470 360 530 240 580 246 640 352 700 356 760 300 840 330 900"
           fill="none"
-          stroke="#2a80a6"
+          stroke="#4f8598"
           strokeWidth={13}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -8635,6 +8683,8 @@ function HomeScreen({
       />
 
       <div style={{ ...styles.sheetSurface, ...styles.stack22 }}>
+      <SectionTitle title="Etiquetas con onda" />
+      <WineShelf wines={rotateDaily(FRESH_LABELS)} onOpenWine={onOpenWine} />
       <SectionTitle
         title="Elegí por uva"
         action={`Ver los ${WINES.length} vinos`}
@@ -9279,13 +9329,11 @@ function WineGridCard({
       }}
       {...pressable(onClick)}
     >
-      <div
-        style={{
-          ...styles.wineGridCardPhoto,
-          ...(photo ? { padding: 0, backgroundSize: "cover" } : {}),
-          backgroundImage: `url('${image}')`,
-        }}
-      />
+      {photo ? (
+        <div style={{ ...styles.wineGridCardPhoto, backgroundImage: `url('${image}')` }} />
+      ) : (
+        <BottleShot src={image} height={206} />
+      )}
       <div style={styles.wineGridCardBody}>
         <div style={styles.wineGridCardTitle}>{title}</div>
         <div style={styles.wineGridCardSubtitle}>{[subtitle, tag].filter(Boolean).join(" · ")}</div>
@@ -10907,8 +10955,9 @@ const styles: Record<string, React.CSSProperties> = {
   lineDetail: { marginTop: 3, fontSize: 14, color: theme.subtext },
   totalRow: { display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 16, padding: "3px 0" },
   totalStrong: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 24, letterSpacing: "-0.02em" },
-  suggestCard: { flex: "0 0 148px", borderRadius: 20, padding: 12, scrollSnapAlign: "start", display: "flex", flexDirection: "column" },
-  suggestImage: { height: 118, objectFit: "contain", alignSelf: "center" },
+  suggestCard: { flex: "0 0 152px", borderRadius: 20, overflow: "hidden", padding: "0 12px 12px", scrollSnapAlign: "start", display: "flex", flexDirection: "column" },
+  bottleShot: { position: "relative", overflow: "hidden" },
+  bottleShotImage: { position: "absolute", bottom: 14, left: "50%", transform: "translateX(-50%)", maxWidth: "none", filter: "drop-shadow(0 6px 6px rgba(0,0,0,0.22))" },
   stepsRow: { display: "grid", gridAutoFlow: "column", gridAutoColumns: "1fr", gap: 8, listStyle: "none", margin: 0, padding: 0 },
   stepItem: { borderTop: "5px solid", paddingTop: 8, fontSize: 14, fontWeight: 700 },
   field: { display: "grid", gap: 6, fontSize: 15, fontWeight: 600 },
@@ -10918,8 +10967,8 @@ const styles: Record<string, React.CSSProperties> = {
   textButton: { border: 0, background: "transparent", color: "inherit", padding: "0 4px", minHeight: 44, fontSize: 15, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 4, cursor: "pointer" },
   donePage: { flex: 1, minHeight: 0, overflowY: "auto", margin: 10, borderRadius: 28, background: GRAPE_COLORS["Cabernet Sauvignon"].bg, color: GRAPE_COLORS["Cabernet Sauvignon"].ink, display: "flex", flexDirection: "column", padding: "40px 22px 0" },
   agendaHeader: { position: "relative", flexShrink: 0, margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", height: 330, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 22px" },
-  agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
-  storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(240,138,69,0) 48%, ${GRAPE_COLORS["Cabernet Franc"].bg} 76%)` },
+  agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,56,83,0) 42%, ${VIOLET.bg} 88%)` },
+  storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(220,154,115,0) 48%, ${GRAPE_COLORS["Cabernet Franc"].bg} 76%)` },
   agendaTitle: { position: "relative", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 72, lineHeight: 0.9, letterSpacing: "-0.05em", margin: 0 },
   agendaSubtitle: { textWrap: "balance", position: "relative", margin: "10px 0 0", fontSize: 17, lineHeight: 1.35 },
   heroQuestion: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 22, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "24px 0 0" },
@@ -11133,16 +11182,6 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 12,
   },
   shopWineCard: { borderRadius: 20, padding: 14, cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "space-between" },
-  shopWineThumb: {
-    position: "relative",
-    height: 110,
-    borderRadius: 14,
-    background: theme.cream,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 10,
-  },
   shopCardHeartButton: {
     position: "absolute",
     top: 8,
@@ -11806,7 +11845,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 10,
   },
   wineGridCard: { background: theme.card, borderRadius: 20, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" },
-  wineGridCardPhoto: { height: 190, padding: "16px 0 4px", backgroundOrigin: "content-box", backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" },
+  wineGridCardPhoto: { height: 190, backgroundSize: "cover", backgroundPosition: "center" },
   wineGridCardBody: { padding: "8px 14px 16px" },
   // Sin límite de líneas: el nombre del vino se lee completo.
   wineGridCardTitle: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 16, lineHeight: 1.15, letterSpacing: "-0.01em" },
@@ -11891,7 +11930,7 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: "-0.025em",
   },
   journey: { margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden",},
-  journeySky: { position: "relative", padding: "20px 16px 176px", background: "linear-gradient(#f9d9c0, #f3b9a8)", color: "#241b35" },
+  journeySky: { position: "relative", padding: "20px 16px 176px", background: "linear-gradient(#f3e0ce, #e6c3b4)", color: "#241b35" },
   journeyTitle: {
     fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
     fontWeight: 800,
