@@ -33,7 +33,7 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
-// Carrito armado con botellas de la app sobre una góndola libre (Pexels 1005638).
+// Imagen 3D propia (Blender).
 import storePhoto from "./assets/otros/tienda-carrito.webp";
 import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
@@ -451,8 +451,18 @@ type FavoriteItem = {
   kind: "wine" | "winery" | "shop" | "event";
 };
 
+// Todo lo que se vende: un vino suelto, una caja o un curso.
+type ShopProduct = {
+  id: string;
+  kind: "wine" | "box" | "course";
+  name: string;
+  detail: string;
+  color: WineColor;
+  images: string[];
+};
+
 type CartItem = {
-  wine: Wine;
+  product: ShopProduct;
   quantity: number;
 };
 
@@ -5479,8 +5489,10 @@ function PosterCard({
   wines,
   onClick,
   favorite,
+  footer,
 }: {
   color: WineColor;
+  footer?: React.ReactNode;
   eyebrow?: string;
   title: string;
   text?: string;
@@ -5495,7 +5507,7 @@ function PosterCard({
         ...styles.poster,
         background: color.bg,
         color: color.ink,
-        paddingBottom: wines.length > 0 ? 0 : 20,
+        paddingBottom: wines.length > 0 && !footer ? 0 : 20,
         cursor: onClick ? "pointer" : undefined,
       }}
       {...pressable(onClick)}
@@ -5511,6 +5523,7 @@ function PosterCard({
           ))}
         </div>
       )}
+      {footer}
       {favorite && (
         <button
           style={{ ...styles.fichaIconButton, position: "absolute", top: 6, right: 6 }}
@@ -5910,6 +5923,20 @@ function GlobalStyles() {
 
       .ficha-bottle { animation: bottleIn 520ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 
+      /* Tienda */
+      form input:focus-visible, form select:focus-visible { outline-color: ${theme.text}; }
+      form [aria-invalid="true"]:focus-visible { outline-color: #a3142c; }
+      select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231d1012' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 16px center !important; }
+      .truck { animation: truckIn 900ms cubic-bezier(0.23, 1, 0.32, 1) 200ms both; }
+      @keyframes truckIn { from { transform: translateX(-110%); } to { transform: none; } }
+      .cart-bar { animation: cardUp 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+      .cart-count { display: inline-grid; animation: countPop 320ms cubic-bezier(0.34, 1.6, 0.64, 1); }
+      @keyframes countPop { from { transform: scale(0.5); } to { transform: none; } }
+      .cart-shade { animation: shadeIn 200ms ease both; }
+      @keyframes shadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .cart-sheet { animation: sheetUp 320ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+
       /* El logo se arma al abrir la app: colores, copa y nombre (BrandLogo). */
       .logo-color, .logo-glass, .logo-name { transform-box: fill-box; }
       .logo-color { transform-origin: 50% 100%; animation: logoColor 480ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
@@ -5955,7 +5982,7 @@ export default function App() {
   const [ageGate, setAgeGate] = useState<"checking" | "ask" | "denied" | "ok">(
     "checking"
   );
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(loadCart);
   const userLocation = useUserLocation();
   const userCoords = userLocation.status === "granted" ? userLocation.coords : null;
 
@@ -6062,35 +6089,21 @@ export default function App() {
     );
   };
 
-  const addToCart = (wine: Wine) => {
+  // El carrito queda guardado en el celular (solo qué productos y cuántos).
+  useEffect(() => saveCart(cart), [cart]);
+
+  // Cantidad 0 = sacarlo del carrito.
+  const setCartQuantity = (product: ShopProduct, quantity: number) =>
     setCart((prev) => {
-      const existing = prev.find((item) => item.wine.id === wine.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.wine.id === wine.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-      return [...prev, { wine, quantity: 1 }];
+      if (quantity <= 0) return prev.filter((i) => i.product.id !== product.id);
+      return prev.some((i) => i.product.id === product.id)
+        ? prev.map((i) => (i.product.id === product.id ? { ...i, quantity } : i))
+        : [...prev, { product, quantity }];
     });
+  const addToCart = (wine: Wine) => {
+    const product = wineProduct(wine);
+    setCartQuantity(product, cartQuantity(cart, product.id) + 1);
   };
-
-  const removeFromCart = (wineId: string) => {
-    setCart((prev) => prev.filter((item) => item.wine.id !== wineId));
-  };
-
-  const updateQuantity = (wineId: string, qty: number) => {
-    setCart((prev) =>
-      prev.map((item) =>
-        item.wine.id === wineId
-          ? { ...item, quantity: Math.max(1, qty) }
-          : item
-      )
-    );
-  };
-
-  const clearCart = () => setCart([]);
 
   const detailView = useMemo(() => {
     const current = detailStack[detailStack.length - 1];
@@ -6218,13 +6231,8 @@ export default function App() {
            const found = WINERIES.find((w) => w.name === name);
            if (found) openWinery(found.id);
          }}
-         onMenuClick={toggleMenu}
-         onProfile={() => goToTab("profile")}
          cart={cart}
-         addToCart={addToCart}
-         removeFromCart={removeFromCart}
-         updateQuantity={updateQuantity}
-         clearCart={clearCart}
+         setQuantity={setCartQuantity}
          toggleFavorite={toggleFavorite}
          isFavorite={isFavorite}
        />
@@ -6382,17 +6390,8 @@ export default function App() {
     </>
   );
 }
-const SHOP_TABS = ["Cajas Experiencia", "Vinos", "Cursos"] as const;
-
-const SHOP_VARIETAL_BANNERS: Array<{
-  label: string;
-  varietal: string;
-}> = [
-  { label: "Pinot Noir", varietal: "Pinot Noir" },
-  { label: "Malbec", varietal: "Malbec" },
-  { label: "Merlot", varietal: "Merlot" },
-  { label: "Cabernet", varietal: "Cabernet Sauvignon" },
-];
+const SHOP_TABS = ["Cajas", "Vinos", "Cursos"] as const;
+type ShopTab = (typeof SHOP_TABS)[number];
 
 type ExperienceWine = {
   id: string;
@@ -6593,372 +6592,667 @@ const WINE_COURSES: Array<{ name: string; description: string }> = [
   },
 ];
 
+// ---- Tienda: productos y carrito ----
+
+// Todavía no hay precios cargados: se muestra así en toda la Tienda.
+const PRICE_PENDING = "$ ...";
+const CART_KEY = "vrn_cart";
+
+function wineProduct(wine: Wine): ShopProduct {
+  return {
+    id: wine.id,
+    kind: "wine",
+    name: wine.name,
+    detail: wine.winery,
+    color: wineColor(wine),
+    images: [wine.image],
+  };
+}
+
+function boxProduct(box: ExperienceBox): ShopProduct {
+  return {
+    id: `caja:${box.name}`,
+    kind: "box",
+    name: `Caja ${boxTitle(box)}`,
+    detail: `${box.wines.length} botellas`,
+    color: boxColor(box),
+    images: boxWines(box).slice(0, 3).map((w) => w.image),
+  };
+}
+
+function courseProduct(index: number): ShopProduct {
+  const course = WINE_COURSES[index];
+  return {
+    id: `curso:${course.name}`,
+    kind: "course",
+    name: course.name,
+    detail: "Curso",
+    color: courseColor(index),
+    images: [],
+  };
+}
+
+function boxTitle(box: ExperienceBox): string {
+  return box.name.replace("Experiencia Ruta del Vino ", "");
+}
+
+function courseColor(index: number): WineColor {
+  return [VIOLET, GRAPE_COLORS["Sauvignon Blanc"], GRAPE_COLORS.Malbec][index % 3];
+}
+
+function findProduct(id: string): ShopProduct | null {
+  const wine = WINES.find((w) => w.id === id);
+  if (wine) return wineProduct(wine);
+  const box = EXPERIENCE_BOXES.find((b) => `caja:${b.name}` === id);
+  if (box) return boxProduct(box);
+  const course = WINE_COURSES.findIndex((c) => `curso:${c.name}` === id);
+  return course >= 0 ? courseProduct(course) : null;
+}
+
+function cartQuantity(cart: CartItem[], id: string): number {
+  return cart.find((i) => i.product.id === id)?.quantity ?? 0;
+}
+
+function loadCart(): CartItem[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.flatMap(([id, quantity]: [string, number]) => {
+      const product = findProduct(id);
+      return product && Number.isInteger(quantity) && quantity > 0 ? [{ product, quantity }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart: CartItem[]) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart.map((i) => [i.product.id, i.quantity])));
+  } catch {
+    // Sin almacenamiento disponible: el carrito dura mientras la app esté abierta.
+  }
+}
+
+type SetQuantity = (product: ShopProduct, quantity: number) => void;
+
+function TruckIcon() {
+  return (
+    <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <path fill="currentColor" d="M1.5 1h14v12h-14zM17 4h4.6L25 8.4V13h-8z" />
+      <circle cx="7" cy="14.2" r="3" fill="currentColor" stroke={theme.cream} strokeWidth="1.4" />
+      <circle cx="20" cy="14.2" r="3" fill="currentColor" stroke={theme.cream} strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+// Lo primero que se ve en la Tienda: el envío gratis, con el camión llegando.
+function ShippingBanner() {
+  return (
+    <div style={styles.shipBanner}>
+      <div style={styles.shipTitle}>Envío gratis</div>
+      <div style={styles.shipText}>a todo el país</div>
+      <div style={styles.shipRoad} />
+      <svg className="truck" viewBox="0 0 158 84" aria-hidden="true" style={styles.shipTruck}>
+        <rect x="2" y="8" width="104" height="58" rx="8" fill="#7a4a80" />
+        <path fill="#a56fa8" d="M2 48 34 22l18 15 14-9 40 28v10H10a8 8 0 0 1-8-8z" />
+        <path fill="#fff" d="M34 22 23 31l7-2 5 5 5-5 4 1z" />
+        <path fill="#d42845" d="M110 24h22c4 0 7 2 9 5l12 18c1 2 2 4 2 6v13h-45z" />
+        <path fill="#fff6ea" d="M118 31h13c2 0 3 1 4 2l8 13h-25z" />
+        <g fill="#1d1012" stroke="#fff6ea" strokeWidth="5">
+          <circle cx="32" cy="67" r="12" />
+          <circle cx="126" cy="67" r="12" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function BuyButton({
+  color,
+  quantity = 0,
+  onBuy,
+}: {
+  color: { bg: string; ink: string };
+  quantity?: number;
+  onBuy: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      style={{ ...styles.buyButton, background: color.bg, color: color.ink }}
+      onClick={(e) => {
+        e.stopPropagation();
+        onBuy();
+      }}
+    >
+      <span>{PRICE_PENDING}</span>
+      <span style={{ ...styles.buyButtonAction, background: color.ink, color: color.bg }}>
+        {quantity > 0 ? "En tu pedido" : "Comprar"}
+      </span>
+    </button>
+  );
+}
+
+// El "+" de cada vino; cuando ya está en el pedido, pasa a ser − cantidad +.
+function QuantityControl({
+  product,
+  quantity,
+  setQuantity,
+  color,
+}: {
+  product: ShopProduct;
+  quantity: number;
+  setQuantity: SetQuantity;
+  color: { bg: string; ink: string };
+}) {
+  const paint = { background: color.bg, color: color.ink };
+  const change = (e: React.MouseEvent, next: number) => {
+    e.stopPropagation();
+    setQuantity(product, next);
+  };
+  if (quantity === 0) {
+    return (
+      <button
+        type="button"
+        style={{ ...styles.quickAdd, ...paint }}
+        aria-label={`Agregar ${product.name}`}
+        onClick={(e) => change(e, 1)}
+      >
+        <PlusIcon />
+      </button>
+    );
+  }
+  return (
+    <span style={{ ...styles.stepper, ...paint }}>
+      <button
+        type="button"
+        style={styles.stepperButton}
+        aria-label={quantity === 1 ? `Sacar ${product.name}` : `Uno menos de ${product.name}`}
+        onClick={(e) => change(e, quantity - 1)}
+      >
+        {quantity === 1 ? <TrashIcon /> : "−"}
+      </button>
+      <span key={quantity} className="cart-count" style={styles.stepperValue}>
+        {quantity}
+      </span>
+      <button
+        type="button"
+        style={styles.stepperButton}
+        aria-label={`Uno más de ${product.name}`}
+        onClick={(e) => change(e, quantity + 1)}
+      >
+        +
+      </button>
+    </span>
+  );
+}
+
 function ShopScreen({
   onOpenWine,
   onOpenWinery,
-  onMenuClick,
-  onProfile,
   cart,
-  addToCart,
-  removeFromCart,
-  updateQuantity,
-  clearCart,
+  setQuantity,
   toggleFavorite,
   isFavorite,
 }: {
   onOpenWine: (id: string) => void;
   onOpenWinery: (name: string) => void;
-  onMenuClick: () => void;
-  onProfile?: () => void;
   cart: CartItem[];
-  addToCart: (wine: Wine) => void;
-  removeFromCart: (wineId: string) => void;
-  updateQuantity: (wineId: string, qty: number) => void;
-  clearCart: () => void;
+  setQuantity: SetQuantity;
   toggleFavorite: (item: FavoriteItem) => void;
   isFavorite: (id: string) => boolean;
 }) {
-  const [activeShopTab, setActiveShopTab] =
-    useState<(typeof SHOP_TABS)[number]>("Cajas Experiencia");
-  // Filtro de varietal de la lista "Vinos disponibles" (tab Vinos) — vive acá,
-  // junto a `search`, para no perderse si se abre el carrito y se vuelve.
-  const [shopVarietalFilter, setShopVarietalFilter] = useState("Todos");
-  const [openProduct, setOpenProduct] = useState<ExperienceBox | null>(null);
-  const [openExperienceWine, setOpenExperienceWine] =
-    useState<ExperienceWine | null>(null);
+  const [tab, setTab] = useState<ShopTab>("Cajas");
+  const [openBox, setOpenBox] = useState<ExperienceBox | null>(null);
+  const [openBoxWine, setOpenBoxWine] = useState<ExperienceWine | null>(null);
   const [search, setSearch] = useState("");
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [cartView, setCartView] = useState<
-    "none" | "cart" | "checkout" | "confirm"
-  >("none");
+  const [varietal, setVarietal] = useState("Todos");
+  const [region, setRegion] = useState<RegionKey | "todas">("todas");
+  const [cartOpen, setCartOpen] = useState(false);
+  const [step, setStep] = useState<"shop" | "checkout" | "done">("shop");
 
-  const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+  // Cada pantalla de la Tienda recuerda por dónde iba.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrolls = useRef<Record<string, number>>({});
+  const view = step !== "shop" ? step : openBoxWine ? "vino" : openBox ? "caja" : "tienda";
+  const go = (change: () => void) => {
+    scrolls.current[view] = scrollRef.current?.scrollTop ?? 0;
+    change();
+  };
+  const forward = (next: string, change: () => void) => {
+    scrolls.current[next] = 0;
+    go(() => {
+      scrolls.current[next] = 0;
+      change();
+    });
+  };
+  useLayoutEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = scrolls.current[view] ?? 0;
+  }, [view]);
 
-  if (cartView === "confirm") {
+  const count = cart.reduce((sum, i) => sum + i.quantity, 0);
+  // "Comprar": lo suma si no estaba y abre el pedido.
+  const buy = (product: ShopProduct) => {
+    if (cartQuantity(cart, product.id) === 0) setQuantity(product, 1);
+    setCartOpen(true);
+  };
+
+  if (step === "done") {
+    return <OrderDoneScreen cart={cart} onBack={() => forward("tienda", () => setStep("shop"))} />;
+  }
+  if (step === "checkout") {
     return (
-      <OrderConfirmScreen
-        onBackToShop={() => {
-          clearCart();
-          setCartView("none");
+      <CheckoutScreen
+        cart={cart}
+        onExit={() => {
+          setStep("shop");
+          setCartOpen(true);
+        }}
+        onConfirm={() => {
+          setOpenBox(null);
+          setOpenBoxWine(null);
+          setStep("done");
         }}
       />
     );
   }
 
   let body: React.ReactNode;
-
-  if (cartView === "cart") {
+  if (openBox && openBoxWine) {
     body = (
-      <Screen
-        header={
-        <PhotoHeader
-          color={YELLOW}
-          title="Tu carrito"
-          subtitle="Revisá los vinos que elegiste antes de confirmar."
+      <Screen ref={scrollRef}>
+        <WineExperienceFichaScreen
+          wine={openBoxWine}
+          onBack={() => go(() => setOpenBoxWine(null))}
+          onOpenWinery={onOpenWinery}
         />
-        }
-      >
-          <CartScreen
-            cart={cart}
-            onUpdateQuantity={updateQuantity}
-            onRemove={removeFromCart}
-            onBack={() => setCartView("none")}
-            onCheckout={() => setCartView("checkout")}
-          />
       </Screen>
     );
-  } else if (cartView === "checkout") {
+  } else if (openBox) {
+    const product = boxProduct(openBox);
     body = (
       <Screen
+        ref={scrollRef}
         header={
-        <PhotoHeader
-          color={YELLOW}
-          title="Finalizar compra"
-          subtitle="Últimos pasos para completar tu pedido."
-        />
-        }
-      >
-          <CheckoutScreen
-            cart={cart}
-            onBack={() => setCartView("cart")}
-            onConfirm={() => setCartView("confirm")}
+          <PhotoHeader
+            color={boxColor(openBox)}
+            wines={boxWines(openBox).slice(0, 2).map((w) => w.id)}
+            title={boxTitle(openBox)}
+            subtitle="6 botellas, con envío gratis a todo el país."
           />
-      </Screen>
-    );
-  } else if (openProduct) {
-    body = (
-      <Screen
-        header={
-        openExperienceWine ? undefined : (
-        <PhotoHeader
-          color={boxColor(openProduct)}
-          wines={boxWines(openProduct).slice(0, 2).map((w) => w.id)}
-          title={openProduct.name.replace("Experiencia Ruta del Vino ", "")}
-          subtitle="Experiencia Ruta del Vino. 6 botellas, envío a todo el país."
-        />
-        )
         }
       >
-          {openExperienceWine ? (
-            <WineExperienceFichaScreen
-              wine={openExperienceWine}
-              onBack={() => setOpenExperienceWine(null)}
-              onOpenWinery={onOpenWinery}
-            />
-          ) : (
-            <WineExperienceListScreen
-              box={openProduct}
-              onSelectWine={setOpenExperienceWine}
-              onBack={() => setOpenProduct(null)}
-            />
-          )}
+        <WineExperienceListScreen
+          box={openBox}
+          onSelectWine={(w) => forward("vino", () => setOpenBoxWine(w))}
+          onBack={() => go(() => setOpenBox(null))}
+          quantity={cartQuantity(cart, product.id)}
+          onBuy={() => buy(product)}
+        />
       </Screen>
     );
   } else {
     body = (
-      <ShopMainView
-        onOpenWine={onOpenWine}
-        onMenuClick={onMenuClick}
-        onProfile={onProfile}
-        addToCart={addToCart}
-        toggleFavorite={toggleFavorite}
-        isFavorite={isFavorite}
-        activeShopTab={activeShopTab}
-        setActiveShopTab={setActiveShopTab}
-        shopVarietalFilter={shopVarietalFilter}
-        setShopVarietalFilter={setShopVarietalFilter}
-        setOpenProduct={setOpenProduct}
-        search={search}
-        setSearch={setSearch}
-        filterOpen={filterOpen}
-        setFilterOpen={setFilterOpen}
-      />
+      <Screen
+        ref={scrollRef}
+        header={
+          <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "50% 0", color: DARK_INK }}>
+            <div style={styles.storeShade} />
+            <h1 style={styles.agendaTitle}>Tienda</h1>
+            <p style={styles.agendaSubtitle}>El vino de Río Negro, de la bodega a tu casa.</p>
+          </div>
+        }
+      >
+        <ShippingBanner />
+        <div style={{ ...styles.shopTabs, marginTop: 10 }} role="tablist" aria-label="Qué querés comprar">
+          {SHOP_TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={tab === t}
+              style={tab === t ? { ...styles.shopTab, background: DARK_INK, color: "#fff" } : styles.shopTab}
+              onClick={() => setTab(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <div style={{ ...styles.stack22, marginTop: 10 }}>
+          {tab === "Cajas" && (
+            <ShopBoxes
+              cart={cart}
+              onOpen={(box) => forward("caja", () => setOpenBox(box))}
+              onBuy={buy}
+              setQuantity={setQuantity}
+              onOpenWine={onOpenWine}
+              onAllWines={() => setTab("Vinos")}
+            />
+          )}
+          {tab === "Vinos" && (
+            <ShopWines
+              cart={cart}
+              setQuantity={setQuantity}
+              onOpenWine={onOpenWine}
+              toggleFavorite={toggleFavorite}
+              isFavorite={isFavorite}
+              search={search}
+              setSearch={setSearch}
+              varietal={varietal}
+              setVarietal={setVarietal}
+              region={region}
+              setRegion={setRegion}
+            />
+          )}
+          {tab === "Cursos" && (
+            <div style={styles.stack12}>
+              {WINE_COURSES.map((course, i) => {
+                const product = courseProduct(i);
+                return (
+                  <PosterCard
+                    key={course.name}
+                    color={product.color}
+                    title={course.name}
+                    text={course.description}
+                    wines={[]}
+                    footer={
+                      <BuyButton
+                        color={{ bg: product.color.ink, ink: product.color.bg }}
+                        quantity={cartQuantity(cart, product.id)}
+                        onBuy={() => buy(product)}
+                      />
+                    }
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </Screen>
     );
   }
 
   return (
     <>
       {body}
-      {cartView === "none" && cart.length > 0 && (
-        <CartBar
-          totalQuantity={totalQuantity}
-          onPress={() => setCartView("cart")}
+      {count > 0 && (
+        <button type="button" className="cart-bar" style={styles.cartBar} onClick={() => setCartOpen(true)}>
+          <span key={count} className="cart-count" style={styles.cartBarCount}>
+            {count}
+          </span>
+          <span style={{ flex: 1, textAlign: "left" }}>Ver mi pedido</span>
+          <span>{PRICE_PENDING}</span>
+        </button>
+      )}
+      {cartOpen && (
+        <CartSheet
+          cart={cart}
+          setQuantity={setQuantity}
+          onClose={() => setCartOpen(false)}
+          onCheckout={() => {
+            scrolls.current[view] = scrollRef.current?.scrollTop ?? 0;
+            setCartOpen(false);
+            setStep("checkout");
+          }}
         />
       )}
     </>
   );
 }
 
-function ShopMainView({
+function ShopBoxes({
+  cart,
+  onOpen,
+  onBuy,
+  setQuantity,
   onOpenWine,
-  onMenuClick,
-  onProfile,
-  addToCart,
+  onAllWines,
+}: {
+  cart: CartItem[];
+  onOpen: (box: ExperienceBox) => void;
+  onBuy: (product: ShopProduct) => void;
+  setQuantity: SetQuantity;
+  onOpenWine: (id: string) => void;
+  onAllWines: () => void;
+}) {
+  return (
+    <>
+      <div style={styles.stack12}>
+        {EXPERIENCE_BOXES.map((box) => {
+          const product = boxProduct(box);
+          return (
+            <PosterCard
+              key={box.name}
+              color={product.color}
+              eyebrow={product.detail}
+              title={boxTitle(box)}
+              text={box.description}
+              wines={boxWines(box)}
+              onClick={() => onOpen(box)}
+              footer={
+                <BuyButton
+                  color={{ bg: product.color.ink, ink: product.color.bg }}
+                  quantity={cartQuantity(cart, product.id)}
+                  onBuy={() => onBuy(product)}
+                />
+              }
+            />
+          );
+        })}
+      </div>
+      <SectionTitle title="También por botella" action="Ver todos" onAction={onAllWines} />
+      <SuggestedWines wines={winesById(HOME_PICKS)} cart={cart} setQuantity={setQuantity} onOpenWine={onOpenWine} />
+    </>
+  );
+}
+
+// Botellas en fila para sumar con un toque.
+function SuggestedWines({
+  wines,
+  cart,
+  setQuantity,
+  onOpenWine,
+}: {
+  wines: Wine[];
+  cart: CartItem[];
+  setQuantity: SetQuantity;
+  onOpenWine?: (id: string) => void;
+}) {
+  return (
+    <div className="no-scrollbar" style={styles.horizontalScroller}>
+      {wines.map((wine) => {
+        const product = wineProduct(wine);
+        return (
+          <div
+            key={wine.id}
+            style={{ ...styles.suggestCard, background: product.color.bg, color: product.color.ink }}
+            {...pressable(onOpenWine && (() => onOpenWine(wine.id)))}
+          >
+            <img src={wine.image} alt="" loading="lazy" style={styles.suggestImage} />
+            <div style={{ ...styles.shopWineName, marginBottom: "auto" }}>{wine.name}</div>
+            <div style={{ ...styles.rowBetweenCenter, marginTop: 10 }}>
+              <span style={styles.shopPrice}>{PRICE_PENDING}</span>
+              <QuantityControl
+                product={product}
+                quantity={cartQuantity(cart, wine.id)}
+                setQuantity={setQuantity}
+                color={{ bg: product.color.ink, ink: product.color.bg }}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const SHOP_PAGE_SIZE = 20;
+
+// Uvas para filtrar, de la que más vinos tiene a la que menos.
+const SHOP_VARIETALS = Object.entries(
+  WINES.reduce<Record<string, number>>((acc, w) => {
+    acc[w.varietal] = (acc[w.varietal] ?? 0) + 1;
+    return acc;
+  }, {})
+)
+  .filter(([, n]) => n >= 4)
+  .sort((a, b) => b[1] - a[1])
+  .map(([name]) => name);
+
+function ShopWines({
+  cart,
+  setQuantity,
+  onOpenWine,
   toggleFavorite,
   isFavorite,
-  activeShopTab,
-  setActiveShopTab,
-  shopVarietalFilter,
-  setShopVarietalFilter,
-  setOpenProduct,
   search,
   setSearch,
-  filterOpen,
-  setFilterOpen,
+  varietal,
+  setVarietal,
+  region,
+  setRegion,
 }: {
+  cart: CartItem[];
+  setQuantity: SetQuantity;
   onOpenWine: (id: string) => void;
-  onMenuClick: () => void;
-  onProfile?: () => void;
-  addToCart: (wine: Wine) => void;
   toggleFavorite: (item: FavoriteItem) => void;
   isFavorite: (id: string) => boolean;
-  activeShopTab: (typeof SHOP_TABS)[number];
-  setActiveShopTab: (tab: (typeof SHOP_TABS)[number]) => void;
-  shopVarietalFilter: string;
-  setShopVarietalFilter: (varietal: string) => void;
-  setOpenProduct: (product: ExperienceBox) => void;
   search: string;
   setSearch: (value: string) => void;
-  filterOpen: boolean;
-  setFilterOpen: (updater: (prev: boolean) => boolean) => void;
+  varietal: string;
+  setVarietal: (value: string) => void;
+  region: RegionKey | "todas";
+  setRegion: (value: RegionKey | "todas") => void;
 }) {
-  const headerSubtitle =
-    activeShopTab === "Cajas Experiencia"
-      ? "La provincia entera, en una caja."
-      : activeShopTab === "Cursos"
-      ? "Aprendé, descubrí y viví el vino rionegrino."
-      : "Nuestros vinos, con envío a todo el país.";
-
-  const filteredShopWines = WINES.filter((w) => {
-    const matchesVarietal =
-      shopVarietalFilter === "Todos" || w.varietal === shopVarietalFilter;
-    const q = normalizeText(search);
-    const matchesSearch =
-      !q || normalizeText([w.name, w.winery, w.varietal].join(" ")).includes(q);
-    return matchesVarietal && matchesSearch;
-  });
+  const [limit, setLimit] = useState(SHOP_PAGE_SIZE);
+  const q = normalizeText(search);
+  const found = WINES.filter(
+    (w) =>
+      (varietal === "Todos" || w.varietal === varietal) &&
+      (region === "todas" || WINERIES.find((x) => x.name === w.winery)?.region === region) &&
+      (!q || normalizeText([w.name, w.winery, w.varietal].join(" ")).includes(q))
+  );
+  const regions = JOURNEY.filter((stop) => stop.wineryCount > 0);
+  const change = (apply: () => void) => {
+    setLimit(SHOP_PAGE_SIZE);
+    apply();
+  };
 
   return (
-    <Screen
-      header={
-      <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "75% 0", color: DARK_INK }}>
-        <div style={styles.storeShade} />
-        <h1 style={styles.agendaTitle}>Tienda</h1>
-        <p style={styles.agendaSubtitle}>{headerSubtitle}</p>
+    <>
+      <div style={{ ...styles.searchBar, marginTop: 0 }}>
+        <SearchIcon />
+        <input
+          value={search}
+          onChange={(e) => change(() => setSearch(e.target.value))}
+          style={styles.inputBig}
+          aria-label="Buscá tu vino o bodega"
+          placeholder="Buscá tu vino o bodega"
+        />
       </div>
-      }
-    >
-        <div style={styles.stack22}>
-          <div className="no-scrollbar" style={styles.chipsRow}>
-            {SHOP_TABS.map((t) => (
-              <button
-                key={t}
-                style={activeShopTab === t ? styles.chipActive : styles.chip}
-                onClick={() => setActiveShopTab(t)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+      <div className="no-scrollbar" style={styles.chipsRow}>
+        {["Todos", ...SHOP_VARIETALS].map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={varietal === v}
+            style={varietal === v ? styles.chipActive : styles.chip}
+            onClick={() => change(() => setVarietal(v))}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      <div style={{ ...styles.rowBetweenCenter, gap: 14 }}>
+        <span style={styles.filterCount} aria-live="polite">
+          {found.length === 1 ? "1 vino" : `${found.length} vinos`}
+        </span>
+        <select
+          aria-label="Región"
+          value={region}
+          style={{ ...styles.selectField, width: 200 }}
+          onChange={(e) => change(() => setRegion(e.target.value as RegionKey | "todas"))}
+        >
+          <option value="todas">Todas las regiones</option>
+          {regions.map((stop) => (
+            <option key={stop.region} value={stop.region}>
+              {stop.title}
+            </option>
+          ))}
+        </select>
+      </div>
 
-          {activeShopTab === "Vinos" ? (
-            <>
-              <div style={styles.rowGap10}>
-                <div style={{ ...styles.searchBar, marginTop: 0, flex: 1 }}>
-                  <SearchIcon />
-                  <input
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    style={styles.inputBig}
-                    placeholder="Buscá tu vino o bodega"
-                  />
-                </div>
-                <button
-                  style={
-                    filterOpen ? styles.menuButtonActive : styles.menuButton
-                  }
-                  onClick={() => setFilterOpen((prev) => !prev)}
-                >
-                  <FunnelIcon />
-                </button>
-              </div>
-
-              <div
-                style={{
-                  ...styles.gradientCard,
-                  background: VIOLET.bg,
-                }}
-              >
-                <div style={styles.locationGreeting}>
-                  Descubrí el vino rionegrino
-                </div>
-                <div style={styles.locationBody}>
-                  Hay un Río Negro distinto en cada copa. De la cordillera al
-                  mar, viñedos, paisajes y personas dan vida a vinos con
-                  identidades únicas. Recorré regiones, descubrí nuevas
-                  bodegas y varietales, y encontrá ese vino que todavía no
-                  conocías.
-                </div>
-              </div>
-
-              <div className="no-scrollbar" style={styles.chipsRow}>
-                <button
-                  style={
-                    shopVarietalFilter === "Todos"
-                      ? styles.chipActive
-                      : styles.chip
-                  }
-                  onClick={() => setShopVarietalFilter("Todos")}
-                >
-                  Todos
-                </button>
-                {SHOP_VARIETAL_BANNERS.map((banner) => (
-                  <button
-                    key={banner.label}
-                    style={
-                      shopVarietalFilter === banner.varietal
-                        ? styles.chipActive
-                        : styles.chip
-                    }
-                    onClick={() => setShopVarietalFilter(banner.varietal)}
-                  >
-                    {banner.label}
-                  </button>
-                ))}
-              </div>
-
-              <SectionTitle title="Vinos disponibles" action="Ver todos" />
-
-              <div style={styles.shopWineGrid}>
-                {filteredShopWines.map((wine) => (
-                  <ShopWineCard
-                    key={wine.id}
-                    wine={wine}
-                    onClick={() => onOpenWine(wine.id)}
-                    onAddToCart={addToCart}
-                    toggleFavorite={toggleFavorite}
-                    isFavorite={isFavorite}
-                  />
-                ))}
-              </div>
-            </>
-          ) : activeShopTab === "Cajas Experiencia" ? (
-            <div style={styles.stack12}>
-              {EXPERIENCE_BOXES.map((box) => (
-                <PosterCard
-                  key={box.name}
-                  color={boxColor(box)}
-                  eyebrow="6 botellas"
-                  title={box.name.replace("Experiencia Ruta del Vino ", "")}
-                  text={box.description}
-                  wines={boxWines(box)}
-                  onClick={() => setOpenProduct(box)}
-                />
-              ))}
-            </div>
-          ) : (
-            <div style={styles.stack12}>
-              {WINE_COURSES.map((course, i) => (
-                <PosterCard
-                  key={course.name}
-                  color={[VIOLET, GRAPE_COLORS["Sauvignon Blanc"], GRAPE_COLORS.Malbec][i % 3]}
-                  title={course.name}
-                  text={course.description}
-                  wines={[]}
-                />
-              ))}
-            </div>
-          )}
+      {found.length === 0 ? (
+        <div style={styles.card}>
+          <div style={styles.itemTitle}>No encontramos ese vino</div>
+          <button
+            type="button"
+            style={{ ...styles.textButton, padding: 0 }}
+            onClick={() =>
+              change(() => {
+                setSearch("");
+                setVarietal("Todos");
+                setRegion("todas");
+              })
+            }
+          >
+            Ver todos los vinos
+          </button>
         </div>
-    </Screen>
+      ) : (
+        <div style={styles.shopWineGrid}>
+          {found.slice(0, limit).map((wine) => (
+            <ShopWineCard
+              key={wine.id}
+              wine={wine}
+              quantity={cartQuantity(cart, wine.id)}
+              setQuantity={setQuantity}
+              onClick={() => onOpenWine(wine.id)}
+              toggleFavorite={toggleFavorite}
+              isFavorite={isFavorite}
+            />
+          ))}
+        </div>
+      )}
+      {found.length > limit && (
+        <button
+          type="button"
+          style={{ ...styles.primaryButton, marginTop: 0, background: theme.card, color: theme.text }}
+          onClick={() => setLimit(limit + SHOP_PAGE_SIZE)}
+        >
+          Ver más vinos
+        </button>
+      )}
+    </>
   );
 }
 
 function ShopWineCard({
   wine,
+  quantity,
+  setQuantity,
   onClick,
-  onAddToCart,
   toggleFavorite,
   isFavorite,
 }: {
   wine: Wine;
+  quantity: number;
+  setQuantity: SetQuantity;
   onClick: () => void;
-  onAddToCart: (wine: Wine) => void;
   toggleFavorite: (item: FavoriteItem) => void;
   isFavorite: (id: string) => boolean;
 }) {
+  const color = wineColor(wine);
   return (
-    <div
-      style={{ ...styles.shopWineCard, background: wineColor(wine).bg, color: wineColor(wine).ink }}
-      {...pressable(onClick)}
-    >
+    <div style={{ ...styles.shopWineCard, background: color.bg, color: color.ink }} {...pressable(onClick)}>
       <div
         style={{
           ...styles.shopWineThumb,
           height: 150,
           padding: "12px 0 8px",
           backgroundOrigin: "content-box",
-          backgroundColor: wineColor(wine).bg,
+          backgroundColor: color.bg,
           backgroundImage: `url('${wine.image}')`,
           backgroundSize: "contain",
           backgroundRepeat: "no-repeat",
@@ -6966,6 +7260,7 @@ function ShopWineCard({
         }}
       >
         <button
+          type="button"
           style={{ ...styles.fichaIconButton, position: "absolute", top: -10, right: -10 }}
           aria-label={isFavorite(wine.id) ? "Quitar de guardados" : "Guardar"}
           onClick={(e) => {
@@ -6978,33 +7273,33 @@ function ShopWineCard({
       </div>
       <div style={styles.shopWineName}>{wine.name}</div>
       <div style={styles.shopWineWinery}>{wine.winery}</div>
-      <div style={styles.rowBetweenCenter}>
-        <span style={styles.shopWinePrice}>$</span>
-        <button
-          style={{ ...styles.addToCartButton, background: wineColor(wine).ink, color: wineColor(wine).bg }}
-          aria-label={`Agregar ${wine.name} al carrito`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onAddToCart(wine);
-          }}
-        >
-          <PlusIcon />
-        </button>
+      <div style={{ ...styles.rowBetweenCenter, marginTop: 12 }}>
+        <span style={styles.shopPrice}>{PRICE_PENDING}</span>
+        <QuantityControl
+          product={wineProduct(wine)}
+          quantity={quantity}
+          setQuantity={setQuantity}
+          color={{ bg: color.ink, ink: color.bg }}
+        />
       </div>
     </div>
   );
 }
 
-
 function WineExperienceListScreen({
   box,
   onSelectWine,
   onBack,
+  quantity,
+  onBuy,
 }: {
   box: ExperienceBox;
   onSelectWine: (wine: ExperienceWine) => void;
   onBack: () => void;
+  quantity: number;
+  onBuy: () => void;
 }) {
+  const color = boxColor(box);
   return (
     <div style={styles.stack22}>
       <button style={styles.backButton} onClick={onBack}>
@@ -7027,6 +7322,13 @@ function WineExperienceListScreen({
           })}
         </div>
       </Block>
+      <div style={{ ...styles.buyBlock, background: color.bg, color: color.ink }}>
+        <div style={styles.buyBlockTitle}>Los {box.wines.length} vinos, en tu casa</div>
+        <div style={{ ...styles.shipNote, marginTop: 12 }}>
+          <TruckIcon /> Envío gratis a todo el país
+        </div>
+        <BuyButton color={{ bg: color.ink, ink: color.bg }} quantity={quantity} onBuy={onBuy} />
+      </div>
     </div>
   );
 }
@@ -7051,167 +7353,394 @@ function WineExperienceFichaScreen({
   );
 }
 
+// ---- Pedido ----
 
-function CartBar({
-  totalQuantity,
-  onPress,
-}: {
-  totalQuantity: number;
-  onPress: () => void;
-}) {
+function ProductThumb({ product }: { product: ShopProduct }) {
   return (
-    <div style={styles.cartBar} onClick={onPress}>
-      <div style={styles.cartBarLeft}>
-        <span style={styles.cartBarBadge}>{totalQuantity}</span>
-        <ShoppingBagIcon white />
-        <span style={styles.cartBarLabel}>Ver carrito →</span>
-      </div>
-      <span style={styles.cartBarTotal}>$</span>
-    </div>
-  );
-}
-
-function CartScreen({
-  cart,
-  onUpdateQuantity,
-  onRemove,
-  onBack,
-  onCheckout,
-}: {
-  cart: CartItem[];
-  onUpdateQuantity: (wineId: string, qty: number) => void;
-  onRemove: (wineId: string) => void;
-  onBack: () => void;
-  onCheckout: () => void;
-}) {
-  return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
-
-      {cart.length === 0 ? (
-        <div style={styles.card}>
-          <div style={styles.itemTitle}>Tu carrito está vacío</div>
-          <div style={styles.placeText}>
-            Agregá vinos desde la Tienda para verlos acá.
-          </div>
-        </div>
+    <div style={{ ...styles.lineThumb, background: product.color.bg, color: product.color.ink }}>
+      {product.images.length > 0 ? (
+        product.images.map((src) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            style={{ height: 80, width: product.images.length > 1 ? 22 : 56, objectFit: "contain" }}
+          />
+        ))
       ) : (
-        <>
-          <div style={styles.stack12}>
-            {cart.map((item) => (
-              <div key={item.wine.id} style={styles.cartItemRow}>
-                <div
-                  style={{
-                    ...styles.wineThumbSmall,
-                    backgroundImage: `url('${item.wine.image}')`,
-                  }}
-                />
-                <div style={{ flex: 1 }}>
-                  <div style={styles.itemTitle}>{item.wine.name}</div>
-                  <div style={styles.itemSub}>{item.wine.winery}</div>
-                  <div style={styles.cartQuantityRow}>
-                    <button
-                      style={styles.cartQtyButton}
-                      onClick={() =>
-                        onUpdateQuantity(item.wine.id, item.quantity - 1)
-                      }
-                    >
-                      −
-                    </button>
-                    <span style={styles.cartQtyValue}>{item.quantity}</span>
-                    <button
-                      style={styles.cartQtyButton}
-                      onClick={() =>
-                        onUpdateQuantity(item.wine.id, item.quantity + 1)
-                      }
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <div style={styles.cartItemRight}>
-                  <span style={styles.shopWinePrice}>$</span>
-                  <button
-                    style={styles.cartRemoveButton}
-                    onClick={() => onRemove(item.wine.id)}
-                  >
-                    <TrashIcon />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <button
-            style={{ ...styles.primaryButton, width: "100%" }}
-            onClick={onCheckout}
-          >
-            Finalizar compra →
-          </button>
-        </>
+        <span style={{ alignSelf: "center" }}>Curso</span>
       )}
     </div>
   );
 }
 
+function OrderTotals({ cart }: { cart: CartItem[] }) {
+  return (
+    <>
+      {cart.some((i) => i.product.kind !== "course") && (
+        <div style={styles.totalRow}>
+          <span>Envío</span>
+          <strong>Gratis</strong>
+        </div>
+      )}
+      <div style={styles.totalRow}>
+        <span style={styles.totalStrong}>Total</span>
+        <span style={styles.totalStrong}>{PRICE_PENDING}</span>
+      </div>
+    </>
+  );
+}
+
+// El pedido sube desde abajo, sin sacarte de donde estabas.
+function CartSheet({
+  cart,
+  setQuantity,
+  onClose,
+  onCheckout,
+}: {
+  cart: CartItem[];
+  setQuantity: SetQuantity;
+  onClose: () => void;
+  onCheckout: () => void;
+}) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [suggested] = useState(() =>
+    winesById(HOME_PICKS)
+      .filter((w) => cartQuantity(cart, w.id) === 0)
+      .slice(0, 8)
+  );
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    sheetRef.current?.focus();
+    return () => before?.focus?.({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  const count = cart.reduce((sum, i) => sum + i.quantity, 0);
+
+  return (
+    <>
+      <div className="cart-shade" style={styles.cartShade} onClick={onClose} />
+      <div
+        ref={sheetRef}
+        className="cart-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Tu pedido"
+        tabIndex={-1}
+        style={{ ...styles.cartSheet, outline: "none" }}
+      >
+        <div style={styles.cartHead}>
+          <h2 style={styles.cartTitle}>Tu pedido{count > 0 ? ` (${count})` : ""}</h2>
+          <button type="button" style={styles.cartClose} aria-label="Cerrar" onClick={onClose}>
+            ×
+          </button>
+        </div>
+        <div style={styles.cartBody}>
+          {cart.length === 0 ? (
+            <p style={{ ...styles.fichaText, margin: "4px 4px 20px" }}>
+              Todavía no agregaste nada. Elegí una caja o sumá una botella de acá abajo.
+            </p>
+          ) : (
+            <>
+              <div style={{ ...styles.shipNote, ...styles.cartShip }}>
+                <TruckIcon /> Tenés envío gratis a todo el país
+              </div>
+              {cart.map(({ product, quantity }) => (
+                <div key={product.id} style={styles.lineRow}>
+                  <ProductThumb product={product} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={styles.lineName}>{product.name}</div>
+                    <div style={styles.lineDetail}>{product.detail}</div>
+                    <div style={{ ...styles.rowBetweenCenter, marginTop: 8 }}>
+                      <span style={styles.shopPrice}>{PRICE_PENDING}</span>
+                      <QuantityControl
+                        product={product}
+                        quantity={quantity}
+                        setQuantity={setQuantity}
+                        color={{ bg: theme.card, ink: theme.text }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
+          <div style={{ marginTop: 22 }}>
+            <SectionTitle title="Sumale una botella" />
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <SuggestedWines wines={suggested} cart={cart} setQuantity={setQuantity} />
+          </div>
+        </div>
+        {cart.length > 0 && (
+          <div style={styles.cartFoot}>
+            <OrderTotals cart={cart} />
+            <button
+              type="button"
+              style={{ ...styles.primaryButton, width: "100%", minHeight: 56, marginTop: 10, fontSize: 18 }}
+              onClick={onCheckout}
+            >
+              Continuar
+            </button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+const PROVINCES = [
+  "Buenos Aires", "CABA", "Catamarca", "Chaco", "Chubut", "Córdoba", "Corrientes", "Entre Ríos",
+  "Formosa", "Jujuy", "La Pampa", "La Rioja", "Mendoza", "Misiones", "Neuquén", "Río Negro",
+  "Salta", "San Juan", "San Luis", "Santa Cruz", "Santa Fe", "Santiago del Estero",
+  "Tierra del Fuego", "Tucumán",
+];
+
+type CheckoutData = {
+  name: string;
+  phone: string;
+  email: string;
+  street: string;
+  city: string;
+  province: string;
+  zip: string;
+};
+
+function checkoutErrors(data: CheckoutData, step: string): Partial<Record<keyof CheckoutData, string>> {
+  const errors: Partial<Record<keyof CheckoutData, string>> = {};
+  if (step === "Tus datos") {
+    if (data.name.trim().length < 3) errors.name = "Escribí tu nombre y apellido.";
+    if (data.phone.replace(/\D/g, "").length < 8) errors.phone = "Escribí tu teléfono con el código de área.";
+    if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) errors.email = "Revisá el email: tiene que ser como nombre@correo.com.";
+  }
+  if (step === "Envío") {
+    if (data.street.trim().length < 4) errors.street = "Escribí la calle y el número.";
+    if (data.city.trim().length < 2) errors.city = "Escribí tu localidad.";
+    if (!data.province) errors.province = "Elegí tu provincia.";
+    if (!/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(data.zip.trim())) errors.zip = "Son 4 números, por ejemplo 8500.";
+  }
+  return errors;
+}
+
+function CheckoutField({
+  label,
+  value,
+  onChange,
+  error,
+  ...input
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+} & Pick<React.InputHTMLAttributes<HTMLInputElement>, "type" | "autoComplete" | "inputMode">) {
+  return (
+    <label style={styles.field}>
+      {label}
+      <input
+        {...input}
+        value={value}
+        aria-invalid={Boolean(error)}
+        style={{ ...styles.fieldInput, ...(error && { borderColor: "#a3142c" }) }}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {error && <span style={styles.fieldError}>{error}</span>}
+    </label>
+  );
+}
+
+// La compra en pasos cortos. Los datos no se guardan ni se mandan a ningún lado.
 function CheckoutScreen({
   cart,
-  onBack,
+  onExit,
   onConfirm,
 }: {
   cart: CartItem[];
-  onBack: () => void;
+  onExit: () => void;
   onConfirm: () => void;
 }) {
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  // Si el pedido son solo cursos, no hay nada que enviar.
+  const steps = cart.some((i) => i.product.kind !== "course")
+    ? ["Tus datos", "Envío", "Revisar"]
+    : ["Tus datos", "Revisar"];
+  const [index, setIndex] = useState(0);
+  const [tried, setTried] = useState(false);
+  const [data, setData] = useState<CheckoutData>({
+    name: "", phone: "", email: "", street: "", city: "", province: "", zip: "",
+  });
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const step = steps[index];
+  const errors = checkoutErrors(data, step);
+  const shown = tried ? errors : {};
+  const set = (key: keyof CheckoutData) => (value: string) => setData((d) => ({ ...d, [key]: value }));
+  const goTo = (i: number) => {
+    setTried(false);
+    setIndex(i);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  };
+  const next = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (Object.keys(errors).length > 0) {
+      setTried(true);
+      requestAnimationFrame(() =>
+        scrollRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      );
+      return;
+    }
+    if (index === steps.length - 1) onConfirm();
+    else goTo(index + 1);
+  };
 
   return (
-    <div style={styles.stack22}>
-      <button style={styles.backButton} onClick={onBack}>
-        <ArrowLeftIcon /> Volver
-      </button>
+    <form onSubmit={next} noValidate style={{ display: "contents" }}>
+      <Screen ref={scrollRef}>
+        <div style={styles.stack22}>
+          <button type="button" style={styles.backButton} onClick={() => (index === 0 ? onExit() : goTo(index - 1))}>
+            <ArrowLeftIcon /> Volver
+          </button>
+          <ol style={styles.stepsRow}>
+            {steps.map((name, i) => (
+              <li
+                key={name}
+                aria-current={i === index ? "step" : undefined}
+                style={{
+                  ...styles.stepItem,
+                  borderColor: i <= index ? theme.wine : theme.line,
+                  color: i <= index ? theme.text : theme.subtext,
+                }}
+              >
+                {name}
+              </li>
+            ))}
+          </ol>
 
-      <div style={styles.stack12}>
-        <input style={styles.inputField} placeholder="Nombre" />
-        <input style={styles.inputField} placeholder="Email" />
-        <input style={styles.inputField} placeholder="Dirección" />
-        <input style={styles.inputField} placeholder="Ciudad y provincia" />
-      </div>
+          {step === "Tus datos" && (
+            <>
+              <h1 style={styles.cartTitle}>¿Para quién es?</h1>
+              <CheckoutField label="Nombre y apellido" autoComplete="name" value={data.name} onChange={set("name")} error={shown.name} />
+              <CheckoutField label="Teléfono" type="tel" inputMode="tel" autoComplete="tel" value={data.phone} onChange={set("phone")} error={shown.phone} />
+              <CheckoutField label="Email" type="email" inputMode="email" autoComplete="email" value={data.email} onChange={set("email")} error={shown.email} />
+            </>
+          )}
 
-      <div style={styles.card}>
-        <div style={styles.itemTitle}>Resumen del pedido</div>
-        <div style={{ ...styles.rowBetweenCenter, marginTop: 10 }}>
-          <span style={styles.placeText}>{totalItems} vinos</span>
-          <span style={styles.shopWinePrice}>$</span>
+          {step === "Envío" && (
+            <>
+              <h1 style={styles.cartTitle}>¿A dónde lo mandamos?</h1>
+              <div style={{ ...styles.shipNote, ...styles.cartShip }}>
+                <TruckIcon /> Gratis a todo el país
+              </div>
+              <CheckoutField label="Calle y número" autoComplete="street-address" value={data.street} onChange={set("street")} error={shown.street} />
+              <CheckoutField label="Localidad" autoComplete="address-level2" value={data.city} onChange={set("city")} error={shown.city} />
+              <label style={styles.field}>
+                Provincia
+                <select
+                  value={data.province}
+                  autoComplete="address-level1"
+                  aria-invalid={Boolean(shown.province)}
+                  style={{ ...styles.fieldInput, ...(shown.province && { borderColor: "#a3142c" }) }}
+                  onChange={(e) => set("province")(e.target.value)}
+                >
+                  <option value="">Elegí tu provincia</option>
+                  {PROVINCES.map((p) => (
+                    <option key={p}>{p}</option>
+                  ))}
+                </select>
+                {shown.province && <span style={styles.fieldError}>{shown.province}</span>}
+              </label>
+              <CheckoutField label="Código postal" autoComplete="postal-code" value={data.zip} onChange={set("zip")} error={shown.zip} />
+            </>
+          )}
+
+          {step === "Revisar" && (
+            <>
+              <h1 style={styles.cartTitle}>¿Está todo bien?</h1>
+              <div>
+                {cart.map(({ product, quantity }) => (
+                  <div key={product.id} style={styles.lineRow}>
+                    <ProductThumb product={product} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={styles.lineName}>{product.name}</div>
+                      <div style={styles.lineDetail}>
+                        {product.kind === "wine" ? `${product.detail}, ` : ""}
+                        {quantity === 1 ? "1 unidad" : `${quantity} unidades`}
+                      </div>
+                    </div>
+                    <span style={styles.shopPrice}>{PRICE_PENDING}</span>
+                  </div>
+                ))}
+              </div>
+              <ReviewCard title="Tus datos" lines={[data.name, data.phone, data.email]} onChange={() => goTo(0)} />
+              {steps.includes("Envío") && (
+                <ReviewCard
+                  title="Envío"
+                  lines={[data.street, `${data.city}, ${data.province}`, `CP ${data.zip}`]}
+                  onChange={() => goTo(1)}
+                />
+              )}
+            </>
+          )}
         </div>
+      </Screen>
+      <div style={{ ...styles.cartFoot, position: "relative", zIndex: 6 }}>
+        {step === "Revisar" && <OrderTotals cart={cart} />}
+        <button
+          type="submit"
+          style={{ ...styles.primaryButton, width: "100%", minHeight: 56, marginTop: step === "Revisar" ? 10 : 0, fontSize: 18 }}
+        >
+          {step === "Revisar" ? "Confirmar pedido" : "Continuar"}
+        </button>
       </div>
+    </form>
+  );
+}
 
-      <button
-        style={{ ...styles.primaryButton, width: "100%" }}
-        onClick={onConfirm}
-      >
-        Confirmar pedido →
-      </button>
+function ReviewCard({ title, lines, onChange }: { title: string; lines: string[]; onChange: () => void }) {
+  return (
+    <div style={styles.reviewCard}>
+      <div style={styles.rowBetweenCenter}>
+        <span style={styles.lineName}>{title}</span>
+        <button type="button" style={styles.textButton} onClick={onChange}>
+          Cambiar
+        </button>
+      </div>
+      {lines.map((line) => (
+        <div key={line} style={{ fontSize: 15, lineHeight: 1.5, overflowWrap: "anywhere" }}>
+          {line}
+        </div>
+      ))}
     </div>
   );
 }
 
-function OrderConfirmScreen({ onBackToShop }: { onBackToShop: () => void }) {
+// Final de la compra. Mientras no haya precios ni a dónde mandar el pedido, se
+// dice la verdad: el pedido queda armado en el celular, pero no se cobra ni sale.
+function OrderDoneScreen({ cart, onBack }: { cart: CartItem[]; onBack: () => void }) {
+  const images = Array.from(new Set(cart.flatMap((i) => i.product.images))).slice(0, 5);
   return (
-    <div style={styles.orderConfirmPage}>
-      <div style={styles.orderConfirmIcon}>
-        <CheckIcon white size={40} />
-      </div>
-      <div style={styles.orderConfirmTitle}>¡Pedido recibido!</div>
-      <div style={styles.orderConfirmText}>
-        Te contactaremos pronto para coordinar el envío. Los vinos de Río
-        Negro ya están en camino.
-      </div>
-      <button style={styles.orderConfirmButton} onClick={onBackToShop}>
+    <div style={styles.donePage} role="status">
+      <h1 style={{ ...styles.agendaTitle, fontSize: 52 }}>Tu pedido está armado</h1>
+      <p style={{ margin: "18px 0 0", fontSize: 18, lineHeight: 1.45 }}>
+        Estamos terminando de cargar los precios. Todavía no se cobra ni se envía nada: tu pedido queda
+        guardado en este celular para cuando abramos las ventas.
+      </p>
+      <button
+        type="button"
+        style={{ ...styles.primaryButton, marginTop: 26, minHeight: 56, background: YELLOW.bg, color: YELLOW.ink, fontSize: 18 }}
+        onClick={onBack}
+      >
         Volver a la tienda
       </button>
+      <div aria-hidden="true" style={{ ...styles.posterBottles, height: 230 }}>
+        {images.map((src) => (
+          <img key={src} src={src} alt="" style={styles.posterBottle} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -10303,13 +10832,6 @@ function HeartIcon({ active }: { active: boolean }) {
   );
 }
 
-function FunnelIcon() {
-  return svgBase(
-    <>
-      <path d="M4 5h16l-6 7.5V19l-4 2v-8.5z" />
-    </>
-  );
-}
 
 function PlusIcon() {
   return svgBase(
@@ -10350,6 +10872,51 @@ function ShoppingBagIcon({ white = false }: { white?: boolean }) {
 
 
 const styles: Record<string, React.CSSProperties> = {
+  shipBanner: { position: "relative", overflow: "hidden", borderRadius: 24, padding: "20px 20px 76px", background: YELLOW.bg, color: YELLOW.ink },
+  shipTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 44, lineHeight: 0.92, letterSpacing: "-0.045em" },
+  shipText: { marginTop: 8, fontSize: 17, fontWeight: 600 },
+  shipTruck: { position: "absolute", right: 14, bottom: 11, width: "min(158px, 40%)", height: "auto" },
+  shipRoad: { position: "absolute", left: 0, right: 0, bottom: 0, height: 16, background: DARK_INK },
+  shopTabs: { position: "sticky", top: 0, zIndex: 8, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, margin: "0 -16px", padding: "10px 16px", background: theme.cream },
+  shopTab: { minHeight: 48, borderRadius: 999, border: 0, background: theme.card, color: theme.text, fontSize: 15, fontWeight: 700, cursor: "pointer" },
+  buyButton: { width: "100%", minHeight: 58, marginTop: 18, borderRadius: 999, border: 0, padding: "0 8px 0 22px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: BRAND_FONT, fontSize: 20, fontWeight: 800, letterSpacing: "-0.01em", cursor: "pointer", flexShrink: 0 },
+  buyButtonAction: { borderRadius: 999, minHeight: 42, padding: "0 22px", display: "inline-flex", alignItems: "center", fontSize: 17 },
+  buyBlock: { borderRadius: 24, padding: 20 },
+  buyBlockTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 26, lineHeight: 1.02, letterSpacing: "-0.03em" },
+  shipNote: { display: "flex", alignItems: "center", gap: 10, fontSize: 15, fontWeight: 600 },
+  shopPrice: { whiteSpace: "nowrap", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 18 },
+  quickAdd: { width: 44, height: 44, borderRadius: "50%", border: 0, display: "grid", placeItems: "center", cursor: "pointer", flexShrink: 0 },
+  stepper: { display: "inline-flex", alignItems: "center", borderRadius: 999, height: 44, flexShrink: 0 },
+  stepperButton: { width: "clamp(30px, 9.6vw, 38px)", height: 44, border: 0, background: "transparent", color: "inherit", display: "grid", placeItems: "center", fontSize: 22, fontWeight: 700, lineHeight: 1, cursor: "pointer", padding: 0 },
+  stepperValue: { minWidth: 16, textAlign: "center", fontWeight: 800, fontSize: 16 },
+  filterCount: { fontSize: 15, color: theme.subtext },
+  selectField: { width: "100%", minHeight: 52, borderRadius: 16, border: 0, background: theme.card, color: theme.text, padding: "0 14px", fontFamily: "inherit", fontSize: 16, fontWeight: 600 },
+  cartBar: { position: "relative", zIndex: 6, margin: "0 10px 10px", minHeight: 60, border: 0, borderRadius: 999, padding: "0 22px 0 10px", background: DARK_INK, color: "#fff", display: "flex", alignItems: "center", gap: 12, fontFamily: BRAND_FONT, fontSize: 18, fontWeight: 700, cursor: "pointer", flexShrink: 0 },
+  cartBarCount: { minWidth: 40, height: 40, borderRadius: 999, background: YELLOW.bg, color: YELLOW.ink, placeItems: "center", fontWeight: 800 },
+  cartShade: { position: "absolute", inset: 0, zIndex: 60, background: "rgba(29,16,18,0.55)" },
+  cartSheet: { position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 61, maxHeight: "92%", borderRadius: "28px 28px 0 0", background: theme.cream, color: theme.text, display: "flex", flexDirection: "column", overflow: "hidden" },
+  cartHead: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 10px 12px 20px" },
+  cartTitle: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 30, letterSpacing: "-0.035em", lineHeight: 1, margin: 0 },
+  cartClose: { width: 48, height: 48, border: 0, background: "transparent", color: "inherit", fontSize: 30, lineHeight: 1, cursor: "pointer" },
+  cartBody: { flex: 1, minHeight: 0, overflowY: "auto", padding: "0 16px 20px" },
+  cartFoot: { padding: "14px 16px calc(14px + env(safe-area-inset-bottom))", borderTop: `1px solid ${theme.line}`, background: theme.cream },
+  cartShip: { borderRadius: 18, padding: "14px 16px", background: YELLOW.bg, color: YELLOW.ink },
+  lineRow: { display: "flex", alignItems: "center", gap: 14, padding: "14px 0", borderBottom: `1px solid ${theme.line}` },
+  lineThumb: { width: 72, height: 88, borderRadius: 16, flexShrink: 0, display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 13, textAlign: "center" },
+  lineName: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 17, lineHeight: 1.12, letterSpacing: "-0.01em" },
+  lineDetail: { marginTop: 3, fontSize: 14, color: theme.subtext },
+  totalRow: { display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 16, padding: "3px 0" },
+  totalStrong: { fontFamily: BRAND_FONT, fontWeight: 800, fontSize: 24, letterSpacing: "-0.02em" },
+  suggestCard: { flex: "0 0 148px", borderRadius: 20, padding: 12, scrollSnapAlign: "start", display: "flex", flexDirection: "column" },
+  suggestImage: { height: 118, objectFit: "contain", alignSelf: "center" },
+  stepsRow: { display: "grid", gridAutoFlow: "column", gridAutoColumns: "1fr", gap: 8, listStyle: "none", margin: 0, padding: 0 },
+  stepItem: { borderTop: "5px solid", paddingTop: 8, fontSize: 14, fontWeight: 700 },
+  field: { display: "grid", gap: 6, fontSize: 15, fontWeight: 600 },
+  fieldInput: { width: "100%", minHeight: 54, borderRadius: 16, border: `1.5px solid ${theme.line}`, background: "#fff", color: theme.text, padding: "0 16px", fontFamily: "inherit", fontSize: 16, fontWeight: 500 },
+  fieldError: { fontSize: 14, fontWeight: 600, color: "#a3142c" },
+  reviewCard: { borderRadius: 20, background: theme.card, padding: 16 },
+  textButton: { border: 0, background: "transparent", color: "inherit", padding: "0 4px", minHeight: 44, fontSize: 15, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 4, cursor: "pointer" },
+  donePage: { flex: 1, minHeight: 0, overflowY: "auto", margin: 10, borderRadius: 28, background: GRAPE_COLORS["Cabernet Sauvignon"].bg, color: GRAPE_COLORS["Cabernet Sauvignon"].ink, display: "flex", flexDirection: "column", padding: "40px 22px 0" },
   agendaHeader: { position: "relative", flexShrink: 0, margin: "calc(10px + env(safe-area-inset-top)) 10px 0", borderRadius: 28, overflow: "hidden", height: 330, backgroundSize: "cover", backgroundPosition: "32% 50%", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 16px 22px" },
   agendaShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(74,42,99,0) 42%, ${VIOLET.bg} 88%)` },
   storeShade: { position: "absolute", inset: 0, background: `linear-gradient(to bottom, rgba(240,138,69,0) 48%, ${GRAPE_COLORS["Cabernet Franc"].bg} 76%)` },
@@ -10562,7 +11129,7 @@ const styles: Record<string, React.CSSProperties> = {
   eventCardFull: { flex: "0 0 100%", scrollSnapAlign: "start", display: "grid" },
   shopWineGrid: {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: 12,
   },
   shopWineCard: { borderRadius: 20, padding: 14, cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "space-between" },
@@ -10593,143 +11160,6 @@ const styles: Record<string, React.CSSProperties> = {
   },
   shopWineName: { fontFamily: BRAND_FONT, fontWeight: 700, fontSize: 16, lineHeight: 1.15, marginTop: 6 },
   shopWineWinery: { marginTop: 4, fontSize: 13, marginBottom: "auto" },
-  shopWinePrice: { marginTop: 10, fontWeight: 800, fontSize: 16 },
-  addToCartButton: { width: 44, height: 44, borderRadius: "50%", border: 0, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", marginTop: 10 },
-  cartBar: {
-    margin: "0 14px 10px 14px",
-    background: theme.text,
-    borderRadius: 20,
-    padding: "12px 16px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    boxShadow: "0 14px 30px rgba(20,20,16,0.25)",
-    position: "relative",
-    zIndex: 6,
-    cursor: "pointer",
-  },
-  cartBarLeft: {
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-  },
-  cartBarBadge: {
-    background: theme.wine,
-    color: "#fff",
-    borderRadius: 999,
-    minWidth: 20,
-    height: 20,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontSize: 11,
-    fontWeight: 800,
-    padding: "0 6px",
-  },
-  cartBarLabel: {
-    color: "#fff",
-    fontWeight: 700,
-    fontSize: 14,
-  },
-  cartBarTotal: {
-    color: "#fff",
-    fontWeight: 800,
-    fontSize: 15,
-  },
-  cartItemRow: { background: theme.card, borderRadius: 20, padding: 14, display: "flex", alignItems: "center", gap: 12 },
-  cartQuantityRow: {
-    marginTop: 8,
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-  },
-  cartQtyButton: {
-    width: 28,
-    height: 28,
-    borderRadius: "50%",
-    border: `1px solid ${theme.line}`,
-    background: "#fff",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    cursor: "pointer",
-    fontWeight: 700,
-    color: theme.text,
-  },
-  cartQtyValue: {
-    fontWeight: 700,
-    color: theme.text,
-    minWidth: 18,
-    textAlign: "center",
-  },
-  cartItemRight: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-end",
-    gap: 8,
-  },
-  cartRemoveButton: {
-    border: 0,
-    background: "transparent",
-    cursor: "pointer",
-    color: theme.subtext,
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  inputField: {
-    width: "100%",
-    padding: 14,
-    borderRadius: 16,
-    border: `1px solid ${theme.line}`,
-    background: "#fff",
-    fontSize: 14,
-    color: theme.text,
-    outline: "none",
-  },
-  orderConfirmPage: {
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    textAlign: "center",
-    padding: 32,
-    background: `linear-gradient(135deg, ${theme.text} 0%, ${theme.river} 100%)`,
-  },
-  orderConfirmIcon: {
-    width: 72,
-    height: 72,
-    borderRadius: "50%",
-    background: "rgba(255,255,255,0.16)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 20,
-  },
-  orderConfirmTitle: {
-    fontFamily: '"Bricolage Grotesque", "Inter", sans-serif',
-    color: "#fff",
-    fontSize: 28,
-    fontWeight: 700,
-  },
-  orderConfirmText: {
-    marginTop: 12,
-    color: "rgba(255,255,255,0.85)",
-    fontSize: 15,
-    lineHeight: 1.5,
-    maxWidth: 280,
-  },
-  orderConfirmButton: {
-    marginTop: 24,
-    background: "#fff",
-    color: theme.text,
-    border: 0,
-    borderRadius: 999,
-    padding: "14px 22px",
-    fontWeight: 700,
-    cursor: "pointer",
-  },
   rowGap12: {
     display: "flex",
     gap: 12,
