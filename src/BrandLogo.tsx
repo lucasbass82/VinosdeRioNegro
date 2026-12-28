@@ -28,33 +28,11 @@ const NAME_DELAY_MS = 1950;
 // Lo que tarda en armarse entero.
 export const LOGO_ANIMATION_MS = 2800;
 
-// En la app instalada arranca con el dibujo entero, como lo deja el celular:
-// crece, se aclara y recién ahí se pinta por partes.
-export const LOGO_FROM_ICON_MS = 420;
-
-export function BrandLogo({
-  animated = false,
-  fromIcon = false,
-  style,
-}: {
-  animated?: boolean;
-  fromIcon?: boolean;
-  style?: React.CSSProperties;
-}) {
-  const start = fromIcon ? LOGO_FROM_ICON_MS : 0;
+export function BrandLogo({ animated = false, style }: { animated?: boolean; style?: React.CSSProperties }) {
   const step = (className: string, delay: number) =>
-    animated ? { className, style: { animationDelay: `${start + delay}ms` } } : {};
+    animated ? { className, style: { animationDelay: `${delay}ms` } } : {};
   return (
     <svg viewBox="26 18 548 504" role="img" aria-label="Vinos Río Negro, de la cordillera al mar" style={style}>
-      {fromIcon && (
-        <g className="logo-icon">
-          <g transform="translate(89.22 -4.07) scale(0.7661)" fillRule="evenodd">
-            {[...LANDSCAPE, GLASS].map((p) => (
-              <path key={p.d} fill={p.color} d={p.d} />
-            ))}
-          </g>
-        </g>
-      )}
       <g transform="translate(89.22 -4.07) scale(0.7661)" fillRule="evenodd">
         {LANDSCAPE.map((p, i) => (
           <path key={p.d} fill={p.color} d={p.d} {...step("logo-color", 150 + i * COLOR_STEP_MS)} />

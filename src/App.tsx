@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, ZoomControl, useMap } from "react-leaflet";
-import { BrandLogo, LOGO_ANIMATION_MS, LOGO_FROM_ICON_MS } from "./BrandLogo";
+import { BrandLogo, LOGO_ANIMATION_MS } from "./BrandLogo";
 import oliviasYSaboresPhoto from "./assets/fichas-eventos/olivas-y-sabores.png";
 import vinopolitanPhoto from "./assets/fichas-eventos/vinopolitan.png";
 import piquillinPhoto from "./assets/fichas-eventos/piquillin.png";
@@ -5187,9 +5187,6 @@ function nearestKnownCity(coords: Coords): {
   return { city, distanceKm };
 }
 
-// App instalada: antes de la nuestra, el celular muestra su propia pantalla con el ícono.
-const OPENED_FROM_ICON = window.matchMedia("(display-mode: standalone)").matches;
-
 type UserLocationState =
   | { status: "idle" }
   | { status: "unavailable" }
@@ -5961,8 +5958,6 @@ function GlobalStyles() {
 
       /* El logo se arma al abrir la app: colores, copa y nombre (BrandLogo). */
       .logo-color, .logo-glass, .logo-name { transform-box: fill-box; }
-      .logo-icon { transform-box: fill-box; transform-origin: 50% 50%; animation: logoIcon 520ms cubic-bezier(0.45, 0, 0.2, 1) both; }
-      @keyframes logoIcon { from { opacity: 1; transform: translateY(16%) scale(0.62); } to { opacity: 0.14; transform: none; } }
       .logo-color { transform-origin: 50% 100%; animation: logoColor 480ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
       .logo-glass { transform-origin: 50% 100%; animation: logoGlass 560ms cubic-bezier(0.34, 1.5, 0.64, 1) both; }
       .logo-name { animation: logoName 420ms cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -5970,6 +5965,10 @@ function GlobalStyles() {
       @keyframes logoGlass { from { opacity: 0; transform: translateY(-22%) rotate(-10deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
       @keyframes logoName { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
 
+      /* En el celular la barra de desplazamiento ocupaba lugar al costado. */
+      @media (pointer: coarse) {
+        ::-webkit-scrollbar { display: none; }
+      }
       ::-webkit-scrollbar {
         width: 8px;
         height: 8px;
@@ -6027,7 +6026,7 @@ export default function App() {
   useEffect(() => {
     // Sin animaciones (preferencia del celular) no hace falta esperar tanto.
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = still ? 1200 : LOGO_ANIMATION_MS + (OPENED_FROM_ICON ? LOGO_FROM_ICON_MS : 0) + 500;
+    const wait = still ? 1200 : LOGO_ANIMATION_MS + 500;
     const fadeTimer = setTimeout(() => setSplashFading(true), wait);
     const hideTimer = setTimeout(() => setShowSplash(false), wait + 300);
     return () => {
@@ -6182,7 +6181,7 @@ export default function App() {
           // Un toque saltea la animación.
           onClick={() => setShowSplash(false)}
         >
-          <BrandLogo animated fromIcon={OPENED_FROM_ICON} style={styles.splashLogo} />
+          <BrandLogo animated style={styles.splashLogo} />
         </div>
       </>
     );
