@@ -33,7 +33,6 @@ import logoVinotecaLaPizcaPhoto from "./assets/fichas-eventos/logo-vinoteca-la-p
 import logoVinotecaRaicesPhoto from "./assets/fichas-eventos/logo-vinoteca-raices.png";
 import logoVinotecaMalArreadoPhoto from "./assets/fichas-eventos/logo-vinoteca-mal-arreado.png";
 import logoVinotecaElRegioPhoto from "./assets/fichas-eventos/logo-vinoteca-el-regio.png";
-// Imagen 3D propia (Blender).
 import storePhoto from "./assets/otros/tienda-carrito.webp";
 import agendaPhoto from "./assets/otros/agenda-brindis-copas.webp";
 import bodegaMirasPhoto from "./assets/bodega-fotos/bodega-miras.png";
@@ -6916,7 +6915,7 @@ function ShopScreen({
       <Screen
         ref={scrollRef}
         header={
-          <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundPosition: "50% 0", color: DARK_INK }}>
+          <div style={{ ...styles.agendaHeader, backgroundImage: `url('${storePhoto}')`, backgroundSize: "max(100%, 370px) auto", backgroundPosition: "50% 0", backgroundRepeat: "no-repeat", color: DARK_INK }}>
             <div style={styles.storeShade} />
             <h1 style={styles.agendaTitle}>Tienda</h1>
             <p style={styles.agendaSubtitle}>El vino de Río Negro, de la bodega a tu casa.</p>
